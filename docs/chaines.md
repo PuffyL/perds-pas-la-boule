@@ -32,6 +32,7 @@ node moteur/fabriquer.mjs <id> --sans-voix
 
 - Point de départ : `episodes/<préfixe>-essai/` montre chaque personnage et chaque décor de la chaîne. Copier ses plans, puis changer les textes et la mise en scène. Il porte `"essai": true` et ne se publie jamais.
 - Chaque ligne de `episode.json` nomme son personnage dans `qui`. Un nom absent de `chaine.json` arrête tout, au lieu de prendre une autre voix.
+- Pour passer la minute, compter environ 180 mots de dialogue : 150 mots n'ont donné que 54,8 s sur le pilote du quiz.
 - `--brouillon` (sur `voix.py` et `fabriquer.mjs`) remplace les voix par des voix provisoires, pour caler les images. Le contrôle refuse alors la vidéo.
 - Un plan neuf s'écrit avec `Plan2`, calé sur `d("ligne")`, `f("ligne")` et `mot("ligne", "mot")`. Si une idée revient dans trois épisodes, la ranger dans le kit : c'est ce qui rend l'épisode suivant plus court à écrire.
 
