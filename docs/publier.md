@@ -5,7 +5,7 @@ Buffer publie sur TikTok et Instagram avec l'offre gratuite : 3 comptes, 10 publ
 **1. Retrouver les comptes.** `get_account` donne l'organisation, `list_channels` les comptes. Compte absent ou déconnecté : le dire à l'humain en premier, et continuer avec l'autre.
 
 **2. Vérifier que la vidéo n'est pas déjà partie.** `list_posts` sur chaque compte, `createdAt` des trois derniers jours, tous les statuts. Si la première ligne de la légende y est déjà :
-- `sent` ou `sending` : ne rien republier, compléter la fiche ;
+- `sent` ou `sending` : ne rien republier, compléter la fiche (liens, heure, statut `publiee`), puis passer à l'épisode suivant qui est dû ;
 - `scheduled` : la laisser partir à l'heure prévue. Si la fiche est `bloquee`, la retirer avec `delete_post` : c'est le seul cas où l'on supprime ;
 - `error` : lire le message. Compte à reconnecter : le dire à l'humain. Autre raison : la corriger, puis un seul nouvel essai.
 
