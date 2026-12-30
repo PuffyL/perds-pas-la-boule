@@ -10,13 +10,17 @@
     "question": "Qui a triché ?"
   },
   {
-    "id": "s1e01-reflets",
+    "id": "e01-huit-parts",
     "date": "2026-12-30",
-    "titre": "La ville mal coiffée",
-    "fait": "Disparus : les reflets",
-    "chute": "La flaque était vide dès la première image, et la boule ne brillait plus",
-    "astuce": "Le balancier de la Grande Horloge n'a qu'un crochet vide",
+    "titre": "Huit parts, trois coups",
     "genre": "serie",
-    "question": "Qu'est-ce qui a disparu ?"
+    "question": "Coupe cette pizza en huit parts égales, en trois coups de couteau."
+  },
+  {
+    "id": "e02-six-verres",
+    "date": "2026-12-31",
+    "titre": "Six verres",
+    "genre": "serie",
+    "question": "Trois verres pleins, trois vides : fais-les alterner en n'en touchant qu'un seul."
   }
 ]

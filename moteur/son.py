@@ -5,7 +5,8 @@ Dans episode.json :
   "bruitages": [{"quand": "accroche:61", "son": "choc", "plus": 0.0, "vol": 1.0}, ...]
 
 Repères de temps : "debut", "fin", "ligne", "ligne.fin", "ligne:mot". "plus" décale en secondes.
-Ambiances : mystere, groove, silence, suspense, rebours, revelation, fete, fin, nuit (nappe grave et battement de la tour, pour les fins d'épisode).
+Ambiances : mystere, groove, silence, suspense, rebours, revelation, fete, fin, nuit (nappe grave et battement de la tour, pour les fins d'épisode),
+arene, arene-tension, arene-heros, arene-mystere (la série « Erreur de livraison »).
 Liste des bruitages : python moteur/son.py --liste
 """
 import json, re, subprocess, sys, unicodedata
@@ -73,6 +74,10 @@ def cuivre(fs, d=.55):
     t = tps(d); x = np.zeros(len(t))
     for f in fs: x += sum(np.sin(2*np.pi*f*k*t)*np.minimum(1, t*(26/k))/k for k in range(1, 9))
     return adoucir(x*np.exp(-t*3.4), .008, .08) / len(fs)
+def grave(f, d=.5):  # basse longue et saturée
+    t = tps(d); x = np.sin(2*np.pi*np.cumsum(f*(1 + 1.2*np.exp(-t*38)))/SR); return adoucir(np.tanh(2.1*x)*np.exp(-t*2.4), .003, .06)
+def corde(f, d, coupe=1200):  # synthé bref et mat
+    t = tps(d); x = 2*((t*f) % 1) - 1 + .6*(2*((t*f*1.007) % 1) - 1); return adoucir(filtre(x, haut=float(np.clip(coupe, 250, 9000)))*np.exp(-t*11), .003, .02)
 def pied(): return adoucir(glisse(135, 46, .2, .45)*np.exp(-tps(.2)*13) + .25*filtre(bruit(.2), haut=900)*np.exp(-tps(.2)*90), .001)
 def doigts():
     t = tps(.16); return adoucir(filtre(bruit(.16), 1500, 4200)*(np.exp(-t*60) + .5*np.exp(-np.maximum(0, t-.012)*70)*(t > .012)), .0005)
@@ -172,9 +177,43 @@ def b_vent(d=3.0): t = tps(d); return adoucir(filtre(bruit(d), 160, 620)*(.55+.4
 def b_coeur(): return superpose(glisse(78, 42, .2, .5)*np.exp(-tps(.2)*13), apres(.2, .75*glisse(70, 38, .24, .5)*np.exp(-tps(.24)*12)))
 def b_frisson(d=1.6): t = tps(d); return adoucir(sum(np.sin(2*np.pi*f*t*(1+.004*np.sin(2*np.pi*5.5*t+i))) for i, f in enumerate((466, 494, 698, 740)))*np.minimum(1, t/.5)*np.exp(-np.maximum(0, t-.7)*2.2), .05, .3)
 
+# ----- la série « Erreur de livraison »
+def b_boom(d=1.5): t = tps(d); return norme(superpose(1.4*glisse(118, 31, d, .28)*np.exp(-t*3.2), .5*filtre(bruit(d), 60, 900)*np.exp(-t*16), .25*filtre(bruit(d), 2500)*np.exp(-t*30)))
+def b_braam(d=1.9, h=1.0):  # le grand cuivre grave des bandes-annonces
+    t = tps(d); x = np.zeros(len(t))
+    for f in (41.2, 41.5, 61.7, 82.4, 82.9, 123.5): x += 2*((t*f*h) % 1) - 1
+    e = np.minimum(1, t/.03)*np.exp(-t*1.7); a, b = filtre(x, haut=420), filtre(x, haut=1700)
+    return norme(adoucir(np.tanh(.7*(a + b*np.exp(-t*3.5)))*e, .004, .3))
+def b_trappe():  # deux battants de métal qui claquent, puis le vide
+    t = tps(.7); m = sum(np.sin(2*np.pi*f*t + f)*np.exp(-t*r) for f, r in ((143, 13), (226, 16), (391, 19), (612, 24), (987, 30), (1490, 38)))
+    c = superpose(1.2*glisse(190, 52, .3, .35)*np.exp(-tps(.3)*13), .9*filtre(bruit(.3), 400, 4200)*np.exp(-tps(.3)*46), .32*m)
+    return norme(superpose(c, apres(.07, .8*c), .3*apres(.1, filtre(bruit(.55), 180, 1300)*np.sin(np.pi*tps(.55)/.55))))
+def b_buzz(d=.5): t = tps(d); x = sum(np.sign(np.sin(2*np.pi*f*t)) for f in (98, 104, 147)); return norme(adoucir(filtre(x, 90, 2400), .004, .05))
+def b_fouet(): d = .2; t = tps(d); x = bruit(d); return adoucir((filtre(x, 500, 2200)*(1-t/d) + filtre(x, 2200, 9000)*(t/d))*np.exp(-((t-.11)/.045)**2), .004, .02)
+def b_lame():  # la roulette qui sort
+    d = 1.1; t = tps(d); return norme(superpose(sum(np.sin(2*np.pi*f*t + f)*np.exp(-t*r) for f, r in ((3120, 5), (4380, 6), (5710, 7), (7440, 9), (9020, 11)))*np.minimum(1, t/.012), 1.6*filtre(bruit(.16), 3800)*(tps(.16)/.16)**2))
+def b_tranche():  # la roulette dans la croûte
+    d = .34; t = tps(d); g = (rng.uniform(0, 1, len(t)) > .985)*rng.uniform(.3, 1, len(t)); return norme(superpose(filtre(bruit(d), 700, 5200)*np.sin(np.pi*t/d)*.6, filtre(np.convolve(g, np.exp(-np.arange(90)/16), "same"), 900)*2.2, apres(.29, .9*glisse(260, 90, .1, .5)*np.exp(-tps(.1)*26))))
+def b_empile(h=1.0): t = tps(.16); return adoucir(glisse(170*h, 78*h, .16, .5)*np.exp(-t*19) + .5*filtre(bruit(.16), 250, 1500)*np.exp(-t*55), .001)
+def b_lampe(h=1.0): t = tps(.22); return adoucir(.7*np.sign(np.sin(2*np.pi*660*h*t))*np.exp(-t*16) + .6*filtre(bruit(.22), 1800)*np.exp(-t*90), .001)
+def b_alerte(d=.9): t = tps(d); return norme(adoucir(filtre(np.sign(np.sin(2*np.pi*np.cumsum(np.where((t*4.4).astype(int) % 2 == 0, 620, 470))/SR)), 250, 2600), .01, .08))
+def b_cri(d=1.15):  # quelqu'un qui tombe très loin
+    t = tps(d); f = 640*np.exp(-t*1.05)*(1 + .035*np.sin(2*np.pi*7*t)); s = 2*((np.cumsum(f)/SR) % 1) - 1
+    x = 1.0*filtre(s, 640, 1050) + .7*filtre(s, 1150, 1650) + .3*filtre(s, 2500, 3300); return norme(adoucir(x*np.exp(-t*1.9), .02, .25))
+def b_laser(d=.55): t = tps(d); f = 1500*np.exp(-t*3.2)*(1 + .12*np.sin(2*np.pi*46*t)) + 240; return norme(adoucir(np.tanh(1.8*np.sin(2*np.pi*np.cumsum(f)/SR))*(.7+.3*np.sin(2*np.pi*92*t)), .003, .06))
+def b_souffle(d=.7): t = tps(d); return adoucir(filtre(bruit(d), 300, 2400)*np.sin(np.pi*t/d)**2, .05, .1)
+
+def b_verre(h=1.0, d=.9): t = tps(d); return adoucir(sum(a*np.sin(2*np.pi*f*h*t)*np.exp(-t*k) for f, a, k in ((1980, 1, 7), (3170, .6, 10), (5210, .42, 15), (7640, .25, 24))) + .5*filtre(bruit(d), 3500)*np.exp(-t*160), .0008, .05)
+def b_verse(d=1.0):
+    """Un liquide qu'on verse : un filet d'eau et des bulles qui montent dans le verre."""
+    t = tps(d); x = .34*filtre(bruit(d), 900, 5200)*(.75 + .25*np.sin(2*np.pi*13*t + 2*np.sin(2*np.pi*3.1*t)))
+    for i in range(int(d*30)):
+        a = rng.uniform(0, max(.01, d - .09)); f = (330 + 620*a/d)*rng.uniform(.82, 1.25); b = glisse(f, f*1.7, .07, 1.4)*np.exp(-tps(.07)*30)*rng.uniform(.4, 1); i0 = int(a*SR); x[i0:i0+len(b)] += b[: len(x[i0:i0+len(b)])]
+    return adoucir(x, .06, .14)
 SONS = {k[2:]: v for k, v in globals().items() if k.startswith("b_")}
 NIVEAU = {"pop": .34, "plop": .5, "woosh": .3, "tic": .32, "tac": .34, "poum": .62, "boing": .42, "chute": .2, "monte": .2, "choc": .8, "gros_choc": .95, "ding": .3, "juste": .32, "bip": .22, "alarme": .26, "siffle": .2, "trompette": .36, "confettis": .5, "feu": .52, "scratch": .5, "grillons": .1, "tampon": .8, "rate": .42, "cliquetis": .22, "couine": .16, "ronfle": .36, "reveil": .66, "foule": .4, "clavier": .4, "roule": .42, "compteur": .3, "montee": .26,
-          "cloche": .62, "tictour": .5, "goutte": .26, "eclat": .4, "tole": .72, "avale": .4, "pluie": .1, "vent": .3, "coeur": .7, "frisson": .26}
+          "cloche": .62, "tictour": .5, "goutte": .26, "eclat": .4, "tole": .72, "avale": .4, "pluie": .1, "vent": .3, "coeur": .7, "frisson": .26,
+          "boom": .9, "braam": .62, "trappe": .8, "buzz": .34, "fouet": .5, "lame": .3, "tranche": .55, "empile": .6, "lampe": .22, "alerte": .24, "cri": .34, "souffle": .3, "laser": .3, "verre": .3, "verse": .5}
 
 
 # ---------- musique ----------
@@ -203,8 +242,32 @@ class Morceau:
         n = min(len(x), len(self.G) - i); a = (pan + 1) * np.pi / 4
         self.G[i:i+n] += x[:n] * v * np.cos(a) * 1.3; self.D[i:i+n] += x[:n] * v * np.sin(a) * 1.3
 
+    def arene(self, amb, a, b):
+        """La pulsation de l'arène : arene (rythme lourd), arene-tension (le cœur et l'horloge), arene-heros (tout monte), arene-mystere (presque rien)."""
+        dbl = 60 / self.bpm / 4; n = int(np.ceil((b - a) / dbl)); t0 = self.t0 - 12; T = {"arene": 0, "arene-tension": 1, "arene-heros": 2, "arene-mystere": 3}[amb]
+        grille = [0, 0, -4, -2] if T != 2 else [0, 3, -4, -2]; arp = [0, 7, 12, 7, 3, 7, 12, 15, 0, 7, 12, 14, 3, 12, 10, 7]
+        for i in range(n):
+            t = a + i * dbl
+            if t > b - .03: break
+            p, mes = i % 16, (i // 16) % 4; r = t0 + grille[mes]; av = i / max(1, n)
+            if T in (0, 2):
+                if p in ((0, 6, 10) if T == 0 else (0, 4, 8, 12)): self.pose(t, pied(), .74); self.pose(t, grave(hz(r - 12 if r - 12 >= 28 else r), .5 if p == 0 else .3), .62)
+                if p == 8 or (T == 2 and p == 8): self.pose(t, clap(), .5, .1); self.pose(t, filtre(bruit(.16), 900, 7000)*np.exp(-tps(.16)*26), .3, -.1)
+                if p % 2 == 0: self.pose(t, charley(.05), .13 if p % 4 else .09, .35)
+                if mes == 3 and p >= 12: self.pose(t + dbl / 2, charley(.04), .1, .45)
+                self.pose(t, corde(hz(r + 12 + arp[p]), dbl * 1.6, 900 + 1500 * (T == 2) + 500 * np.sin(i * .19)), .13 if T == 0 else .17, .5 * (-1) ** p)
+                if T == 2 and p in (0, 6, 12): self.pose(t, cuivre([hz(r + 12), hz(r + 15), hz(r + 19)], .4), .34)
+            if T == 1:
+                if p in (0, 3): self.pose(t, glisse(74, 40, .2, .5) * np.exp(-tps(.2) * 13), .8 if p == 0 else .55)
+                if p % 4 == 0: self.pose(t, b_tic() if p % 8 == 0 else b_tac(), .34, .3 * (-1) ** (p // 4))
+                self.pose(t, corde(hz(t0 + 12 + [0, 1, 0, 3][p % 4]), dbl * 1.4, 500 + 1500 * av), .1, .4 * (-1) ** p)
+            if T == 3 and p % 8 == 0: self.pose(t, boite(hz(t0 + 24 + [0, 3, 7, 8, 7, 3, 2, 0][(i // 8) % 8]), 1.5), .17, .35 * (-1) ** (i // 8))
+            if p == 0 and b - t > .3:
+                d = min(16 * dbl, b - t); self.pose(t, nappe([hz(r), hz(r + 7), hz(r + 12), hz(r + 15)] if T != 3 else [hz(t0 - 12), hz(t0 - 5), hz(t0 + 3)], d), .16 if T != 3 else .22)
+
     def partie(self, amb, a, b):
         if amb == "silence": return
+        if amb.startswith("arene"): return self.arene(amb, a, b)
         noire = 60 / self.bpm; croche = noire / 2; swing = croche * .12
         clair = amb in ("revelation", "fete", "fin"); grille = self.claire if clair else self.grille
         n = int(np.ceil((b - a) / croche))
@@ -270,12 +333,21 @@ def instant(T, quand):
     if quand == "debut": return 0.0
     if quand == "fin": return T["duree"]
     if ":" in quand:
-        l, m = quand.split(":")
-        for x in T["mots"]:
-            if x["l"] == l and nu(m) in nu(x["txt"]): return x["d"]
+        l, m = quand.split(":"); m, _, k = m.partition("#")
+        vus = [x["d"] for x in T["mots"] if x["l"] == l and nu(m) in nu(x["txt"])]
+        if len(vus) >= int(k or 1): return vus[int(k or 1) - 1]
         raise SystemExit(f"Repère introuvable : {quand}")
     if quand.endswith(".fin"): return T["lignes"][quand[:-4]]["f"]
     return T["lignes"][quand]["d"]
+
+
+def eclaircir(voix, d):
+    """La voix passe devant : on retire le grave et le « nasal », on relève les consonnes, on égalise le volume. Aucune saturation."""
+    a, b = d / "voix-a.wav", d / "voix-b.wav"; sf.write(a, voix, SR)
+    f = "highpass=f=90,equalizer=f=260:t=q:w=1:g=-2.5,equalizer=f=3000:t=q:w=1.1:g=3.5,equalizer=f=7500:t=q:w=1.2:g=2.5,acompressor=threshold=-22dB:ratio=3.2:attack=4:release=90:makeup=2.2,alimiter=limit=0.93:level=false"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", a, "-af", f, "-ar", str(SR), "-ac", "1", b], check=True)
+    y, _ = sf.read(b); a.unlink(); b.unlink(); y = np.pad(y, (0, max(0, len(voix) - len(y))))[: len(voix)]
+    return y / (np.abs(y).max() + 1e-9) * .95
 
 
 def main(dossier):
@@ -283,7 +355,7 @@ def main(dossier):
     T = json.loads((d / "timing.json").read_text("utf-8")); duree = T["duree"]; N = int(duree * SR)
     voix, sr = sf.read(d / "voix.wav"); assert sr == SR
     voix = np.pad(voix, (0, max(0, N - len(voix))))[:N]
-    voix = filtre(voix, bas=75); voix = voix + .22 * filtre(voix, 2600, 6500); voix = np.tanh(1.5 * voix) / np.tanh(1.5)
+    voix = eclaircir(voix, d)
     # musique
     conf = ep.get("musique", {}); M = Morceau(conf, duree)
     parties = [(instant(T, p["quand"]) + p.get("plus", 0), p["ambiance"]) for p in conf.get("parties", [{"quand": "debut", "ambiance": "groove"}])]
@@ -302,7 +374,7 @@ def main(dossier):
     G, D = reverb(G), reverb(D)
     # la musique s'efface sous la voix
     e = np.sqrt(np.convolve(voix ** 2, np.ones(2205) / 2205, "same")); parle = np.convolve((e > .02).astype(float), np.ones(int(.22*SR)) / int(.22*SR), "same")
-    creux = 1 - .56 * np.clip(parle * 1.5, 0, 1); vm = conf.get("volume", 1.0) * .78
+    creux = 1 - .70 * np.clip(parle * 1.5, 0, 1); vm = conf.get("volume", 1.0) * .78
     G, D = G * creux * vm, D * creux * vm
     # bruitages
     BG, BD = np.zeros(N + SR * 3), np.zeros(N + SR * 3)

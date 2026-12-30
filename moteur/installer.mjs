@@ -15,6 +15,12 @@ if (!fs.existsSync(python)) lancer(win ? "python" : "python3", ["-m", "venv", ".
 try { execFileSync(python, ["-c", "import sherpa_onnx, soundfile, scipy, numpy"], { stdio: "ignore" }); }
 catch { lancer(python, ["-m", "pip", "install", "-q", "--disable-pip-version-check", "-r", "moteur/requirements.txt"]); }
 
+// Les voix de la série (Qwen3-TTS) vivent à part : c'est lourd (6 Go de bibliothèques, 4,5 Go de modèle pris sur Hugging Face au premier usage).
+const pythonVoix = path.join(racine, ".venv-voix", win ? "Scripts/python.exe" : "bin/python");
+if (!fs.existsSync(pythonVoix)) lancer(win ? "python" : "python3", ["-m", "venv", ".venv-voix"]);
+try { execFileSync(pythonVoix, ["-c", "import importlib.util as u; assert u.find_spec('qwen_tts') and u.find_spec('torch') and u.find_spec('soundfile')"], { stdio: "ignore" }); }
+catch { lancer(pythonVoix, ["-m", "pip", "install", "-q", "--disable-pip-version-check", "torch==2.16.0", "torchaudio==2.11.1", "qwen-tts==0.1.1", "transformers==4.57.3", "soundfile"]); }
+
 const modeles = path.join(racine, "modeles");
 fs.mkdirSync(modeles, { recursive: true });
 const base = "https://github.com/k2-fsa/sherpa-onnx/releases/download";

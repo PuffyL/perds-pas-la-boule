@@ -1,9 +1,75 @@
 {
-  "boule": { "sid": 3, "vitesse": 0.97 },
-  "hugo": { "sid": 5, "vitesse": 1.02 },
-  "horloger": { "sid": 6, "vitesse": 0.8, "hauteur": -1.0, "effet": "salle" },
-  "nora": { "sid": 2, "vitesse": 1.0, "effet": "radio" },
-  "passant": { "sid": 8, "vitesse": 1.02 },
-  "passante": { "sid": 1, "vitesse": 1.02 },
-  "vieux": { "sid": 9, "vitesse": 0.95 }
+  "boule": {
+    "voix": "boule",
+    "debits": [
+      6.2,
+      7.4
+    ],
+    "sid": 3,
+    "debit": 4.8,
+    "trou": 0.14
+  },
+  "hugo": {
+    "sid": 5,
+    "vitesse": 1.02
+  },
+  "horloger": {
+    "sid": 6,
+    "vitesse": 0.8,
+    "hauteur": -1.0,
+    "effet": "salle"
+  },
+  "nora": {
+    "sid": 2,
+    "vitesse": 1.0,
+    "effet": "radio"
+  },
+  "passant": {
+    "sid": 8,
+    "vitesse": 1.02
+  },
+  "passante": {
+    "sid": 1,
+    "vitesse": 1.02
+  },
+  "vieux": {
+    "sid": 9,
+    "vitesse": 0.95
+  },
+  "norbert": {
+    "voix": "norbert",
+    "debits": [
+      4.9,
+      6.2
+    ],
+    "sid": 6,
+    "debit": 4.4,
+    "trou": 0.18
+  },
+  "hadrien": {
+    "voix": "hadrien",
+    "debits": [
+      5.4,
+      6.8
+    ],
+    "sid": 5,
+    "debit": 4.8,
+    "trou": 0.14
+  },
+  "odette": {
+    "voix": "odette",
+    "debits": [
+      5.2,
+      6.4
+    ],
+    "sid": 2,
+    "debit": 4.5,
+    "trou": 0.16
+  },
+  "professeure": {
+    "sid": 4,
+    "debit": 5.0,
+    "vitesse": 0.95,
+    "etapes": 24
+  }
 }

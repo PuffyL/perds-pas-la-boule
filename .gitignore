@@ -1,6 +1,7 @@
 node_modules/
 modeles/
 .venv/
+.venv-voix
 sortie/
 *.log
 .DS_Store

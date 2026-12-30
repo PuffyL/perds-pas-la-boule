@@ -11,8 +11,8 @@ export const tailleQuiTient = (lignes: string[], max: number, voulue: number) =>
 
 /* ---------- Sous-titres karaoké ---------- */
 const OUTILS = new Set(["de", "du", "des", "le", "la", "les", "un", "une", "et", "à", "a", "au", "aux", "en", "il", "elle", "on", "ou", "y", "ce", "sa", "son", "ses", "ta", "ton", "tes", "que", "qui", "si", "se", "ne", "par", "pour", "dans", "sur", "est", "c'est"]);
-type Groupe = { mots: { txt: string; d: number; f: number }[]; d: number; f: number };
-const grouper = (mots: { l: string; txt: string; d: number; f: number }[], maxLettres: number): Groupe[] => {
+export type Groupe = { mots: { txt: string; d: number; f: number }[]; d: number; f: number };
+export const grouper = (mots: { l: string; txt: string; d: number; f: number }[], maxLettres: number): Groupe[] => {
   const g: Groupe[] = [];
   let c: Groupe | null = null, ligne = "";
   for (const m of mots) {

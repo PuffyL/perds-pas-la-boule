@@ -8,7 +8,7 @@ const fiches = require.context("../episodes", true, /episode\.json$/);
 
 const attente = delayRender("polices");
 const police = (nom: string, fichier: string, poids: string) => new FontFace(nom, `url(${staticFile(`polices/${fichier}`)}) format("woff2")`, { weight: poids });
-Promise.all([police("Bowlby", "bowlby-one.woff2", "400"), police("Rubik", "rubik-800.woff2", "800"), police("Rubik", "rubik-600.woff2", "600")].map((f) => f.load()))
+Promise.all([police("Anton", "anton.woff2", "400"), police("Bowlby", "bowlby-one.woff2", "400"), police("Rubik", "rubik-800.woff2", "800"), police("Rubik", "rubik-600.woff2", "600")].map((f) => f.load()))
   .then((l) => { l.forEach((f) => document.fonts.add(f)); continueRender(attente); });
 
 type Props = { id: string; timing: Timing | null; zones: boolean; son: boolean };

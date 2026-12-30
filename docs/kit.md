@@ -1,6 +1,8 @@
 # Le kit d'animation
 
-Un épisode = `episodes/<id>/episode.json` + `episodes/<id>/scene.tsx`. L'épisode 001 est l'exemple de référence : le lire avant d'écrire le suivant.
+La base commune à toutes les vidéos. **Pour la série « Erreur de livraison », lire d'abord `docs/arene.md`** : personnages, décors, plans et textes de l'arène s'ajoutent à ce qui suit, et l'épisode de référence est `episodes/e01-huit-parts/`.
+
+Un épisode = `episodes/<id>/episode.json` + `episodes/<id>/scene.tsx`. 
 
 ## Le temps, calé sur la voix
 ```tsx

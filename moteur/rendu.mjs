@@ -1,6 +1,6 @@
 // Rendu Remotion : images de contrôle ou vidéo complète.
 //   node moteur/rendu.mjs images <id> 0.5,2,3.4   -> sortie/<id>/img-*.jpg + planche.jpg
-//   node moteur/rendu.mjs video <id>              -> sortie/<id>/<id>.mp4, par morceaux de 10 s, un navigateur par processeur
+//   node moteur/rendu.mjs video <id>              -> sortie/<id>/<id>.mp4, par morceaux de 6 s, un navigateur par processeur
 //   node moteur/rendu.mjs video <id> --passages 0-3,41-47   ne redessine que les morceaux touchés (la durée ne doit pas avoir changé)
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
@@ -56,7 +56,7 @@ if (mode === "images") {
   console.log(`Planche : ${path.join(sortie, "planche.jpg")} (${col} x ${lig})`);
 } else {
   const output = path.join(sortie, `${id}.mp4`), dossier = path.join(sortie, "morceaux"), fps = composition.fps, n = composition.durationInFrames;
-  const ip = process.argv.indexOf("--passages"), passages = ip > 0 ? process.argv[ip + 1].split(",").map((x) => x.split("-").map(Number)) : null, pas = 10 * fps, plages = [];
+  const ip = process.argv.indexOf("--passages"), passages = ip > 0 ? process.argv[ip + 1].split(",").map((x) => x.split("-").map(Number)) : null, pas = 6 * fps, plages = [];
   for (let k = 0; k < n; k += pas) plages.push([k, Math.min(n, k + pas) - 1]);
   if (plages.length > 1 && plages.at(-1)[1] - plages.at(-1)[0] < 2 * fps) { const der = plages.pop(); plages.at(-1)[1] = der[1]; }
   fs.mkdirSync(dossier, { recursive: true });

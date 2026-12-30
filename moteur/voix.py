@@ -5,10 +5,11 @@ Dans episode.json, une ligne s'écrit :
   [affiché|prononcé] : le sous-titre montre « 61 », la voix dit « soixante et une ».
   {"id": "rebours", "silence": 6.0} : un silence de 6 s (compte à rebours, plan muet).
   {"id": "h1", "qui": "hugo", "dit": "Tout est normal."} : une autre voix, prise dans moteur/roles.json
-  (sid, vitesse, hauteur en demi-tons, effet « radio » ou « salle »). Sans « qui », c'est la boule.
+  (sid, vitesse ou « debit » en syllabes par seconde, hauteur en demi-tons, effet « radio » ou « salle »). Sans « qui », c'est la boule.
+Un rôle avec « voix » parle avec Qwen3-TTS (voix/<nom>.wav, moteur/dire.py) ; un rôle avec « sid », avec Supertonic. « debit » : syllabes par seconde.
 timing.json contient aussi « niveau » : le volume de la voix image par image, pour faire bouger les bouches.
 """
-import json, re, sys, unicodedata
+import hashlib, json, re, subprocess, sys, unicodedata
 from pathlib import Path
 import numpy as np
 import sherpa_onnx as so
@@ -62,6 +63,37 @@ def decouper(dit):
         else:
             morceaux.append((bloc, bloc))
     return morceaux
+
+
+def rose(n, graine=4):
+    """Bruit rose, puissance 1 : sert à vérifier qu'une prise reste compréhensible dans le bruit."""
+    X = np.fft.rfft(np.random.default_rng(graine).normal(size=n)); f = np.arange(len(X)); f[0] = 1
+    y = np.fft.irfft(X / np.sqrt(f), n); return y / np.sqrt((y ** 2).mean())
+
+
+def syllabes(texte):
+    """Compte approximatif des syllabes prononcées (les « e » muets de fin de mot ne comptent pas)."""
+    n = 0
+    for mot in re.findall(r"[a-zàâäéèêëîïôöùûüÿçœæ']+", texte.lower()):
+        for m in mot.split("'"):
+            m = "".join(c for c in unicodedata.normalize("NFD", m.replace("œ", "e").replace("qu", "k").replace("gu", "g")) if c.isalpha())
+            k = len(re.findall(r"[aeiouy]+", m))
+            if k > 1 and re.search(r"[^aeiouy](e|es|ent)$", m) and not re.search(r"(é|è|ée|és)$", mot): k -= 1
+            n += max(k, 1 if re.search(r"[aeiouy]", m) else 0)
+    return max(1, n)
+
+
+def debit(x, sr, texte):
+    """Syllabes par seconde, sans compter les silences. Au-dessus de 6, on perd des mots sur un téléphone."""
+    env = enveloppe(x, sr); parle = env > max(0.012, 0.05 * float(np.percentile(env, 95)))
+    trous, i, n = 0, 0, len(x)
+    while i < n:
+        if parle[i]: i += 1; continue
+        j = i
+        while j < n and not parle[j]: j += 1
+        if (j - i) / sr > 0.10: trous += j - i
+        i = j
+    return syllabes(texte) / max(0.2, (n - trous) / sr)
 
 
 def enveloppe(x, sr):
@@ -170,6 +202,88 @@ def habiller(x, sr, effet):
     return x
 
 
+def resserrer(x, sr, trou_max=0.30):
+    """Raccourcit les silences à l'intérieur d'une phrase : le rythme reste vif sans accélérer les mots."""
+    env = enveloppe(x, sr); parle = env > max(0.010, 0.045 * float(np.percentile(env, 95))); out, i, n = [], 0, len(x)
+    while i < n:
+        j = i
+        while j < n and parle[j] == parle[i]: j += 1
+        if not parle[i] and (j - i) / sr > trou_max and i > 0 and j < n:
+            g = int(trou_max * sr / 2); out += [x[i:i + g], x[j - g:j]]
+        else: out.append(x[i:j])
+        i = j
+    return np.concatenate(out)
+
+
+def etirer(x, sr, k):
+    """Change le tempo sans changer la hauteur (k > 1 : plus vite)."""
+    if abs(k - 1) < 0.03: return x
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", f"atempo={k:.3f}", "-f", "f32le", "-"], input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(r.stdout, np.float32).copy()
+
+
+def noter(oreille, mots, x, sr):
+    """Renvoie (note, début des mots, texte entendu, accord net, accord dans le bruit)."""
+    texte, jetons = ecouter(oreille, x, sr); debuts, net = aligner(mots, jetons, len(x) / sr); fort = np.sqrt((x[np.abs(x) > 0.01] ** 2).mean())
+    bruit = aligner(mots, ecouter(oreille, x + (rose(len(x)) * fort * 0.7).astype(np.float32), sr)[1], len(x) / sr)[1]
+    return net + bruit, debuts, texte, net, bruit
+
+
+def supertonic(L, r, ton, phrase, mots, tts, oreille, sr):
+    """L'ancien moteur, plus léger : sert de secours et aux épisodes d'avant la série."""
+    meilleur, allure, voulu = None, L.get("vitesse", r.get("vitesse", 1.08)), L.get("debit", r.get("debit"))
+    def dire(v):
+        g = so.GenerationConfig()
+        g.sid, g.speed, g.num_steps, g.extra = r.get("sid", 3), v * 2 ** (-ton / 12), r.get("etapes", 16), {"lang": "fr"}
+        y = transposer(np.array(tts.generate(phrase, g).samples, dtype=np.float32), ton)
+        on = np.where(enveloppe(y, sr) > 0.015)[0]
+        return y[max(0, on[0] - int(0.02 * sr)): min(len(y), on[-1] + int(0.05 * sr))]
+    if voulu:  # la voix de synthèse accélère sur les phrases courtes : on règle l'allure sur un débit constant
+        for _ in range(2):
+            allure = float(np.clip(allure * voulu / debit(dire(allure), sr, phrase), 0.62, 1.25))
+    for essai in range(5):  # on garde la prise qui se comprend le mieux, même brouillée par du bruit (un téléphone dans le métro)
+        x = dire(allure * (1 - 0.02 * essai))
+        texte, jetons = ecouter(oreille, x, sr)
+        debuts, score = aligner(mots, jetons, len(x) / sr)
+        fort = np.sqrt((x[np.abs(x) > 0.01] ** 2).mean())
+        brouille = aligner(mots, ecouter(oreille, x + (rose(len(x)) * fort * 0.7).astype(np.float32), sr)[1], len(x) / sr)[1]
+        if meilleur is None or score + brouille > meilleur[4]:
+            meilleur = (score, x, texte, debuts, score + brouille)
+        if score >= 0.98 and brouille >= 0.95:
+            break
+    return meilleur
+
+
+def prises(ep, roles, oreille, sr, dossier):
+    """Fait dire à Qwen3-TTS (moteur/dire.py) les phrases des rôles qui ont une « voix », et garde la meilleure prise de chacune."""
+    L = [l for l in ep["lignes"] if "dit" in l and "voix" in roles[l.get("qui", "boule")]]
+    if not L: return {}
+    cache = dossier / "prises"; cache.mkdir(exist_ok=True); retenues, reste = {}, L
+    python = RACINE / ".venv-voix" / "bin" / "python"
+    for graine in (1, 2, 3):
+        demandes = []
+        for l in reste:
+            r = roles[l.get("qui", "boule")]; texte = " ".join(p for _, p in decouper(l["dit"])).replace("\u00a0", " ")
+            cle = hashlib.sha1((RACINE / "voix" / f"{r['voix']}.wav").read_bytes() + texte.encode()).hexdigest()[:12]; l["_cle"], g = cle, l.get("graine", 0) + graine
+            l["_f"] = cache / f"{cle}-{g}.wav"
+            if not l["_f"].exists(): demandes.append({"cle": cle, "voix": r["voix"], "texte": texte, "graine": g})
+        if demandes:
+            (cache / "demandes.json").write_text(json.dumps(demandes, ensure_ascii=False), "utf-8")
+            subprocess.run([str(python), str(RACINE / "moteur" / "dire.py"), str(cache / "demandes.json"), str(cache)], check=True, stderr=subprocess.DEVNULL)
+        encore = []
+        for l in reste:
+            r = roles[l.get("qui", "boule")]; y, s0 = sf.read(l["_f"], dtype="float32"); mots = decouper(l["dit"]); phrase = " ".join(p for _, p in mots)
+            y = resample_poly(y, sr // 100, s0 // 100).astype(np.float32); y = y / (np.abs(y).max() + 1e-6) * 0.82; on = np.where(enveloppe(y, sr) > 0.012)[0]
+            y = resserrer(y[max(0, on[0] - int(0.02 * sr)): min(len(y), on[-1] + int(0.06 * sr))], sr, l.get("trou", r.get("trou", 0.26)))
+            d, (bas, haut) = debit(y, sr, phrase), r.get("debits", [4.4, 5.8]); k = np.clip((l["debit"] / d) if "debit" in l else (bas / d if d < bas else haut / d if d > haut else 1), 0.84, 1.22)
+            y = etirer(y, sr, float(k)); n = noter(oreille, mots, y, sr)
+            if l["id"] not in retenues or n[0] > retenues[l["id"]][0]: retenues[l["id"]] = (n[0], y, n[1], n[2], n[3], n[4])
+            if retenues[l["id"]][3 + 1] < 0.95 or retenues[l["id"]][5] < 0.88: encore.append(l)
+        reste = encore
+        if not reste: break
+    return retenues
+
+
 def main(dossier):
     dossier = Path(dossier)
     ep = json.loads((dossier / "episode.json").read_text("utf-8"))
@@ -177,8 +291,10 @@ def main(dossier):
     sortie.mkdir(parents=True, exist_ok=True)
     v = ep.get("voix", {})
     roles = json.loads((RACINE / "moteur" / "roles.json").read_text("utf-8"))
-    tts, oreille = charger_voix(), charger_oreille()
-    sr = tts.sample_rate
+    oreille, sr = charger_oreille(), 44100
+    for q in roles: roles[q].update(v.get("roles", {}).get(q, {}))
+    faites = prises(ep, roles, oreille, sr, sortie)
+    tts = charger_voix() if any("dit" in L and L["id"] not in faites for L in ep["lignes"]) else None
     piste, t = [np.zeros(int(ep.get("debut", 0.10) * sr), np.float32)], ep.get("debut", 0.10)
     lignes, mots_out, alertes, queues = {}, [], [], []
     for L in ep["lignes"]:
@@ -191,24 +307,10 @@ def main(dossier):
         phrase = " ".join(p for _, p in mots)
         r = {**roles["boule"], **v} if "qui" not in L else {**roles[L["qui"]], **v.get("roles", {}).get(L["qui"], {})}
         ton = L.get("hauteur", r.get("hauteur", 0))
-        meilleur = None
-        for essai in range(5):
-            g = so.GenerationConfig()
-            g.sid = r.get("sid", 3)
-            g.speed = L.get("vitesse", r.get("vitesse", 1.08)) * (1 - 0.02 * essai) * 2 ** (-ton / 12)
-            g.num_steps = r.get("etapes", 16)
-            g.extra = {"lang": "fr"}
-            x = transposer(np.array(tts.generate(phrase, g).samples, dtype=np.float32), ton)
-            env = enveloppe(x, sr)
-            on = np.where(env > 0.015)[0]
-            x = x[max(0, on[0] - int(0.02 * sr)): min(len(x), on[-1] + int(0.05 * sr))]
-            texte, jetons = ecouter(oreille, x, sr)
-            debuts, score = aligner(mots, jetons, len(x) / sr)
-            if meilleur is None or score > meilleur[0]:
-                meilleur = (score, x, texte, debuts)
-            if score >= 0.96:
-                break
-        score, x, texte, debuts = meilleur
+        if L["id"] in faites:
+            _, x, debuts, texte, score, brouille = faites[L["id"]]; net = score + brouille
+        else:
+            score, x, texte, debuts, net = supertonic(L, r, ton, phrase, mots, tts, oreille, sr)
         x = x / (np.abs(x).max() + 1e-6) * 0.82
         k = int(0.006 * sr)
         x[:k] *= np.linspace(0, 1, k)
@@ -221,7 +323,7 @@ def main(dossier):
         for i, (aff, _) in enumerate(mots):
             fin = debuts[i + 1] if i + 1 < len(mots) else duree
             mots_out.append({"l": L["id"], "txt": aff, "d": round(t + debuts[i], 3), "f": round(t + fin, 3)})
-        print(f"{L['id']:<14}{duree:5.2f} s  accord {score:.2f}  {texte}")
+        print(f"{L['id']:<14}{duree:5.2f} s  accord {score:.2f}, dans le bruit {net - score:.2f}  débit {debit(x, sr, phrase):.1f}  {texte}")
         pause = L.get("pause", 0.22)
         y = habiller(x * L.get("vol", 1.0), sr, L.get("effet", r.get("effet")))
         depart = sum(len(q) for q in piste)
