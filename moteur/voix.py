@@ -9,7 +9,7 @@ Dans episode.json, une ligne s'écrit :
 Un rôle avec « voix » parle avec Qwen3-TTS (voix/<nom>.wav, moteur/dire.py) ; un rôle avec « sid », avec Supertonic. « debit » : syllabes par seconde.
 timing.json contient aussi « niveau » : le volume de la voix image par image, pour faire bouger les bouches.
 """
-import hashlib, json, re, subprocess, sys, unicodedata
+import hashlib, json, os, re, subprocess, sys, unicodedata
 from pathlib import Path
 import numpy as np
 import sherpa_onnx as so
@@ -272,7 +272,8 @@ def prises(ep, roles, oreille, sr, dossier, voix=RACINE / "voix"):
             if not l["_f"].exists(): demandes.append({"cle": cle, "voix": r["voix"], "texte": texte, "graine": g})
         if demandes:
             (cache / "demandes.json").write_text(json.dumps(demandes, ensure_ascii=False), "utf-8")
-            subprocess.run([str(python), str(RACINE / "moteur" / "dire.py"), str(cache / "demandes.json"), str(cache), str(voix)], check=True, stderr=subprocess.DEVNULL)
+            subprocess.run([str(python), str(RACINE / "moteur" / "dire.py"), str(cache / "demandes.json"), str(cache), str(voix)], check=True, stderr=subprocess.DEVNULL,
+                           env={**os.environ, **({} if voix == RACINE / "voix" else {"HF_HUB_DISABLE_XET": "1"})})  # sans quoi le modèle se télécharge depuis une adresse fermée ici
         encore = []
         for l in reste:
             r = roles[l.get("qui", "boule")]; y, s0 = sf.read(l["_f"], dtype="float32"); mots = decouper(l["dit"]); phrase = " ".join(p for _, p in mots)
