@@ -39,7 +39,8 @@ node moteur/fabriquer.mjs <id> --sans-voix
 
 1. Son dessin dans le kit : `perso({ peau, habit, tenue, cheveux, ... })`, et sa couleur dans `ROLES`.
 2. Son rôle dans `chaine.json` : `description` (qui parle, sans jamais citer une personne réelle), `modele` (une phrase d'une dizaine de secondes, dans son caractère), `sid` (la voix provisoire) et `debit`.
-3. Sa voix : `.venv/bin/python moteur/dessiner.py <nom> <rôle>`. Trois essais, le plus compréhensible est gardé dans `voix/`. Une voix existante n'est jamais refaite : elle est fixe.
+   Le ton de `modele` décide de la hauteur de la voix : une phrase criée donne une voix aiguë. L'écrire calme.
+3. Sa voix : `.venv/bin/python moteur/dessiner.py <nom> <rôle>`. Trois essais, le plus compréhensible, à la bonne hauteur, est gardé dans `voix/`. Une voix existante n'est jamais refaite : elle est fixe.
 
 **Un personnage secret** n'entre dans le dépôt, qui est public, que le jour où son épisode est fabriqué. Pareil pour les bibles, les réponses et les fins : jamais ici, même en commentaire.
 
