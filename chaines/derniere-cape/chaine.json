@@ -1,0 +1,287 @@
+{
+ "titre": "La Dernière Cape",
+ "prefixe": "dc",
+ "duree": [
+  61,
+  100
+ ],
+ "garde": 2,
+ "crf": 23,
+ "roles": {
+  "pli": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de soixante-trois ans, voix sèche, drôle et juste, une patronne de pressing qui mène son monde au pas.",
+   "modele": "Silence dans le pressing ! Une cape, ça se lave à trente degrés, et ça se repasse sans un faux pli. Celui qui se trompe part au vestiaire. Correct.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 1,
+   "debit": 4.6
+  },
+  "tiede": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de trente-quatre ans, voix douce et un peu basse, timide, il s'excuse au début de ses phrases.",
+   "modele": "Pardon. Je ne voudrais pas déranger. Moi, je rends les choses tièdes. C'est tout. Voilà. Mais je peux essayer, si vous voulez.",
+   "debits": [
+    4.2,
+    5.4
+   ],
+   "trou": 0.18,
+   "sid": 2,
+   "debit": 4.6
+  },
+  "eclat": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de trente et un ans, voix chaude et large, emphase de bande-annonce, très content de lui.",
+   "modele": "Regardez bien, mes amis, car vous allez assister à l'histoire ! Le vent se lève, ma cape s'envole, et moi, je n'ai même pas peur !",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 3,
+   "debit": 4.6
+  },
+  "demi-tour": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de vingt-six ans, voix nette et rapide, un sourire dans la voix, coursière à vélo.",
+   "modele": "Tu me lances un truc ? Il te revient. Une balle, un ballon, une facture ! Par contre, pas plus grand qu'une porte, j'ai mes limites.",
+   "debits": [
+    5.6,
+    7.0
+   ],
+   "trou": 0.18,
+   "sid": 4,
+   "debit": 4.6
+  },
+  "avant-hier": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de soixante-neuf ans, voix grave et lente, très sûr de lui, un voyant solennel.",
+   "modele": "Je vois. Je vois très clairement cette pièce, telle qu'elle était il y a deux jours. Il y avait une chaise, ici. Et elle était bleue.",
+   "debits": [
+    4.2,
+    5.4
+   ],
+   "trou": 0.18,
+   "sid": 5,
+   "debit": 4.6
+  },
+  "sous-titre": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de quarante ans, voix timide, presque un murmure, il parle le moins possible.",
+   "modele": "Bonjour. Je n'ai rien à dire. Enfin, si, mais je préfère ne pas y penser. Sinon, tout le monde va le savoir.",
+   "debits": [
+    4.2,
+    5.4
+   ],
+   "trou": 0.18,
+   "sid": 6,
+   "debit": 4.6
+  },
+  "chaussette": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de cinquante-deux ans, voix ronde et forte, une voix de marché.",
+   "modele": "Allez, allez, on me donne une chaussette, et je vous trouve la deuxième ! Sous le lit, derrière le meuble, chez le voisin, je trouve tout !",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 7,
+   "debit": 4.6
+  },
+  "petit-format": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de trente-huit ans, voix très grave et très douce, un géant délicat.",
+   "modele": "Je peux rétrécir. De deux centimètres. Je sais, ça ne se voit pas beaucoup. Mais au cinéma, les gens de derrière sont contents.",
+   "debits": [
+    4.2,
+    5.4
+   ],
+   "trou": 0.18,
+   "sid": 8,
+   "debit": 4.6
+  },
+  "al-dente": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de quarante-sept ans, voix vive et précise, un cuisinier vexé d'avance.",
+   "modele": "Stop ! Maintenant ! Pas dans dix secondes, maintenant ! C'est prêt, c'est parfait, et si vous attendez encore, je ne réponds plus de rien.",
+   "debits": [
+    5.6,
+    7.0
+   ],
+   "trou": 0.18,
+   "sid": 9,
+   "debit": 4.6
+  },
+  "nuage": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de vingt-neuf ans, voix traînante et enrhumée, résignée.",
+   "modele": "Il pleut. Enfin, sur moi. Vous, ça va, vous êtes au sec. Je fais tomber la pluie, mais seulement ici. J'ai l'habitude, vous savez.",
+   "debits": [
+    4.2,
+    5.4
+   ],
+   "trou": 0.18,
+   "sid": 0,
+   "debit": 4.6
+  },
+  "colle": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de vingt-deux ans, voix aiguë et paniquée.",
+   "modele": "Ne me touchez pas ! Non, vraiment, ne me touchez pas, on va rester collés ! Dix minutes, au moins ! La dernière fois, c'était un autobus !",
+   "debits": [
+    5.6,
+    7.0
+   ],
+   "trou": 0.18,
+   "sid": 1,
+   "debit": 4.6
+  },
+  "mousse": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de quarante et un ans, voix cassée, toujours au bord d'un énorme éclat de rire.",
+   "modele": "Ah non, ne me faites pas rire ! Quand je ris, ça mousse, et après, c'est moi qui passe la serpillière ! Oh là là, trop tard !",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 2,
+   "debit": 4.6
+  },
+  "moustache": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de trente-six ans, voix élégante, ton de vendeur de grand magasin.",
+   "modele": "Approchez, chère madame. Une moustache fine, ou plutôt généreuse ? Elle pousse en une seconde, et elle vous ira à merveille. Pendant une minute.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 3,
+   "debit": 4.6
+  },
+  "dernier-mot": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de trente-trois ans, voix posée et coupante, elle conclut toujours.",
+   "modele": "Vous avez fini ? Bien. Alors j'ajoute une chose, et après moi, plus personne ne parle. C'est moi qui ai raison. Voilà.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 4,
+   "debit": 4.6
+  },
+  "bocal": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de cinquante-huit ans, voix bourrue et fière.",
+   "modele": "Des cornichons, de la confiture, des olives ! Moi, tout ce qui se visse, je l'ouvre. Du premier coup. Et sans torchon, s'il vous plaît.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 5,
+   "debit": 4.6
+  },
+  "pigeonne": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de trente-cinq ans, voix aérienne, un peu essoufflée, rêveuse.",
+   "modele": "Ils arrivent. Je leur ai parlé ce matin, ils ont dit oui. Enfin, je crois. Avec les pigeons, il faut savoir attendre un petit peu.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 6,
+   "debit": 4.6
+  },
+  "berceuse": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de soixante et un ans, voix de velours, chaque phrase finit presque en bâillant.",
+   "modele": "Il était une fois, dans une vallée très calme, un petit village où tout le monde avait déjà bien sommeil. Et la nuit tombait, doucement.",
+   "debits": [
+    4.2,
+    5.4
+   ],
+   "trou": 0.18,
+   "sid": 7,
+   "debit": 4.6
+  },
+  "clin": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de vingt-sept ans, débit de mitraillette, surexcité.",
+   "modele": "Vous avez vu ? Non ? Je recommence ! Là, vous avez vu ? Toujours pas ? C'est normal, je suis l'homme le plus rapide du monde, des paupières !",
+   "debits": [
+    5.6,
+    7.0
+   ],
+   "trou": 0.18,
+   "sid": 8,
+   "debit": 4.6
+  },
+  "cuillere": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de quarante-sept ans, voix tintante et très polie.",
+   "modele": "Excusez-moi, je crois que votre petite cuillère me suit. C'est plus fort qu'elle. Je vous la rends lundi, avec les douze autres.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 9,
+   "debit": 4.6
+  },
+  "feu-vert": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de trente-neuf ans, voix franche et forte, une voix de chantier.",
+   "modele": "Allez, on avance, c'est vert ! Avec moi, c'est toujours vert ! Le rouge, je connais pas, je l'ai jamais vu de ma vie !",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 0,
+   "debit": 4.6
+  },
+  "trois-centimetres": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de trente ans, voix calme et légère, sereine.",
+   "modele": "Je vole. Vraiment. Regardez sous mes pieds : trois centimètres. Ce n'est pas beaucoup, mais je n'ai jamais marché dans une flaque.",
+   "debits": [
+    4.2,
+    5.4
+   ],
+   "trou": 0.18,
+   "sid": 1,
+   "debit": 4.6
+  },
+  "pain-chaud": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de quarante-quatre ans, voix moelleuse, voix du matin, généreuse.",
+   "modele": "Bonjour, bonjour ! Oui, c'est moi, l'odeur. Non, je n'ai pas de croissants sur moi. On me suit dans la rue, c'est assez agréable.",
+   "debits": [
+    4.2,
+    5.4
+   ],
+   "trou": 0.18,
+   "sid": 2,
+   "debit": 4.6
+  },
+  "passe-porte": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de cinquante-cinq ans, voix mystérieuse, elle chuchote pour rien.",
+   "modele": "Personne ne m'arrête. Aucune porte ne me résiste. Je passe au travers, comme une ombre. À condition, bien sûr, qu'elle soit ouverte.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 3,
+   "debit": 4.6
+  },
+  "double-noeud": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de vingt-huit ans, voix malicieuse, un farceur qui se retient de rire.",
+   "modele": "Moi ? Je n'ai rien fait du tout. Mais à votre place, je regarderais mes lacets avant de courir. Je dis ça, je ne dis rien.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 4,
+   "debit": 4.6
+  },
+  "contretemps": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de trente-deux ans, voix un peu décalée, elle laisse un blanc avant de parler.",
+   "modele": "Et là, j'arrête le temps. Voilà, c'est fait. Vous n'avez rien remarqué ? Moi non plus. C'est tout le problème, je m'arrête avec.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 5,
+   "debit": 4.6
+  }
+ }
+}

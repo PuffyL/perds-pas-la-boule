@@ -1,0 +1,100 @@
+{
+ "titre": "Le Sixième Détail",
+ "prefixe": "sd",
+ "duree": [
+  61,
+  100
+ ],
+ "garde": 2,
+ "crf": 23,
+ "roles": {
+  "gabriel": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de quarante-sept ans, voix grave et posée, presque chuchotée, débit lent, calme, un peu insolent, un sourire en coin.",
+   "modele": "Ne m'écoute pas. Regarde. Il y a cinq détails dans cette pièce que tout le monde a vus. Le sixième, lui, est devant toi depuis le début.",
+   "debits": [
+    4.2,
+    5.4
+   ],
+   "trou": 0.18,
+   "sid": 3,
+   "debit": 4.6
+  },
+  "ines": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de trente-quatre ans, voix médium, vive et nette, lieutenante de police, rapide et drôle.",
+   "modele": "D'accord. La porte est fermée, la vitrine est cassée, et personne n'a rien vu. Classique ! On reprend depuis le début, et cette fois, on note tout.",
+   "debits": [
+    5.6,
+    7.0
+   ],
+   "trou": 0.18,
+   "sid": 4,
+   "debit": 4.6
+  },
+  "delmas": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de soixante et un ans, voix ronde, chaleureuse, un grand-père distingué, très aimable.",
+   "modele": "Mais entrez donc, mes amis ! Quel plaisir de vous voir. Je ne peux pas rester longtemps, hélas. Un concert m'attend, vous savez ce que c'est.",
+   "debits": [
+    4.2,
+    5.4
+   ],
+   "trou": 0.18,
+   "sid": 5,
+   "debit": 4.6
+  },
+  "hector": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de soixante-dix ans, voix sèche et théâtrale, un notable outré qui s'écoute parler.",
+   "modele": "C'est une honte ! Un scandale ! Cette maison est dans ma famille depuis toujours. Rattrapez-le, enfin, au lieu de regarder mes rideaux !",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 6,
+   "debit": 4.6
+  },
+  "mathilde": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de quarante ans, voix basse et tendue, elle retient sa colère.",
+   "modele": "Je n'ai rien à cacher. J'étais à table, comme tout le monde. Vous pouvez poser la question dix fois, la réponse ne changera pas.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 7,
+   "debit": 4.6
+  },
+  "basile": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de soixante-cinq ans, voix usée, très lente, un vieux domestique poli.",
+   "modele": "Je sers dans cette maison depuis quarante ans, monsieur. J'ai débarrassé la table, puis j'ai rallumé le feu. Je n'ai rien remarqué d'autre.",
+   "debits": [
+    4.2,
+    5.4
+   ],
+   "trou": 0.18,
+   "sid": 8,
+   "debit": 4.6
+  },
+  "irene": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de cinquante-cinq ans, voix mûre et coupante, sûre d'elle, une experte impatiente.",
+   "modele": "Soyons sérieux. Cet objet est unique, il est invendable, et je suis la première à le savoir. Alors dites-moi pourquoi je l'aurais pris.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 9,
+   "debit": 4.6
+  },
+  "loup": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Jeune homme de vingt-deux ans, voix hésitante et légère, un peu essoufflée, il cherche ses mots.",
+   "modele": "Euh... moi, je jouais de la musique, et puis j'ai mangé en cuisine. J'ai pris quelques photos, aussi. C'est grave ? Je peux vous les montrer.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 0,
+   "debit": 4.6
+  }
+ }
+}

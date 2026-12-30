@@ -8,6 +8,7 @@ import numpy as np
 import soundfile as sf
 
 sys.path.insert(0, str(Path(__file__).parent))
+from chaines import chaine_de
 from voix import RACINE, aligner, charger_oreille, decouper, ecouter
 
 
@@ -17,7 +18,7 @@ def lancer(*a):
 
 def main(id_):
     mp4 = RACINE / "sortie" / id_ / f"{id_}.mp4"
-    ep = json.loads((RACINE / "episodes" / id_ / "episode.json").read_text("utf-8"))
+    ch = chaine_de(id_); ep = json.loads((ch["episodes"] / id_ / "episode.json").read_text("utf-8"))
     T = json.loads((RACINE / "public" / "episodes" / id_ / "timing.json").read_text("utf-8"))
     bloque, note = [], []
 
@@ -30,6 +31,8 @@ def main(id_):
     if v["r_frame_rate"] != "30/1": bloque.append(f"cadence {v['r_frame_rate']}")
     if not a: bloque.append("pas de son")
     court, long = (61, 100) if ep.get("serie") else (20, 45)  # la série : une minute au moins, c'est la règle de Léo
+    if not ch["premiere"]: court, long = (3, 100) if ep.get("essai") else ch.get("duree", (61, 100))
+    if T.get("brouillon"): (note if ep.get("essai") else bloque).append("voix provisoires : à refaire avant de publier")
     if not court <= duree <= long: bloque.append(f"durée {duree:.1f} s hors de {court} à {long} s")
     if poids > 95: bloque.append(f"poids {poids:.0f} Mo (GitHub refuse au-delà de 100 Mo)")
 

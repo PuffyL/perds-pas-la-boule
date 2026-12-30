@@ -1,0 +1,67 @@
+{
+ "titre": "Carton Quiz",
+ "prefixe": "cq",
+ "duree": [
+  61,
+  100
+ ],
+ "garde": 2,
+ "crf": 23,
+ "roles": {
+  "marco": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de soixante ans, voix grave un peu cassée, débit rapide, animateur de jeu qui s'emballe comme un commentateur de match, drôle et de mauvaise foi.",
+   "modele": "Bonsoir à tous, et bienvenue ! Deux questions, cinq secondes, et pas une minute de plus. Moi, je ne me trompe jamais. J'ai parfois presque raison !",
+   "debits": [
+    5.6,
+    7.0
+   ],
+   "trou": 0.18,
+   "sid": 0,
+   "debit": 4.6
+  },
+  "lison": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de vingt-neuf ans, voix posée et claire, débit moyen, aucune emphase, humour pince-sans-rire.",
+   "modele": "Bonsoir. Moi, j'étais venue regarder. Mais si la place est libre, je veux bien essayer. Je retiens surtout les noms que tout le monde oublie.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 1,
+   "debit": 4.6
+  },
+  "come": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Homme de trente-huit ans, voix claire, articulation parfaite, ton un peu hautain de premier de la classe.",
+   "modele": "J'ai appris toutes les réponses par cœur. Les dates, les scores, les minutes. Demandez-moi ce que vous voulez, je vous en prie.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 2,
+   "debit": 4.6
+  },
+  "monique": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de cinquante-huit ans, voix basse, sèche et calme, une régisseuse qui parle dans une oreillette et ne perd pas un mot.",
+   "modele": "Antenne dans dix secondes. Marco, ta cravate. Et relis ta fiche, cette fois. Je te rappelle que j'ai gardé toutes les cassettes.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 3,
+   "debit": 4.6
+  },
+  "colette": {
+   "description": "Voix française de France, naturelle, pour une série animée. Voix inventée, qui n'imite personne. Femme de soixante ans, voix chaude, lente et tendre, une mère au téléphone, sans rancune.",
+   "modele": "Allô, ma grande ? Oui, je te regarde. Ne t'inquiète pas pour moi. Prends ton temps, respire, et réponds comme à la maison.",
+   "debits": [
+    4.2,
+    5.4
+   ],
+   "trou": 0.18,
+   "sid": 4,
+   "debit": 4.6
+  }
+ }
+}

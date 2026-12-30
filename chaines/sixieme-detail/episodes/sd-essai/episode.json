@@ -1,0 +1,100 @@
+{
+ "id": "sd-essai",
+ "numero": 0,
+ "titre": "Essai du salon",
+ "essai": true,
+ "couverture": 1.0,
+ "debut": 0.05,
+ "fin": 0.8,
+ "musique": {
+  "graine": 4,
+  "tempo": 104,
+  "tonique": "re",
+  "instrument": "boite",
+  "parties": [
+   {
+    "quand": "debut",
+    "ambiance": "mystere"
+   },
+   {
+    "quand": "t",
+    "ambiance": "rebours"
+   },
+   {
+    "quand": "m0",
+    "ambiance": "suspense"
+   }
+  ]
+ },
+ "lignes": [
+  {
+   "id": "g0",
+   "dit": "Ne m'écoute pas. Regarde.",
+   "pause": 0.15,
+   "qui": "gabriel"
+  },
+  {
+   "id": "i0",
+   "dit": "La fenêtre est ouverte, la vitrine est brisée.",
+   "pause": 0.15,
+   "qui": "ines"
+  },
+  {
+   "id": "h0",
+   "dit": "C'est un scandale !",
+   "pause": 0.15,
+   "qui": "hector"
+  },
+  {
+   "id": "d0",
+   "dit": "Mais entrez donc, mes amis.",
+   "pause": 0.15,
+   "qui": "delmas"
+  },
+  {
+   "id": "t",
+   "silence": 2.6
+  },
+  {
+   "id": "m0",
+   "dit": "Je n'ai rien à cacher.",
+   "pause": 0.15,
+   "qui": "mathilde"
+  },
+  {
+   "id": "b0",
+   "dit": "Monsieur a sonné ?",
+   "pause": 0.15,
+   "qui": "basile"
+  },
+  {
+   "id": "r0",
+   "dit": "Soyons sérieux.",
+   "pause": 0.15,
+   "qui": "irene"
+  },
+  {
+   "id": "l0",
+   "dit": "Euh... je peux partir ?",
+   "pause": 0.15,
+   "qui": "loup"
+  }
+ ],
+ "bruitages": [
+  {
+   "quand": "debut",
+   "son": "ding",
+   "vol": 0.7
+  },
+  {
+   "quand": "i0",
+   "son": "woosh",
+   "vol": 0.8
+  },
+  {
+   "quand": "d0",
+   "son": "vent",
+   "vol": 0.6
+  }
+ ]
+}
