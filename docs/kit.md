@@ -28,7 +28,7 @@ Courbes : `E.lin entree sortie douce vive depasse recul rebond elastique`.
 | `<Afficheur>`, `<Coche>` | horloge à segments, validation |
 | `<Confettis> <Feu> <Neige> <Etoiles> <Rayons>` | effets |
 | `<Rebours>` | compte à rebours où la boule rebondit |
-| `<BulleCommentaire>`, `<Logo fuite>` | appel et signature |
+| `<Logo fuite>` | signature, après « pose-la à quelqu'un » |
 
 Le reste (objets, lieux, mécanismes) se dessine en SVG dans la scène : des formes simples, pleines, sans contour, 5 couleurs au plus, prises dans `C`.
 
@@ -41,4 +41,4 @@ Changer à chaque épisode `graine`, `tempo` (100 à 126), `tonique` et `instrum
 node moteur/fabriquer.mjs <id> --images 0,1.5,3,6,...     # voix + son + planche de contrôle
 node moteur/fabriquer.mjs <id>                            # tout, jusqu'au MP4 contrôlé
 ```
-Regarder la planche à chaque fois. Points à vérifier : sous-titres sur un visage, texte coupé ou hors zone, objet qui déborde, plan vide plus d'une demi-seconde, accents rognés.
+Regarder la planche à chaque fois, en commençant par l'image 0 : la question doit s'y lire en entier. Points à vérifier : sous-titres sur un visage, texte coupé ou hors zone, objet qui déborde, plan vide plus d'une demi-seconde, accents rognés.

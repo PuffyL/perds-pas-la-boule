@@ -1,6 +1,6 @@
 import React from "react";
 import {
-  Afficheur, Boule, BulleCommentaire, C, Coche, Confettis, E, Etiquette, Etoiles, Feu, Fond, Foule, GrosTexte, L, Logo,
+  Afficheur, Boule, C, Confettis, E, Etiquette, Etoiles, Feu, Fond, Foule, GrosTexte, L, Logo,
   Neige, POSES, Perso, Plan, Rayons, Rebours, Scene, SousTitres, Surtitre, Tampon, borne, cles, entre, melangePose, pop, prog, secousse, useTemps,
 } from "../../src/kit";
 
@@ -80,7 +80,7 @@ const Chaise: React.FC<{ x: number; y: number; z?: number }> = ({ x, y, z = 1 })
 export default function MinuteDe61Secondes() {
   const T = useTemps();
   const { s } = T;
-  const bam = T.mot("accroche", "61");
+  const bam = T.mot("accroche", "61"), qui = T.mot("accroche", "Qui"), triche = T.mot("accroche", "triché");
   const p2 = T.d("lieu") - 0.3, cri = T.mot("cri", "hurle"), minuit = T.mot("cri", "minuit");
   const silence = T.f("cri") + 0.02, rate = T.d("rate"), i1 = T.d("indice1") - 0.1, i2 = T.d("indice2") - 0.08, i3 = T.d("indice3") - 0.1;
   const top = T.d("top") - 0.12, cr = T.d("rebours"), terre = T.d("terre"), ajout = T.d("ajout") - 0.12, soir = T.d("soixante") - 0.12;
@@ -89,10 +89,10 @@ export default function MinuteDe61Secondes() {
   /* Plan 1 : le cadran */
   const compte = Math.min(60, Math.floor(entre(s, 0.1, bam - 0.12, 8, 60, E.lin)));
   const k1 = secousse(s, bam, 26, 0.5), choc1 = Math.max(0, 1 - (s - bam) / 0.18) * (s >= bam ? 1 : 0);
-  const cy = 914, R = 262, posee = cy - R - 30 - 84;
+  const cy = 958, R = 250, posee = cy - R - 30 - 84;
   const by = s < bam ? entre(s, bam - 0.42, bam, -140, posee, E.entree) : posee - Math.abs(Math.sin(prog(s, bam, bam + 0.5) * Math.PI)) * 64;
-  const file = prog(s, bam + 0.62, T.f("accroche") + 0.25);
-  const bx = s < bam + 0.6 ? L / 2 : entre(s, bam + 0.62, T.f("accroche") + 0.3, L / 2, 1240, E.entree);
+  const file = prog(s, triche + 0.12, p2 + 0.3);
+  const bx = entre(s, triche + 0.12, p2 + 0.35, L / 2, 1240, E.entree);
   const byf = by + E.entree(file) * 260;
 
   /* Hugo */
@@ -113,7 +113,7 @@ export default function MinuteDe61Secondes() {
           <Cadran x={L / 2} y={cy} r={R} allumes={compte} intrus={E.depasse(prog(s, bam - 0.02, bam + 0.16))} chute={s < bam ? 74 + Math.sin(s * 9) * 7 : 0} choc={choc1} />
           <text x={L / 2} y={cy + 78} textAnchor="middle" fontFamily="Bowlby" fontSize={s >= bam ? 226 * (1 + 0.35 * (1 - pop(s, bam, 0.4))) : 200} fill={s >= bam ? C.corail : C.creme}>{s >= bam ? 61 : compte}</text>
           <Boule x={bx} y={byf} r={84} peau="lisse" couleur={C.jaune} rot={(bx - L / 2) * 0.7} s={s} sol={undefined}
-            humeur={s < bam ? "malin" : s < bam + 0.4 ? "rire" : "siffle"} regard={{ x: s > bam + 0.4 ? 0.9 : 0, y: s < bam ? 1 : 0 }}
+            humeur={s < bam ? "malin" : s < qui ? "rire" : "siffle"} regard={{ x: s > qui ? 0.95 : 0, y: s < bam ? 1 : s > qui ? -0.5 : 0 }}
             ecrase={s < bam ? -0.12 * prog(s, bam - 0.4, bam) : cles(s, [[bam, 0.32], [bam + 0.14, -0.08], [bam + 0.3, 0]])} />
         </Scene>
       </Plan>
@@ -144,8 +144,8 @@ export default function MinuteDe61Secondes() {
           })()}
           <Neige n={34} vitesse={s > silence && s < rate ? 0.35 : 1} />
         </Scene>
-        {s < T.d("hugo") - 0.05 && <GrosTexte txt="LONDRES" a={T.d("lieu")} b={T.d("hugo") - 0.3} y={582} taille={184} style="lettres" />}
-        <GrosTexte txt="31.12.2016" a={T.mot("lieu", "31")} b={T.d("hugo") - 0.3} y={748} taille={136} couleur={C.jaune} />
+        {s < T.d("hugo") - 0.05 && <GrosTexte txt="LONDRES" a={T.d("lieu")} b={T.d("hugo") - 0.3} y={618} taille={164} style="lettres" />}
+        <GrosTexte txt="31.12.2016" a={T.mot("lieu", "31")} b={T.d("hugo") - 0.3} y={766} taille={118} couleur={C.jaune} />
         <GrosTexte txt={"BONNE\nANNÉE !"} a={T.mot("cri", "bonne")} b={silence + 0.25} y={470} taille={196} couleur={C.jaune} style="lettres" rot={-4} />
         <Tampon txt="RATÉ" a={rate} y={520} taille={178} />
         <Etiquette txt="+ 1 SECONDE" a={T.mot("rate", "seconde")} y={738} taille={66} fond={C.jaune} rot={3} />
@@ -160,20 +160,21 @@ export default function MinuteDe61Secondes() {
         </Scene>
       </Plan>
 
-      {/* 3. Les indices */}
+      {/* 3. Les trois suspects */}
       <Plan a={i1} b={i2} entree="droite" sortie="gauche" duree={0.3}>
         <Fond couleur="#123A33" halo="#25675B" />
-        <Scene><GrandeMontre x={L / 2 - 20} y={800} txt="00:00:00" rot={-8} z={0.98} /><Coche a={T.mot("indice1", "marche")} x={790} y={1010} r={104} /></Scene>
-        <Etiquette txt="INDICE 1" a={i1 + 0.12} y={300} taille={76} />
+        <Scene><GrandeMontre x={L / 2 - 20} y={800} txt="00:00:00" rot={-8} z={0.98} /></Scene>
+        <Tampon txt="INNOCENTE" a={T.mot("indice1", "marche")} y={1075} taille={96} couleur={C.feutre3} />
+        <Etiquette txt="SUSPECT 1" a={i1 + 0.12} y={300} taille={76} />
       </Plan>
       <Plan a={i2} b={i3} entree="droite" sortie="haut" duree={0.34}>
         <Fond couleur={C.feutre} halo="#1D544A" hy={34} />
         <Scene>
           <Etoiles n={30} bas={800} /><Immeubles y={1500} couleur="#143C35" graine={3} />
           <g transform="translate(540 1810) scale(1.72)"><Tour x={0} y={0} s={s} /></g>
-          <Coche a={T.mot("indice2", "officielle")} x={790} y={1010} r={104} />
         </Scene>
-        <Etiquette txt="INDICE 2" a={i2 + 0.12} y={300} taille={76} />
+        <Tampon txt="INNOCENTE" a={T.mot("indice2", "officielle")} y={1075} taille={96} couleur={C.feutre3} rot={7} />
+        <Etiquette txt="SUSPECT 2" a={i2 + 0.12} y={300} taille={76} />
       </Plan>
       <Plan a={i3} b={top} entree="bas" sortie="coupe" duree={0.34}>
         <Fond couleur={C.feutre} halo="#1D544A" hy={24} />
@@ -188,13 +189,13 @@ export default function MinuteDe61Secondes() {
           <Chaise x={L / 2} y={1118 + Math.sin(s * 22) * (s > T.mot("indice3", "assis") ? 3 : 0)} z={1.12} />
           <g transform={`translate(${L / 2} ${430 + Math.sin(s * 9) * 16})`} opacity={prog(s, T.mot("indice3", "assis") - 0.05, T.mot("indice3", "assis") + 0.08)}><path d="M-44 0 h88 v78 h58 L0 176 L-102 78 h58 Z" fill={C.corail} stroke={C.encre} strokeWidth={12} strokeLinejoin="round" /></g>
         </Scene>
-        <Etiquette txt="INDICE 3" a={i3 + 0.16} y={300} taille={76} />
+        <Etiquette txt="SUSPECT 3" a={i3 + 0.16} y={300} taille={76} />
       </Plan>
 
       {/* 4. Compte à rebours : cinq points, six battements */}
       <Plan a={top} b={terre} entree="coupe">
         <Fond couleur={Math.floor(s - cr) % 2 === 0 || s < cr ? C.feutre : "#133A33"} halo={Math.floor(s - cr) % 2 === 0 || s < cr ? C.feutre2 : "#205A4F"} />
-        <GrosTexte txt={"QUI A AJOUTÉ\nUNE SECONDE ?"} a={top + 0.05} y={300} taille={92} style="lettres" max={840} contour={null} />
+        <GrosTexte txt="QUI A TRICHÉ ?" a={top + 0.05} y={282} taille={100} style="lettres" max={860} contour={null} />
         <Scene>
           {s < cr - 0.3 && (() => {
             const p = E.douce(prog(s, top, top + 0.5)), q = prog(s, top + 0.42, cr - 0.3);
@@ -226,6 +227,7 @@ export default function MinuteDe61Secondes() {
             humeur={s < terre + 0.35 ? "oh" : s < T.d("traine") + 0.1 ? "coupable" : "dort"} regard={{ x: 0, y: s < T.d("traine") ? 0.1 : 0.4 }} s={s} />
         </Scene>
         <GrosTexte txt="LA TERRE !" a={terre + 0.12} b={T.d("traine") - 0.05} y={360} taille={168} couleur={C.jaune} />
+        <Tampon txt="COUPABLE" a={terre + 0.34} b={T.d("traine") + 0.12} y={1085} taille={104} />
         <Etiquette txt="HORLOGE" a={T.d("traine") + 0.35} x={760} y={360} taille={44} fond={C.creme} rot={4} />
         <Etiquette txt="TERRE" a={T.d("traine") + 0.5} x={318} y={372} taille={44} fond={C.corail} rot={-5} />
         <Etiquette txt="+ 0,002 s / JOUR" a={T.mot("traine", "millièmes")} y={250} taille={66} rot={-2} />
@@ -284,15 +286,15 @@ export default function MinuteDe61Secondes() {
       {/* 9. Appel et signature */}
       <Plan a={appel} b={T.duree + 1} entree="bas" duree={0.3}>
         <Fond hy={40} />
-        <BulleCommentaire txt="6" a={appel + 0.12} y={470} taille={270} />
-        <Etiquette txt="EN COMMENTAIRE" a={T.mot("appel", "écris")} y={745} taille={64} rot={-2} />
+        <GrosTexte txt={"POSE-LA À\nQUELQU'UN"} a={appel + 0.1} y={452} taille={158} style="lettres" couleur={C.jaune} />
+        <Etiquette txt="JUSTE AVANT MINUIT" a={T.mot("appel", "avant") - 0.05} y={708} taille={62} fond={C.creme} rot={-2} />
         <Scene>
           <Logo a={appel + 0.35} boule={appel + 1.0} y={960} taille={126} couleur={C.jaune} humeur="clin" fuite={T.duree - 0.52} />
         </Scene>
       </Plan>
 
-      <Surtitre lignes={["LA MINUTE DE", "61 SECONDES"]} a={-1} b={5.3} y={238} taille={112} />
-      <SousTitres y={1270} yParLigne={{ accroche: 1290, hugo: 1390, indice3: 1300, soixante: 1400, aveu: 1250, appel: 1300 }} masquer={["lieu", "top"]} />
+      <Surtitre lignes={["QUI", "A TRICHÉ ?"]} a={-1} b={5.3} y={226} taille={126} />
+      <SousTitres y={1270} yParLigne={{ accroche: 1290, hugo: 1390, indice3: 1300, soixante: 1400, aveu: 1250 }} masquer={["lieu", "top", "appel"]} />
     </>
   );
 }

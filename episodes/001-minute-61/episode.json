@@ -4,12 +4,12 @@
   "titre": "La minute de 61 secondes",
   "date": "2026-12-31",
   "theme": "mesure du temps",
-  "accroche": "Le 31 décembre 2016, à Londres, une minute a duré 61 secondes. Personne n'a triché.",
+  "accroche": "Londres, 31 décembre 2016 : cette minute a duré 61 secondes. Qui a triché ?",
   "surtitre": [
-    "LA MINUTE DE",
-    "61 SECONDES"
+    "QUI",
+    "A TRICHÉ ?"
   ],
-  "couverture": 2.35,
+  "couverture": 1.5,
   "voix": {
     "sid": 3,
     "vitesse": 1.06
@@ -19,8 +19,8 @@
   "lignes": [
     {
       "id": "accroche",
-      "dit": "Il y a dix ans, une minute a duré [61|soixante et une] secondes.",
-      "pause": 0.35
+      "dit": "Cette minute a duré [61|soixante et une] secondes. Qui a triché ?",
+      "pause": 0.7
     },
     {
       "id": "lieu",
@@ -34,7 +34,7 @@
     },
     {
       "id": "cri",
-      "dit": "Sa montre dit minuit. Il hurle : bonne année !",
+      "dit": "Sa montre affiche minuit. Il hurle : bonne année !",
       "pause": 0.75
     },
     {
@@ -93,7 +93,7 @@
     },
     {
       "id": "appel",
-      "dit": "Si t'avais vu, écris six.",
+      "dit": "Pose-la à quelqu'un, juste avant minuit.",
       "pause": 0.3
     }
   ],
@@ -173,8 +173,8 @@
       "quand": "debut",
       "son": "compteur",
       "reglage": {
-        "d": 1.55,
-        "n": 46
+        "d": 0.86,
+        "n": 27
       },
       "vol": 0.8
     },
@@ -194,8 +194,8 @@
       "vol": 0.6
     },
     {
-      "quand": "accroche:61",
-      "plus": 0.72,
+      "quand": "accroche:triché",
+      "plus": 0.34,
       "son": "siffle"
     },
     {
@@ -310,7 +310,8 @@
     },
     {
       "quand": "indice1:marche",
-      "son": "juste"
+      "son": "tampon",
+      "vol": 0.8
     },
     {
       "quand": "indice2",
@@ -320,7 +321,8 @@
     },
     {
       "quand": "indice2:officielle",
-      "son": "juste"
+      "son": "tampon",
+      "vol": 0.8
     },
     {
       "quand": "indice3",
@@ -498,12 +500,7 @@
       "son": "pop"
     },
     {
-      "quand": "appel",
-      "plus": 0.24,
-      "son": "clavier"
-    },
-    {
-      "quand": "appel:écris",
+      "quand": "appel:avant",
       "son": "pop"
     },
     {
@@ -539,9 +536,15 @@
       "plus": -0.45,
       "son": "monte",
       "vol": 1.0
+    },
+    {
+      "quand": "terre",
+      "plus": 0.36,
+      "son": "tampon",
+      "vol": 0.7
     }
   ],
-  "legende": "Il y a dix ans, à minuit pile, il a été 23:59:60. ⏱️\n\nLa Terre traînait un peu. Alors, 27 fois depuis 1972, on a ajouté une seconde à l'heure officielle. Celle du 31 décembre 2016 restera la dernière : c'est supprimé à partir du 20 mai 2027.\n\nEt ton compte à rebours, t'en as compté combien ?",
+  "legende": "Cette minute a duré 61 secondes. Qui a triché ? ⏱️\n\nPose-la à quelqu'un ce soir, juste avant minuit.\n\nL'explication : la Terre traînait un peu. Alors, 27 fois depuis 1972, on a ajouté une seconde à l'heure officielle. Celle du 31 décembre 2016, il y a dix ans pile, restera la dernière : c'est supprimé à partir du 20 mai 2027.",
   "motsDiese": [
     "#enigme",
     "#devinette",
