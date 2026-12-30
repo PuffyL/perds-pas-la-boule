@@ -4,3 +4,4 @@ export * from "./Mise";
 export * from "./Objets";
 export * from "./Commun";
 export * from "./Route";
+export * from "./Maison";

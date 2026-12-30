@@ -129,9 +129,9 @@ export const useTemps = () => {
     d: (id: string) => ligne(id).d,
     /** Fin de la ligne `id`, en secondes. */
     f: (id: string) => ligne(id).f,
-    /** Début d'un mot précis dans une ligne : mot("cri", "minuit"). */
-    mot: (id: string, mot: string) => {
-      const m = timing.mots.find((x) => x.l === id && nu(x.txt).includes(nu(mot)));
+    /** Début d'un mot précis dans une ligne : mot("cri", "minuit"). `rang` : 2 pour sa deuxième apparition. */
+    mot: (id: string, mot: string, rang = 1) => {
+      const m = timing.mots.filter((x) => x.l === id && nu(x.txt).includes(nu(mot)))[rang - 1];
       if (!m) throw new Error(`Mot « ${mot} » introuvable dans la ligne ${id}`);
       return m.d;
     },

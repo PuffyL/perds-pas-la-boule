@@ -22,5 +22,12 @@
     "titre": "Six verres",
     "genre": "serie",
     "question": "Trois verres pleins, trois vides : fais-les alterner en n'en touchant qu'un seul."
+  },
+  {
+    "id": "e03-deux-centimetres",
+    "date": "2026-12-31",
+    "titre": "Deux centimètres",
+    "genre": "serie",
+    "question": "Un camion dépasse de deux centimètres : fais-le passer sous le pont, sans rien casser."
   }
 ]

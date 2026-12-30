@@ -34,9 +34,9 @@ Règle d'or : **toujours une vidéo d'avance.** Ce qui part maintenant a été f
    .venv/bin/python moteur/voix.py episodes/<id>          # les voix : 4 à 8 minutes, gardées en mémoire si la phrase ne change pas
    .venv/bin/python moteur/son.py episodes/<id>
    node moteur/rendu.mjs images <id> 0,1.2,2.5,...        # la planche : 30 images au moins, à regarder pour de vrai
-   node moteur/fabriquer.mjs <id> --sans-voix             # la vidéo et le contrôle : 8 à 10 minutes, en arrière-plan
+   node moteur/fabriquer.mjs <id> --sans-voix             # la vidéo et le contrôle : 12 à 15 minutes, en arrière-plan
    ```
-   Hugging Face refuse le téléchargement des voix : attendre dix minutes et réessayer, deux fois au plus. Toujours refusé : ne pas fabriquer avec une autre voix, le dire à l'humain.
+   Hugging Face refuse le téléchargement des voix : attendre vingt minutes et réessayer, six fois au plus (il y a sept heures devant soi). Toujours refusé : ne pas fabriquer avec une autre voix, le dire à l'humain.
 
 **5. Relecture à froid.** La vidéo dure-t-elle au moins 61 secondes ? Puis, comme un inconnu, sans le son : l'enjeu est-il clair à la première image ? un plan dure-t-il plus de 2,5 s ? un texte cache-t-il un visage ? la solution se comprend-elle avec les yeux seuls ? chaque phrase est-elle vraie ? la légende garde-t-elle la réponse secrète ? Contrôle automatique non `ok`, énigme non confirmée ou image ratée : la vidéo ne sort pas.
 

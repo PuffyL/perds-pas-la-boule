@@ -87,8 +87,8 @@ export const BoitePizza: React.FC<{ x: number; y: number; z?: number; rot?: numb
 
 /* ---------- Norbert, livreur ---------- */
 const PN = "#EBA878", PNo = "#C97F52", ORANGE = "#FF8A1F", VESTE = "#D9342B", MARINE = "#24346B";
-export const Norbert: React.FC<Pose & { boite?: boolean; pancarte?: boolean; sueur?: number; casque?: number; roulette?: boolean }> = ({
-  x = 540, y = 1500, z = 1, s, parle = 0, moue = "blase", regard = { x: 0, y: 0 }, mg = [-250, -262], md = [306, -396], gg = "poing", gd = "poing", rg, rd, tete = 0, penche = 0, ecrase = 0, lum = A.froid, force = 0.9, boite = true, pancarte = true, sueur = 0, casque = 0, roulette = false, miroir,
+export const Norbert: React.FC<Pose & { boite?: boolean; pancarte?: boolean; sueur?: number; casque?: number; roulette?: boolean; /** Où va le coude droit quand il n'a pas la boîte : « bas » pour réfléchir ou hausser les épaules. */ coude?: "bas" | "dehors" }> = ({
+  x = 540, y = 1500, z = 1, s, parle = 0, moue = "blase", regard = { x: 0, y: 0 }, mg = [-250, -262], md = [306, -396], gg = "poing", gd = "poing", rg, rd, tete = 0, penche = 0, ecrase = 0, lum = A.froid, force = 0.9, boite = true, pancarte = true, sueur = 0, casque = 0, roulette = false, coude = "dehors", miroir,
 }) => {
   const id = useId(), souffle = Math.sin(s * 2.6) * 0.012 + parle * 0.01, bal = Math.sin(s * 3.1) * 12 + tete * 1.5;
   const haut = { neutre: 0.12, sourire: 0.1, malin: 0.36, peur: 0, choc: 0, soupcon: 0.42, blase: 0.4, colere: 0.3 }[moue], bas = { neutre: 0, sourire: 0.2, malin: 0.22, peur: 0, choc: 0, soupcon: 0.26, blase: 0.06, colere: 0.12 }[moue];
@@ -152,7 +152,7 @@ export const Norbert: React.FC<Pose & { boite?: boolean; pancarte?: boolean; sue
         {/* bras */}
         <Bras {...manche({ e: [-196, -520] as P, m: mg, c: VESTE, peau: PN, geste: gg, rot: rg, bande: "#FFE27A", manchette: "#A81F1B", mainSens: -1 as const, l: [158, 158] as [number, number], w: 70 })} />
         {boite && <BoitePizza x={md[0] + 14} y={md[1] - 104} s={s} rot={-3 + Math.sin(s * 2.3) * 1.6} />}
-        <Bras {...manche({ e: [196, -520] as P, m: md, c: VESTE, peau: PN, geste: boite ? ("paume" as Geste) : gd, coude: (boite ? "bas" : "dehors") as "bas" | "dehors", rot: boite ? -90 : rd, bande: "#FFE27A", manchette: "#A81F1B", l: (boite ? [128, 150] : [158, 158]) as [number, number], w: 70 })} />
+        <Bras {...manche({ e: [196, -520] as P, m: md, c: VESTE, peau: PN, geste: boite ? ("paume" as Geste) : gd, coude: (boite ? "bas" : coude) as "bas" | "dehors", rot: boite ? -90 : rd, bande: "#FFE27A", manchette: "#A81F1B", l: (boite ? [128, 150] : [158, 158]) as [number, number], w: 70 })} />
         {roulette && <g transform={`translate(${md[0]} ${md[1]}) rotate(${(rd ?? -60) + 90})`}><Roulette s={s} /></g>}
       </Relief>
     </g>

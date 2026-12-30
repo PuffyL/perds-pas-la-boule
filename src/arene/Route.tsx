@@ -36,14 +36,16 @@ export const Camion: React.FC<{ x: number; y: number; z?: number; bas?: number; 
 };
 
 /** Le pont. `y` : le sol. Le dessous du tablier est à 584 au-dessus du sol : le camion dépasse, de très peu. */
-export const Pont: React.FC<{ x: number; y: number; z?: number; l?: number; fissure?: number; s?: number }> = ({ x, y, z = 1, l = 760, fissure = 0, s = 0 }) => (
+export const Pont: React.FC<{ x: number; y: number; z?: number; l?: number; fissure?: number; s?: number; /** Le camion passe entre les piles (derrière lui) et le tablier (devant). */ partie?: "piles" | "tablier" }> = ({ x, y, z = 1, l = 760, fissure = 0, s = 0, partie }) => (
   <g transform={`translate(${x} ${y}) scale(${z})`} strokeLinejoin="round">
-    {[-1, 1].map((k) => <g key={k}><rect x={k * (l / 2 - 62) - 58} y={-600} width={116} height={604} fill="#7C86A8" stroke={A.encre} strokeWidth={T} /><path d={`M${k * (l / 2 - 62) - 34} -560 V-20`} stroke="#9AA4C6" strokeWidth={14} strokeLinecap="round" />{[0, 1, 2, 3].map((i) => <path key={i} d={`M${k * (l / 2 - 62) - 50} ${-140 - i * 130} H${k * (l / 2 - 62) + 50}`} stroke="#5C6588" strokeWidth={7} />)}</g>)}
+    {partie !== "tablier" && [-1, 1].map((k) => <g key={k}><rect x={k * (l / 2 - 62) - 58} y={-600} width={116} height={604} fill="#7C86A8" stroke={A.encre} strokeWidth={T} /><path d={`M${k * (l / 2 - 62) - 34} -560 V-20`} stroke="#9AA4C6" strokeWidth={14} strokeLinecap="round" />{[0, 1, 2, 3].map((i) => <path key={i} d={`M${k * (l / 2 - 62) - 50} ${-140 - i * 130} H${k * (l / 2 - 62) + 50}`} stroke="#5C6588" strokeWidth={7} />)}</g>)}
+    {partie !== "piles" && <>
     <rect x={-l / 2 - 40} y={-742} width={l + 80} height={158} rx={10} fill="#98A2C4" stroke={A.encre} strokeWidth={T} /><path d={`M${-l / 2 - 34} -724 H${l / 2 + 34}`} stroke="#C5CDE8" strokeWidth={14} />
     <clipPath id="bandepont"><rect x={-l / 2 - 34} y={-628} width={l + 68} height={38} /></clipPath><rect x={-l / 2 - 34} y={-628} width={l + 68} height={38} fill={A.or} /><g clipPath="url(#bandepont)">{Array.from({ length: Math.ceil(l / 60) + 3 }).map((_, i) => <path key={i} d={`M${-l / 2 - 80 + i * 60} -586 l44 -48 h30 l-44 48 Z`} fill={A.encre} />)}</g><path d={`M${-l / 2 - 40} -584 H${l / 2 + 40}`} stroke={A.encre} strokeWidth={T} />
     {fissure > 0 && Array.from({ length: 5 }).map((_, i) => <path key={i} d={`M${-150 + i * 80} -590 l${20 * (alea(4, i) - 0.5)} -40 l${30 * (alea(5, i) - 0.5)} -44`} stroke={A.encre} strokeWidth={8} fill="none" opacity={borne(fissure * 5 - i)} />)}
     {[-1, 1].map((k) => <path key={k} d={`M${k * l / 2} -742 V-800 M${k * l / 4} -742 V-800 M${k * (l / 2 + 40)} -800 H0`} stroke={A.encre} strokeWidth={14} strokeLinecap="round" />)}
     <g transform={`translate(0 -690) rotate(${Math.sin(s * 2) * 1.5})`}><circle r={74} fill="#fff" stroke={A.rouge} strokeWidth={20} /><circle r={86} fill="none" stroke={A.encre} strokeWidth={8} /><text textAnchor="middle" y={22} fontFamily="Anton" fontSize={58} fill={A.encre}>3,50</text></g>
+    </>}
   </g>
 );
 

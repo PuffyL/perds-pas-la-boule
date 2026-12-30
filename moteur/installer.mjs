@@ -19,7 +19,11 @@ catch { lancer(python, ["-m", "pip", "install", "-q", "--disable-pip-version-che
 const pythonVoix = path.join(racine, ".venv-voix", win ? "Scripts/python.exe" : "bin/python");
 if (!fs.existsSync(pythonVoix)) lancer(win ? "python" : "python3", ["-m", "venv", ".venv-voix"]);
 try { execFileSync(pythonVoix, ["-c", "import importlib.util as u; assert u.find_spec('qwen_tts') and u.find_spec('torch') and u.find_spec('soundfile')"], { stdio: "ignore" }); }
-catch { lancer(pythonVoix, ["-m", "pip", "install", "-q", "--disable-pip-version-check", "torch==2.16.0", "torchaudio==2.11.1", "qwen-tts==0.1.1", "transformers==4.57.3", "soundfile"]); }
+catch {
+  // Sous Linux, les versions figées, sans résolution : pip met sinon un temps fou à choisir. Ailleurs, pip choisit.
+  const quoi = process.platform === "linux" ? ["--no-deps", "-r", "moteur/requirements-voix.txt"] : ["torch==2.16.0", "torchaudio==2.11.1", "qwen-tts==0.1.1", "transformers==4.57.3", "soundfile"];
+  lancer(pythonVoix, ["-m", "pip", "install", "-q", "--disable-pip-version-check", ...quoi]);
+}
 
 const modeles = path.join(racine, "modeles");
 fs.mkdirSync(modeles, { recursive: true });
