@@ -34,8 +34,8 @@ const Profil: React.FC = () => (
 );
 
 const Banniere: React.FC = () => {
-  // YouTube n'affiche partout que la zone centrale de 1546 x 423
-  const t = 128, w = t * 0.79, e = t * 0.42, mots = [..."PERDS PAS LA BOULE"];
+  // YouTube n'affiche partout que la zone centrale de 1546 x 423 : le titre en occupe 1416
+  const t = 108, w = t * 0.79, e = t * 0.42, mots = [..."PERDS PAS LA BOULE"];
   const total = mots.reduce((n, c) => n + (c === " " ? e : w), 0);
   let x = 1280 - total / 2;
   return (
@@ -44,10 +44,10 @@ const Banniere: React.FC = () => {
         {mots.map((c, i) => {
           const l = c === " " ? e : w, cx = x + l / 2; x += l;
           if (c === " ") return null;
-          if (c === "O") return <Boule key={i} x={cx} y={690 - t * 0.362} r={t * 0.4} couleur={C.jaune} peau="lisse" humeur="clin" regard={{ x: 0, y: 0 }} s={1} />;
-          return <text key={i} x={cx} y={690} textAnchor="middle" fontFamily="Bowlby" fontSize={t} fill={C.creme}>{c}</text>;
+          if (c === "O") return <Boule key={i} x={cx} y={698 - t * 0.362} r={t * 0.4} couleur={C.jaune} peau="lisse" humeur="clin" regard={{ x: 0, y: 0 }} s={1} />;
+          return <text key={i} x={cx} y={698} textAnchor="middle" fontFamily="Bowlby" fontSize={t} fill={C.creme}>{c}</text>;
         })}
-        <text x={1280} y={816} textAnchor="middle" fontFamily="Bowlby" fontSize={62} fill={C.jaune}>UNE ÉNIGME, CINQ SECONDES</text>
+        <text x={1280} y={814} textAnchor="middle" fontFamily="Bowlby" fontSize={62} fill={C.jaune}>UNE ÉNIGME, CINQ SECONDES</text>
       </svg>
     </AbsoluteFill>
   );
