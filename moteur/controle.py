@@ -30,7 +30,7 @@ def main(id_):
     if v["r_frame_rate"] != "30/1": bloque.append(f"cadence {v['r_frame_rate']}")
     if not a: bloque.append("pas de son")
     if not 20 <= duree <= 45: bloque.append(f"durée {duree:.1f} s hors de 20 à 45 s")
-    if poids > 95: bloque.append(f"poids {poids:.0f} Mo (YouTube via Windsor : 100 Mo max)")
+    if poids > 95: bloque.append(f"poids {poids:.0f} Mo (GitHub refuse au-delà de 100 Mo)")
 
     e = lancer("ffmpeg", "-hide_banner", "-i", str(mp4), "-vf", "blackdetect=d=0.4:pix_th=0.05,freezedetect=n=0.0006:d=1.6", "-af", "ebur128=peak=true", "-f", "null", "-").stderr
     if "black_start" in e: bloque.append("écran noir détecté : " + re.search(r"black_start:\S+ black_end:\S+", e).group(0))

@@ -1,6 +1,6 @@
 # Perds pas la boule : mode d'emploi pour Claude
 
-Chaîne d'énigmes animées (TikTok, Instagram, YouTube Shorts). Langue : français, tutoiement. **Jamais de natation.**
+Chaîne d'énigmes animées (TikTok et Instagram, pas de YouTube : décision du 30 décembre 2026). Langue : français, tutoiement. **Jamais de natation.**
 
 **La formule, la même chaque jour :** la question dite et écrite avant 3 secondes, une situation (pas un calcul), trois indices, cinq secondes, la réponse, un détail caché, « pose-la à quelqu'un ». Un classique raconté autrement toutes les trois vidéos. Elle ne change pas avant dix vidéos en ligne.
 
@@ -17,12 +17,12 @@ Règle d'or : **toujours une vidéo d'avance.** Ce qui part aujourd'hui a été 
 **0. État.** Lire `reglages/etat`. Si `enMarche` vaut `false` : ne rien faire, l'écrire au journal, s'arrêter.
 
 **1. Publier.** Prendre la vidéo au statut `prete` dont la date est aujourd'hui ou passée (la plus ancienne). `bloquee` : on n'y touche pas.
-   - Vérifier que `urlPublique` répond (méthode à l'étape 7), puis publier avec le connecteur de publication, dans cet ordre : TikTok et Instagram (Reel) chaque jour, YouTube en plus les **lundi, mercredi et vendredi**.
+   - Vérifier que `urlPublique` répond (méthode à l'étape 7), puis publier avec le connecteur de publication, dans cet ordre, chaque jour : TikTok, puis Instagram (Reel).
    - Activer l'étiquette « contenu généré par IA » partout où elle existe.
    - Écrire le résultat réseau par réseau dans la fiche. Un réseau en échec n'arrête pas les autres. **Ne jamais relancer une publication sans avoir vérifié sur le compte qu'elle n'est pas déjà passée.**
    - Pas de connecteur : laisser la vidéo `prete`, et finir le passage par un message à l'humain avec le MP4 et la légende, pour qu'il la poste lui-même.
 
-**2. Mesurer et répondre.** Relever vues, partages, j'aime, commentaires et part de la vidéo regardée des 7 derniers jours (TikTok `video_full_watched_rate`, YouTube `average_view_percentage`), les écrire dans les fiches.
+**2. Mesurer et répondre.** Relever vues, partages, j'aime, commentaires et part de la vidéo regardée des 7 derniers jours (TikTok : `video_full_watched_rate`), les écrire dans les fiches.
    **On juge par lots de dix, jamais une vidéo seule** : la même formule peut faire 700 ou 500 000 vues. Tous les dix épisodes, comparer les médianes de vues et de partages par genre (`inedite`, `classique`) et par type de sujet, garder ce qui marche et écrire la conclusion au journal.
    Quand Instagram passe 200 abonnés, le dire à l'humain : les reels d'essai, montrés d'abord à des gens qui ne suivent pas le compte, deviennent possibles.
    Pour les commentaires, suivre `reponses` dans `reglages/etat` : `non` (ne rien envoyer), `brouillon` (proposer dans le tableau de bord, statut `a-traiter`), `auto` (envoyer en suivant `prompts/commentaires.md`, chaque réponse signée comme automatique).

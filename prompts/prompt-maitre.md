@@ -10,7 +10,7 @@ C'est la formule qui fait revenir : on n'y touche pas avant dix vidéos en ligne
 
 ## La commande
 
-Crée une vidéo verticale animée (1080 × 1920, 30 images/s, 30 à 40 s) pour TikTok, Instagram et YouTube Shorts, sur [FAIT ou SUJET], pour des curieux de 15 à 45 ans qui n'y connaissent rien.
+Crée une vidéo verticale animée (1080 × 1920, 30 images/s, 30 à 40 s) pour TikTok et Instagram, sur [FAIT ou SUJET], pour des curieux de 15 à 45 ans qui n'y connaissent rien.
 
 La chaîne s'appelle Perds pas la boule. Chaque vidéo apprend une seule chose simple. Jamais de natation.
 
@@ -44,7 +44,7 @@ La légende commence par la question, puis « Pose-la à quelqu'un ». L'explica
 - Montrer le mécanisme, pas l'écrire. Sans le son, on doit comprendre.
 - Sous-titres karaoké mot à mot, juste sous le centre de l'image (vers 65 % de la hauteur), sur une ligne.
 - Zone sûre : rien d'essentiel au-dessus de 220 px, au-dessous de 1440 px, ni à droite de 940 px. Pas de bandes noires.
-- Chaque épisode a ses propres décors et sa propre musique. La formule se répète, jamais la mise en scène : YouTube ne monétise pas les vidéos interchangeables.
+- Chaque épisode a ses propres décors et sa propre musique. La formule se répète, jamais la mise en scène.
 - Pas de personne réelle, pas de marque, pas de personnage connu, pas d'extrait sonore ou visuel emprunté.
 
 ## 4. Les livrables
