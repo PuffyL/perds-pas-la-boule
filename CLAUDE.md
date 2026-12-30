@@ -27,7 +27,7 @@ Règle d'or : **toujours une vidéo d'avance.** Ce qui part aujourd'hui a été 
 
 **4. Choisir** la vidéo de demain : une tendance qui porte une vraie énigme, sinon la première idée de la réserve. Avant de l'écrire :
    - absente de `registre.json` (même fait ou même chute = refusée) ;
-   - cherchée sur TikTok et YouTube (`scrapecreators/tiktok/search-videos`, `scrapecreators/youtube/search`) : si une énigme semblable existe en français, en changer ;
+   - un sujet déjà traité par d'autres sur TikTok ou YouTube convient (décision du 30 décembre 2026) : « inédite », dans le prompt maître, vise notre histoire, pas le fait. Un coup d'œil (`scrapecreators/tiktok/search-videos`, `scrapecreators/youtube/search`) sert à trouver un autre angle, jamais à copier un texte, une image ou une mise en scène ;
    - fait confirmé par **deux sources fiables** ouvertes, calcul refait. Un doute : on change d'idée.
 
 **5. Fabriquer.** `node moteur/installer.mjs`, puis écrire `episode.json` et `scene.tsx`, puis :
