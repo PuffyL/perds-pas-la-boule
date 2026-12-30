@@ -115,16 +115,28 @@
    "pause": 0.16
   },
   {
+   "id": "m1b",
+   "qui": "marco",
+   "dit": "Même pas pour la photo d'équipe ?",
+   "pause": 0.14
+  },
+  {
+   "id": "l2b",
+   "qui": "lison",
+   "dit": "C'est moi qui la prenais.",
+   "pause": 0.3
+  },
+  {
    "id": "m2",
    "qui": "marco",
    "dit": "Parfait. Deux questions par étage. Deux erreurs, dehors !",
-   "pause": 0.18
+   "pause": 0.34
   },
   {
    "id": "q1",
    "qui": "marco",
    "dit": "Finale [98|quatre-vingt-dix-huit], France, Brésil. Quel score ?",
-   "pause": 0.3
+   "pause": 0.34
   },
   {
    "id": "l3",
@@ -176,13 +188,19 @@
    "id": "l5",
    "qui": "lison",
    "dit": "Pas moi. Moi, les oubliés, je les retiens tous.",
-   "pause": 0.22
+   "pause": 0.32
   },
   {
    "id": "m5",
    "qui": "marco",
    "dit": "Premier étage ! Un coup de chance, évidemment.",
    "pause": 0.18
+  },
+  {
+   "id": "l5b",
+   "qui": "lison",
+   "dit": "Deux coups de chance. Il y avait deux questions.",
+   "pause": 0.22
   },
   {
    "id": "r1",
@@ -200,7 +218,7 @@
    "id": "l6",
    "qui": "lison",
    "dit": "Dites, il y a quoi, sous la bâche, tout en haut ?",
-   "pause": 0.3
+   "pause": 0.36
   },
   {
    "id": "m7",
@@ -212,7 +230,13 @@
    "id": "l7",
    "qui": "lison",
    "dit": "Des travaux, avec un cadenas ?",
-   "pause": 0.26
+   "pause": 0.3
+  },
+  {
+   "id": "m7b",
+   "qui": "marco",
+   "dit": "On m'a déjà volé une échelle.",
+   "pause": 0.24
   },
   {
    "id": "m8",
@@ -222,7 +246,7 @@
   },
   {
    "id": "fin",
-   "silence": 1.5
+   "silence": 2.2
   }
  ],
  "bruitages": [
@@ -584,6 +608,48 @@
    "son": "braam",
    "plus": 0.02,
    "vol": 0.7
+  },
+  {
+   "quand": "m1b",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.6
+  },
+  {
+   "quand": "l2b",
+   "son": "pop",
+   "plus": -0.05,
+   "vol": 0.7
+  },
+  {
+   "quand": "l2b:prenais",
+   "son": "cliquetis",
+   "plus": 0,
+   "vol": 1.1
+  },
+  {
+   "quand": "l5b",
+   "son": "woosh",
+   "plus": -0.12,
+   "vol": 0.6
+  },
+  {
+   "quand": "l5b:questions",
+   "son": "ding",
+   "plus": 0,
+   "vol": 0.7
+  },
+  {
+   "quand": "m7b",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.6
+  },
+  {
+   "quand": "m7b:échelle",
+   "son": "couine",
+   "plus": 0,
+   "vol": 0.6
   }
  ]
 }
