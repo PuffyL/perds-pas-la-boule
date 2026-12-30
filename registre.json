@@ -14,7 +14,8 @@
     "date": "2026-12-30",
     "titre": "Huit parts, trois coups",
     "genre": "serie",
-    "question": "Coupe cette pizza en huit parts égales, en trois coups de couteau."
+    "question": "Coupe cette pizza en huit parts égales, en trois coups de couteau.",
+    "fait": "Il coupe, il empile les moitiés, il recoupe, il empile les quarts : le troisième coup fait huit parts."
   },
   {
     "id": "e02-six-verres",
