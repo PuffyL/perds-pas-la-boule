@@ -73,7 +73,7 @@
     },
     {
       "id": "traine",
-      "dit": "Elle traîne : un ou deux millièmes de seconde par jour.",
+      "dit": "Elle traînait : un ou deux millièmes de seconde par jour.",
       "pause": 0.2
     },
     {
@@ -541,7 +541,7 @@
       "vol": 1.0
     }
   ],
-  "legende": "Il y a dix ans, à minuit pile, il a été 23:59:60. ⏱️\n\nLa Terre traîne un peu. Alors, 27 fois depuis 1972, on a ajouté une seconde à l'heure officielle. Celle du 31 décembre 2016 restera la dernière : c'est supprimé à partir du 20 mai 2027.\n\nEt ton compte à rebours, t'en as compté combien ?",
+  "legende": "Il y a dix ans, à minuit pile, il a été 23:59:60. ⏱️\n\nLa Terre traînait un peu. Alors, 27 fois depuis 1972, on a ajouté une seconde à l'heure officielle. Celle du 31 décembre 2016 restera la dernière : c'est supprimé à partir du 20 mai 2027.\n\nEt ton compte à rebours, t'en as compté combien ?",
   "motsDiese": [
     "#enigme",
     "#devinette",
@@ -565,6 +565,10 @@
     {
       "titre": "Observatoire de Paris : la liste des 27 secondes ajoutées, de 1972 à 2016",
       "url": "https://hpiers.obspm.fr/iers/bul/bulc/Leap_Second.dat"
+    },
+    {
+      "titre": "Observatoire de Paris : la Terre traînait, elle accélère depuis 2020",
+      "url": "https://lte.observatoiredeparis.psl.eu/Retour-sur-la-Conference-generale-des-poids-et-mesures-qui-acte-la-fin-de-la"
     }
   ]
 }
