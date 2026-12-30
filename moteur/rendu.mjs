@@ -54,13 +54,17 @@ if (mode === "images") {
   execFileSync("ffmpeg", args);
   console.log(`Planche : ${path.join(sortie, "planche.jpg")} (${col} x ${lig})`);
 } else {
-  const output = path.join(sortie, `${id}.mp4`);
+  const output = path.join(sortie, `${id}.mp4`), muet = path.join(sortie, "muet.mp4");
   let palier = 0;
   await renderMedia({
-    composition, serveUrl, codec: "h264", outputLocation: output, inputProps, puppeteerInstance: navigateur, browserExecutable, chromiumOptions,
-    imageFormat: "jpeg", jpegQuality: 92, crf: 20, pixelFormat: "yuv420p", audioBitrate: "192k", concurrency: Math.max(1, os.cpus().length),
+    composition, serveUrl, codec: "h264", outputLocation: muet, muted: true, inputProps, puppeteerInstance: navigateur, browserExecutable, chromiumOptions,
+    imageFormat: "jpeg", jpegQuality: 92, crf: 20, pixelFormat: "yuv420p", concurrency: Math.max(1, os.cpus().length),
     onProgress: ({ progress }) => { if (progress >= palier) { console.log(`${Math.round(progress * 100)} % (${((Date.now() - t0) / 1000).toFixed(0)} s)`); palier += 0.2; } },
   });
+  // Le son est encodé par ffmpeg : l'encodeur AAC livré avec Remotion (libfdk, 48 kHz) ajoute parfois un claquement de 4 ms à +5 dB.
+  const mix = path.join(racine, "public", "episodes", id, "mix.wav");
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", muet, "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", output]);
+  fs.rmSync(muet);
   console.log(`Vidéo : ${output} en ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }
 await navigateur.close({ silent: true });
