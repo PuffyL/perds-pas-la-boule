@@ -1,0 +1,569 @@
+{
+ "id": "sd-e01-neige-rebord",
+ "numero": 1,
+ "titre": "La neige sur le rebord",
+ "date": "2027-01-05",
+ "couverture": 1.0,
+ "debut": 0.05,
+ "fin": 2.4,
+ "musique": {
+  "graine": 4,
+  "tempo": 104,
+  "tonique": "re",
+  "instrument": "boite",
+  "parties": [
+   {
+    "quand": "debut",
+    "ambiance": "mystere"
+   },
+   {
+    "quand": "i1",
+    "ambiance": "suspense"
+   },
+   {
+    "quand": "g1",
+    "ambiance": "nuit"
+   },
+   {
+    "quand": "d1",
+    "ambiance": "suspense"
+   },
+   {
+    "quand": "toi",
+    "ambiance": "silence"
+   },
+   {
+    "quand": "rebours",
+    "ambiance": "rebours"
+   },
+   {
+    "quand": "r1",
+    "ambiance": "revelation"
+   },
+   {
+    "quand": "h2",
+    "ambiance": "suspense"
+   },
+   {
+    "quand": "f1",
+    "ambiance": "nuit"
+   }
+  ]
+ },
+ "lignes": [
+  {
+   "id": "accroche",
+   "dit": "Le voleur a sauté par cette fenêtre. C'est faux.",
+   "pause": 0.2,
+   "qui": "gabriel"
+  },
+  {
+   "id": "rappel",
+   "dit": "Je m'appelle Gabriel Morane. J'accordais des pianos. Maintenant, je cherche ce qui sonne faux chez les gens.",
+   "pause": 0.18,
+   "qui": "gabriel"
+  },
+  {
+   "id": "i1",
+   "dit": "Manoir Sauvageot. Un métronome en argent, [300 000|trois cent mille] euros. Volé pendant une coupure de courant.",
+   "pause": 0.12,
+   "qui": "ines"
+  },
+  {
+   "id": "h1",
+   "dit": "Il s'est enfui par là ! Rattrapez-le !",
+   "pause": 0.12,
+   "qui": "hector"
+  },
+  {
+   "id": "i2",
+   "dit": "Les pas vont jusqu'au portail. Il est loin.",
+   "pause": 0.3,
+   "qui": "ines"
+  },
+  {
+   "id": "g1",
+   "dit": "Peut-être. Ne m'écoute pas. Regarde.",
+   "pause": 0.18,
+   "qui": "gabriel"
+  },
+  {
+   "id": "d1",
+   "dit": "Un : la fenêtre, grande ouverte.",
+   "pause": 0.1,
+   "qui": "gabriel"
+  },
+  {
+   "id": "d2",
+   "dit": "Deux : la vitrine, brisée.",
+   "pause": 0.1,
+   "qui": "gabriel"
+  },
+  {
+   "id": "d3",
+   "dit": "Trois : le rideau, arraché.",
+   "pause": 0.1,
+   "qui": "gabriel"
+  },
+  {
+   "id": "d4",
+   "dit": "Quatre : des pas, au pied du mur.",
+   "pause": 0.1,
+   "qui": "gabriel"
+  },
+  {
+   "id": "d5",
+   "dit": "Cinq : ils filent vers le portail.",
+   "pause": 0.1,
+   "qui": "gabriel"
+  },
+  {
+   "id": "toi",
+   "dit": "Je t'en ai donné cinq. Le sixième est devant toi.",
+   "pause": 0.12,
+   "qui": "gabriel"
+  },
+  {
+   "id": "rebours",
+   "silence": 5.0
+  },
+  {
+   "id": "r1",
+   "dit": "Le rebord de la fenêtre. Dix centimètres de neige.",
+   "pause": 0.12,
+   "qui": "gabriel"
+  },
+  {
+   "id": "r2",
+   "dit": "Pour sortir, il fallait passer dessus. Et il n'y a pas une marque.",
+   "pause": 0.16,
+   "qui": "gabriel"
+  },
+  {
+   "id": "i3",
+   "dit": "Donc personne n'est sorti par là.",
+   "pause": 0.16,
+   "qui": "ines"
+  },
+  {
+   "id": "g2",
+   "dit": "Personne n'est sorti du tout.",
+   "pause": 0.2,
+   "qui": "gabriel"
+  },
+  {
+   "id": "h2",
+   "dit": "Mais enfin, toutes les portes sont fermées !",
+   "pause": 0.14,
+   "qui": "hector"
+  },
+  {
+   "id": "g3",
+   "dit": "Justement. Le voleur est resté au chaud.",
+   "pause": 0.16,
+   "qui": "gabriel"
+  },
+  {
+   "id": "i4",
+   "dit": "Ils sont six dans cette maison, Gabriel.",
+   "pause": 0.2,
+   "qui": "ines"
+  },
+  {
+   "id": "f1",
+   "dit": "Alors l'un des six est en train de nous regarder.",
+   "pause": 0.2,
+   "qui": "gabriel"
+  }
+ ],
+ "bruitages": [
+  {
+   "quand": "debut",
+   "son": "vent",
+   "vol": 0.7,
+   "plus": 0
+  },
+  {
+   "quand": "debut",
+   "son": "boom",
+   "vol": 0.6,
+   "plus": 0
+  },
+  {
+   "quand": "accroche:faux",
+   "son": "choc",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "accroche:faux",
+   "son": "ding",
+   "vol": 0.5,
+   "plus": 0.05
+  },
+  {
+   "quand": "rappel",
+   "son": "woosh",
+   "vol": 0.7,
+   "plus": -0.1
+  },
+  {
+   "quand": "rappel:pianos",
+   "son": "ding",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "rappel:pianos",
+   "son": "frisson",
+   "vol": 0.5,
+   "plus": 0.05
+  },
+  {
+   "quand": "rappel:Maintenant",
+   "son": "woosh",
+   "vol": 0.7,
+   "plus": -0.1
+  },
+  {
+   "quand": "rappel:sonne",
+   "son": "choc",
+   "vol": 0.4,
+   "plus": 0
+  },
+  {
+   "quand": "i1",
+   "son": "woosh",
+   "vol": 0.8,
+   "plus": -0.12
+  },
+  {
+   "quand": "i1:métronome",
+   "son": "tictour",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "i1:300",
+   "son": "tampon",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "i1:Volé",
+   "son": "lampe",
+   "vol": 0.9,
+   "plus": -0.05
+  },
+  {
+   "quand": "i1:Volé",
+   "son": "boom",
+   "vol": 0.7,
+   "plus": 0
+  },
+  {
+   "quand": "i1:coupure",
+   "son": "eclat",
+   "vol": 0.9,
+   "plus": 0
+  },
+  {
+   "quand": "h1",
+   "son": "choc",
+   "vol": 0.7,
+   "plus": 0
+  },
+  {
+   "quand": "h1:Rattrapez",
+   "son": "fouet",
+   "vol": 0.7,
+   "plus": -0.1
+  },
+  {
+   "quand": "i2",
+   "son": "vent",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "i2:portail",
+   "son": "poum",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "i2:Il",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": -0.1
+  },
+  {
+   "quand": "i2.fin",
+   "son": "bip",
+   "vol": 0.5,
+   "plus": 0.1,
+   "fois": 3,
+   "ecart": 0.16
+  },
+  {
+   "quand": "g1",
+   "son": "bip",
+   "vol": 0.35,
+   "plus": 0.55,
+   "fois": 3,
+   "ecart": 0.16
+  },
+  {
+   "quand": "g1:Regarde",
+   "son": "boom",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "d1",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": -0.1
+  },
+  {
+   "quand": "d1",
+   "son": "pop",
+   "vol": 0.8,
+   "plus": 0.1
+  },
+  {
+   "quand": "d1",
+   "son": "ding",
+   "vol": 0.5,
+   "plus": 0.14
+  },
+  {
+   "quand": "d2",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": -0.1
+  },
+  {
+   "quand": "d2",
+   "son": "pop",
+   "vol": 0.8,
+   "plus": 0.1
+  },
+  {
+   "quand": "d2",
+   "son": "ding",
+   "vol": 0.5,
+   "plus": 0.14
+  },
+  {
+   "quand": "d3",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": -0.1
+  },
+  {
+   "quand": "d3",
+   "son": "pop",
+   "vol": 0.8,
+   "plus": 0.1
+  },
+  {
+   "quand": "d3",
+   "son": "ding",
+   "vol": 0.5,
+   "plus": 0.14
+  },
+  {
+   "quand": "d4",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": -0.1
+  },
+  {
+   "quand": "d4",
+   "son": "pop",
+   "vol": 0.8,
+   "plus": 0.1
+  },
+  {
+   "quand": "d4",
+   "son": "ding",
+   "vol": 0.5,
+   "plus": 0.14
+  },
+  {
+   "quand": "d5",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": -0.1
+  },
+  {
+   "quand": "d5",
+   "son": "pop",
+   "vol": 0.8,
+   "plus": 0.1
+  },
+  {
+   "quand": "d5",
+   "son": "ding",
+   "vol": 0.5,
+   "plus": 0.14
+  },
+  {
+   "quand": "d2:brisée",
+   "son": "eclat",
+   "vol": 0.7,
+   "plus": 0
+  },
+  {
+   "quand": "d4:pas",
+   "son": "poum",
+   "vol": 0.4,
+   "plus": 0,
+   "fois": 3,
+   "ecart": 0.17
+  },
+  {
+   "quand": "toi",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": -0.1
+  },
+  {
+   "quand": "toi:cinq",
+   "son": "tampon",
+   "vol": 0.6,
+   "plus": 0
+  },
+  {
+   "quand": "toi:sixième",
+   "son": "braam",
+   "vol": 0.6,
+   "plus": 0
+  },
+  {
+   "quand": "rebours",
+   "son": "coeur",
+   "vol": 0.6,
+   "plus": 0,
+   "fois": 5,
+   "ecart": 1.0
+  },
+  {
+   "quand": "rebours",
+   "son": "tictour",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "r1",
+   "son": "boom",
+   "vol": 0.8,
+   "plus": -0.05
+  },
+  {
+   "quand": "r1:rebord",
+   "son": "ding",
+   "vol": 0.9,
+   "plus": 0
+  },
+  {
+   "quand": "r1:Dix",
+   "son": "pop",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "r2:passer",
+   "son": "poum",
+   "vol": 0.7,
+   "plus": 0
+  },
+  {
+   "quand": "r2:pas#2",
+   "son": "ding",
+   "vol": 0.7,
+   "plus": 0
+  },
+  {
+   "quand": "r2:marque",
+   "son": "choc",
+   "vol": 0.6,
+   "plus": 0
+  },
+  {
+   "quand": "i3",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": -0.1
+  },
+  {
+   "quand": "g2",
+   "son": "fouet",
+   "vol": 0.7,
+   "plus": -0.1
+  },
+  {
+   "quand": "g2:tout",
+   "son": "boom",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "h2",
+   "son": "choc",
+   "vol": 0.6,
+   "plus": 0
+  },
+  {
+   "quand": "g3",
+   "son": "feu",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "g3:voleur",
+   "son": "woosh",
+   "vol": 0.5,
+   "plus": -0.1
+  },
+  {
+   "quand": "i4",
+   "son": "woosh",
+   "vol": 0.7,
+   "plus": -0.1
+  },
+  {
+   "quand": "i4:six",
+   "son": "tampon",
+   "vol": 0.7,
+   "plus": 0
+  },
+  {
+   "quand": "f1",
+   "son": "coeur",
+   "vol": 0.7,
+   "plus": 0,
+   "fois": 3,
+   "ecart": 0.8
+  },
+  {
+   "quand": "f1:regarder",
+   "son": "frisson",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "f1.fin",
+   "son": "boom",
+   "vol": 0.9,
+   "plus": 0.1
+  },
+  {
+   "quand": "f1.fin",
+   "son": "braam",
+   "vol": 0.7,
+   "plus": 0.12
+  }
+ ]
+}
