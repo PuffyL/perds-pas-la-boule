@@ -1,0 +1,27 @@
+# Publier avec Buffer
+
+Buffer publie sur TikTok et Instagram avec l'offre gratuite : 3 comptes, 10 publications en attente par compte. L'humain y a relié lui-même ses comptes.
+
+**1. Retrouver les comptes.** `get_account` donne l'organisation, `list_channels` les comptes. Compte absent ou déconnecté : le dire à l'humain en premier, et continuer avec l'autre.
+
+**2. Vérifier que la vidéo n'est pas déjà partie.** `list_posts` sur chaque compte, `createdAt` des trois derniers jours, tous les statuts. Si la première ligne de la légende y est déjà :
+- `sent` ou `sending` : ne rien republier, compléter la fiche ;
+- `scheduled` : la laisser partir à l'heure prévue. Si la fiche est `bloquee`, la retirer avec `delete_post` : c'est le seul cas où l'on supprime ;
+- `error` : lire le message. Compte à reconnecter : le dire à l'humain. Autre raison : la corriger, puis un seul nouvel essai.
+
+**3. Envoyer le fichier.** `upload_asset` avec `url` = `urlPublique` et `name` = `<id>.mp4`. Statut `processing` : `list_assets` jusqu'à `ready`. Le même fichier sert aux deux comptes.
+
+**4. Publier**, un `create_post` par compte, TikTok puis Instagram :
+- `schedulingType: "automatic"`, `mode: "shareNow"` ;
+- `text` : la légende, une ligne vide, puis les mots-dièse (5 au plus) ;
+- `assets: [{ video: { id, metadata: { thumbnailOffset } } }]`, où `thumbnailOffset` vaut `couverture` dans `episode.json`, en millisecondes ;
+- TikTok : `metadata: { tiktok: { isAiGenerated: true } }` ;
+- Instagram : `metadata: { instagram: { type: "reel", shouldShareToFeed: true, isAiGenerated: true } }`.
+
+**5. Contrôler.** `get_post` jusqu'à `sent`, deux minutes au plus, puis écrire le lien et l'heure dans la fiche. Encore `sending` : le noter, et regarder de nouveau en fin de passage.
+
+**6. Les chiffres.** `list_posts` avec `includeMetrics: true` ; Buffer les rafraîchit une fois par jour. Ce qui manque se lit avec Firecrawl : `scrapecreators/tiktok/user-videos` et `scrapecreators/instagram/user-reels`.
+
+**7. Les commentaires.** On n'y répond pas depuis Buffer. Pour préparer des brouillons, les lire avec `scrapecreators/tiktok/video-comments` et `scrapecreators/instagram/post-comments`.
+
+Rien d'autre dans Buffer : aucun autre compte, aucune retouche d'une publication en ligne, aucune offre payante.

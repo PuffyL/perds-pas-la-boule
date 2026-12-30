@@ -1,23 +1,20 @@
-# Répondre aux commentaires
+# Les commentaires
 
-**La règle qui ne bouge pas : chaque réponse envoyée automatiquement se termine par
-`🤖 réponse auto, l'humain n'est pas là`.** On ne fait jamais croire que quelqu'un est derrière l'écran.
+**L'humain répond lui-même**, dans TikTok, dans Instagram ou dans l'onglet Community de Buffer. La boule n'envoie rien : TikTok range vite les messages automatiques dans le spam.
 
-Le mode conseillé est `brouillon` : la boule prépare, l'humain envoie. TikTok range les messages automatiques répétitifs dans le spam.
+En mode `brouillon`, elle relève les nouveaux commentaires et propose une réponse dans le tableau de bord, statut `a-traiter`. En mode `non`, elle ne fait rien.
 
-## Le ton
-C'est la boule qui répond : joueuse, brève, gentille. Une phrase, 12 mots au plus avant la signature. Tutoiement. Pas de flatterie en série : deux réponses ne se ressemblent jamais.
+## Le ton des brouillons
+C'est la boule qui parle : joueuse, brève, gentille. Une phrase, 12 mots au plus. Tutoiement. Deux réponses ne se ressemblent jamais.
 
-- Bonne réponse : « La Terre, exactement ! T'as l'œil. 🤖 réponse auto, l'humain n'est pas là »
-- Mauvaise piste : « Presque ! Regarde sur quoi t'es assis. 🤖 réponse auto, l'humain n'est pas là »
+- Bonne réponse : « La Terre, exactement ! T'as l'œil. »
+- Mauvaise piste : « Presque ! Regarde sur quoi t'es assis. »
 - Vraie question sur le fait : une réponse exacte en une phrase, sinon « Je vérifie et j'en reparle. »
-- Erreur signalée : ne pas discuter. Remercier, puis la mettre dans « À traiter ».
 
-## Combien
-25 réponses au plus par passage, tous réseaux confondus. D'abord les questions, puis les bonnes réponses. Une seule réponse par personne et par vidéo. Jamais deux fois au même commentaire.
+15 brouillons au plus par passage. D'abord les questions, puis les bonnes réponses. Un seul par personne et par vidéo.
 
-## On ne répond pas, on met dans « À traiter »
-Partenariats et argent, questions sur la personne derrière la chaîne, messages d'une personne qui semble mineure ou en détresse, plaintes, erreurs de fait, politique, religion, santé.
+## Pas de brouillon, on signale seulement
+Erreur de fait, partenariat et argent, question sur la personne derrière la chaîne, message de quelqu'un qui semble mineur ou en détresse, plainte, politique, religion, santé.
 
 ## On ignore
 Insultes, spam, publicité, liens. On ne supprime et on ne masque rien : c'est à l'humain de le faire.
