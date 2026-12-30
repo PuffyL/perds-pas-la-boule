@@ -13,7 +13,7 @@ ls -1 videos/*.mp4 | sort -r | tail -n +15 | while read -r f; do rm -f "$f" "${f
 printf '%s\n' "$id" > derniere.txt
 # une seule version dans l'historique : le dépôt ne grossit pas
 git checkout -q --orphan neuf && git add -A && git commit -q -m "Vidéos hébergées, dernière : $id" && git branch -M gh-pages
-git push -q --force origin gh-pages
+git -c push.negotiate=false push -q --force origin gh-pages
 base="$(printf '%s' "$depot" | sed -E 's#https://github.com/([^/]+)/([^/.]+)(\.git)?#\1 \2#' | awk '{print "https://" tolower($1) ".github.io/" $2}')"
 echo "$base/videos/$id.mp4"
 echo "$base/videos/$id.jpg"

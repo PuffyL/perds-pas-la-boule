@@ -20,7 +20,8 @@ Règle d'or : **toujours une vidéo d'avance.** Ce qui part aujourd'hui a été 
    - Écrire le résultat réseau par réseau dans la fiche. Un réseau en échec n'arrête pas les autres. **Ne jamais relancer une publication sans avoir vérifié sur le compte qu'elle n'est pas déjà passée.**
    - Pas de connecteur : laisser la vidéo `prete`, et finir le passage par un message à l'humain avec le MP4 et la légende, pour qu'il la poste lui-même.
 
-**2. Mesurer.** Relever vues, j'aime et commentaires des 7 derniers jours. En tirer une phrase utile pour le choix de l'idée.
+**2. Mesurer et répondre.** Relever vues, j'aime et commentaires des 7 derniers jours, les écrire dans les fiches, en tirer une phrase utile pour le choix de l'idée.
+   Pour les commentaires, suivre `reponses` dans `reglages/etat` : `non` (ne rien envoyer), `brouillon` (proposer dans le tableau de bord, statut `a-traiter`), `auto` (envoyer en suivant `prompts/commentaires.md`, chaque réponse signée comme automatique).
 
 **3. Veille.** Firecrawl `firecrawl-trends/trends/trending_now` (`geo: FR`, `hours: 48`), trié avec `python3 moteur/tendances.py`. Ajouter le calendrier (fêtes, saison, anniversaires de faits). Garder 3 à 5 sujets dans `tendances/<date>`, avec un verdict et une raison. On ne touche ni aux faits divers, ni à la politique, ni à la santé, ni aux personnes.
 
