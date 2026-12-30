@@ -5,7 +5,7 @@ Dans episode.json :
   "bruitages": [{"quand": "accroche:61", "son": "choc", "plus": 0.0, "vol": 1.0}, ...]
 
 Repères de temps : "debut", "fin", "ligne", "ligne.fin", "ligne:mot". "plus" décale en secondes.
-Ambiances : mystere, groove, silence, suspense, rebours, revelation, fete, fin.
+Ambiances : mystere, groove, silence, suspense, rebours, revelation, fete, fin, nuit (nappe grave et battement de la tour, pour les fins d'épisode).
 Liste des bruitages : python moteur/son.py --liste
 """
 import json, re, subprocess, sys, unicodedata
@@ -151,8 +151,30 @@ def b_compteur(d=1.5, n=46):
     return y
 def b_montee(d=1.6): t = tps(d); return adoucir(filtre(bruit(d), 700, 7000)*(t/d)**2.6 + .25*glisse(200, 900, d, 1.6)*(t/d)**2, .02, .01)
 
+# ----- la série « La seconde de trop »
+def b_cloche(h=1.0):  # la Grande Horloge qui sonne
+    d = 3.4; t = tps(d); f = 146.8 * h
+    x = sum(a * np.sin(2*np.pi*f*k*t + i) * np.exp(-t*r) for i, (k, a, r) in enumerate(((.5, .55, .9), (1, 1, 1.3), (1.19, .5, 1.7), (1.5, .35, 2.2), (2.0, .6, 2.4), (2.52, .3, 3.4), (3.01, .22, 4.6), (4.2, .16, 7))))
+    return adoucir(x + .35*filtre(bruit(d), 700, 3800)*np.exp(-t*60), .001, .3)
+def b_tictour(): t = tps(.22); return adoucir(filtre(bruit(.22), 500, 2600)*np.exp(-t*85) + .9*np.sin(2*np.pi*620*t)*np.exp(-t*48) + .8*glisse(210, 120, .22, .5)*np.exp(-t*26), .0005)
+def b_goutte(h=1.0): t = tps(.16); return adoucir(glisse(520*h, 1500*h, .16, 1.8)*np.exp(-t*22), .002)
+def b_eclat(d=1.5, n=22):  # la lumière qui revient sur l'eau
+    y = np.zeros(int((d + .9)*SR)); g = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24]
+    for i in range(n):
+        k = int(d*SR*(i/n)**.85); f = 880*2**(g[(i*3) % len(g)]/12)*(1 if i % 2 else 2); c = np.sin(2*np.pi*f*tps(.8))*np.exp(-tps(.8)*6.5)*(.35+.65*i/n); y[k:k+len(c)] += c[: len(y)-k]
+    return superpose(norme(y), .22*filtre(bruit(d), 5200)*np.sin(np.pi*tps(d)/d)**2)
+def b_tole():  # un pare-chocs dans un lampadaire
+    d = .9; t = tps(d); m = sum(np.sin(2*np.pi*f*t + f)*np.exp(-t*r) for f, r in ((311, 9), (487, 11), (733, 13), (1190, 17), (1874, 22), (2650, 30)))
+    return norme(superpose(1.2*glisse(170, 48, .4, .35)*np.exp(-tps(.4)*10), .8*filtre(bruit(d), 300, 3400)*np.exp(-t*26), .3*m, .3*apres(.09, filtre(bruit(.4), 3800)*np.exp(-tps(.4)*13)*(rng.uniform(0, 1, int(.4*SR)) > .8))))
+def b_avale(d=.5): t = tps(d); return adoucir(glisse(1300, 130, d, .8)*(.3+.7*t/d) + .7*filtre(bruit(d), 500, 5000)*(t/d)**2.2, .02, .012)
+def b_pluie(d=4.0): t = tps(d); n = np.minimum(1, np.minimum(t/.5, (d-t)/.5)); return (filtre(bruit(d), 900, 7000)*.7 + filtre(bruit(d), 4000)*(rng.uniform(0, 1, len(t)) > .992)*5)*np.clip(n, 0, 1)
+def b_vent(d=3.0): t = tps(d); return adoucir(filtre(bruit(d), 160, 620)*(.55+.45*np.sin(2*np.pi*.42*t+1))*np.sin(np.pi*t/d), .2, .4)
+def b_coeur(): return superpose(glisse(78, 42, .2, .5)*np.exp(-tps(.2)*13), apres(.2, .75*glisse(70, 38, .24, .5)*np.exp(-tps(.24)*12)))
+def b_frisson(d=1.6): t = tps(d); return adoucir(sum(np.sin(2*np.pi*f*t*(1+.004*np.sin(2*np.pi*5.5*t+i))) for i, f in enumerate((466, 494, 698, 740)))*np.minimum(1, t/.5)*np.exp(-np.maximum(0, t-.7)*2.2), .05, .3)
+
 SONS = {k[2:]: v for k, v in globals().items() if k.startswith("b_")}
-NIVEAU = {"pop": .34, "plop": .5, "woosh": .3, "tic": .32, "tac": .34, "poum": .62, "boing": .42, "chute": .2, "monte": .2, "choc": .8, "gros_choc": .95, "ding": .3, "juste": .32, "bip": .22, "alarme": .26, "siffle": .2, "trompette": .36, "confettis": .5, "feu": .52, "scratch": .5, "grillons": .1, "tampon": .8, "rate": .42, "cliquetis": .22, "couine": .16, "ronfle": .36, "reveil": .66, "foule": .4, "clavier": .4, "roule": .42, "compteur": .3, "montee": .26}
+NIVEAU = {"pop": .34, "plop": .5, "woosh": .3, "tic": .32, "tac": .34, "poum": .62, "boing": .42, "chute": .2, "monte": .2, "choc": .8, "gros_choc": .95, "ding": .3, "juste": .32, "bip": .22, "alarme": .26, "siffle": .2, "trompette": .36, "confettis": .5, "feu": .52, "scratch": .5, "grillons": .1, "tampon": .8, "rate": .42, "cliquetis": .22, "couine": .16, "ronfle": .36, "reveil": .66, "foule": .4, "clavier": .4, "roule": .42, "compteur": .3, "montee": .26,
+          "cloche": .62, "tictour": .5, "goutte": .26, "eclat": .4, "tole": .72, "avale": .4, "pluie": .1, "vent": .3, "coeur": .7, "frisson": .26}
 
 
 # ---------- musique ----------
@@ -186,6 +208,13 @@ class Morceau:
         noire = 60 / self.bpm; croche = noire / 2; swing = croche * .12
         clair = amb in ("revelation", "fete", "fin"); grille = self.claire if clair else self.grille
         n = int(np.ceil((b - a) / croche))
+        if amb == "nuit":
+            for k in range(int(np.ceil(b - a))):
+                self.pose(a + k, b_tictour(), .34 if k % 2 == 0 else .24, -.25 if k % 2 else .25)
+                if k % 4 == 0: self.pose(a + k, basse(hz(self.t0 - 24), 1.2), .4)
+                if k % 2 == 1: self.pose(a + k + .5, boite(hz(self.t0 + 12 + [0, 3, 7, 8][(k // 2) % 4]), 1.4), .16, .3)
+            if b - a > .3: self.pose(a, nappe([hz(self.t0 - 12), hz(self.t0 - 5), hz(self.t0 + 3)], b - a), .2)
+            return
         if amb == "rebours":
             k = 0
             while a + k * .5 < b - .02:

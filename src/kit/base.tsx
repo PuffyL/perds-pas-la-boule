@@ -83,7 +83,9 @@ export const secousse = (s: number, a: number, force = 14, duree = 0.45) => {
 export type Timing = {
   id: string;
   duree: number;
-  lignes: Record<string, { d: number; f: number }>;
+  lignes: Record<string, { d: number; f: number; qui?: string }>;
+  /** Volume de la voix, image par image, de 0 à 1. */
+  niveau?: number[];
   mots: { l: string; txt: string; d: number; f: number }[];
 };
 export type Episode = {
@@ -118,6 +120,11 @@ export const useTemps = () => {
     episode,
     timing,
     duree: timing.duree,
+    /** Ouverture de la bouche (0 à 1) d'un rôle : parle("hugo"). Vaut 0 quand il se tait. */
+    parle: (qui = "boule") => {
+      const l = Object.values(timing.lignes).find((x) => s >= x.d - 0.02 && s < x.f + 0.04);
+      return l && (l.qui ?? "boule") === qui ? timing.niveau?.[Math.round(s * FPS)] ?? 0 : 0;
+    },
     /** Début de la ligne `id`, en secondes. */
     d: (id: string) => ligne(id).d,
     /** Fin de la ligne `id`, en secondes. */

@@ -1,6 +1,7 @@
 // Rendu Remotion : images de contrôle ou vidéo complète.
 //   node moteur/rendu.mjs images <id> 0.5,2,3.4   -> sortie/<id>/img-*.jpg + planche.jpg
-//   node moteur/rendu.mjs video <id>              -> sortie/<id>/<id>.mp4
+//   node moteur/rendu.mjs video <id>              -> sortie/<id>/<id>.mp4, par morceaux de 10 s, un navigateur par processeur
+//   node moteur/rendu.mjs video <id> --passages 0-3,41-47   ne redessine que les morceaux touchés (la durée ne doit pas avoir changé)
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import { execFileSync } from "node:child_process";
@@ -54,17 +55,36 @@ if (mode === "images") {
   execFileSync("ffmpeg", args);
   console.log(`Planche : ${path.join(sortie, "planche.jpg")} (${col} x ${lig})`);
 } else {
-  const output = path.join(sortie, `${id}.mp4`), muet = path.join(sortie, "muet.mp4");
-  let palier = 0;
-  await renderMedia({
-    composition, serveUrl, codec: "h264", outputLocation: muet, muted: true, inputProps, puppeteerInstance: navigateur, browserExecutable, chromiumOptions,
-    imageFormat: "jpeg", jpegQuality: 92, crf: 20, pixelFormat: "yuv420p", concurrency: Math.max(1, os.cpus().length),
-    onProgress: ({ progress }) => { if (progress >= palier) { console.log(`${Math.round(progress * 100)} % (${((Date.now() - t0) / 1000).toFixed(0)} s)`); palier += 0.2; } },
-  });
+  const output = path.join(sortie, `${id}.mp4`), dossier = path.join(sortie, "morceaux"), fps = composition.fps, n = composition.durationInFrames;
+  const ip = process.argv.indexOf("--passages"), passages = ip > 0 ? process.argv[ip + 1].split(",").map((x) => x.split("-").map(Number)) : null, pas = 10 * fps, plages = [];
+  for (let k = 0; k < n; k += pas) plages.push([k, Math.min(n, k + pas) - 1]);
+  if (plages.length > 1 && plages.at(-1)[1] - plages.at(-1)[0] < 2 * fps) { const der = plages.pop(); plages.at(-1)[1] = der[1]; }
+  fs.mkdirSync(dossier, { recursive: true });
+  const repere = path.join(dossier, "duree.txt"), memeDuree = fs.existsSync(repere) && fs.readFileSync(repere, "utf8") === String(n);
+  const fichier = (i) => path.join(dossier, `m${String(i).padStart(2, "0")}.mp4`);
+  const aFaire = plages.map((p, i) => ({ p, i })).filter(({ p, i }) => !passages || !memeDuree || !fs.existsSync(fichier(i)) || passages.some(([de, a]) => p[1] / fps >= de && p[0] / fps <= a));
+  for (const { i } of aFaire) fs.rmSync(fichier(i), { force: true });
+  fs.writeFileSync(repere, String(n));
+  console.log(`${aFaire.length} morceau(x) sur ${plages.length} à dessiner`);
+  const travailleur = async (nav) => {
+    for (let m; (m = aFaire.shift()); ) {
+      const tmp = fichier(m.i).replace(".mp4", ".tmp.mp4");
+      await renderMedia({
+        composition, serveUrl, codec: "h264", outputLocation: tmp, muted: true, inputProps, puppeteerInstance: nav, browserExecutable, chromiumOptions, frameRange: m.p,
+        imageFormat: "jpeg", jpegQuality: 92, crf: 20, pixelFormat: "yuv420p", concurrency: 1,
+      });
+      fs.renameSync(tmp, fichier(m.i));
+      console.log(`morceau ${m.i + 1}/${plages.length} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+    }
+  };
+  const autres = await Promise.all(Array.from({ length: Math.max(1, os.cpus().length) - 1 }, () => openBrowser("chrome", { browserExecutable, chromiumOptions })));
+  await Promise.all([navigateur, ...autres].map(travailleur));
+  await Promise.all(autres.map((nav) => nav.close({ silent: true })));
+  const liste = path.join(dossier, "liste.txt");
+  fs.writeFileSync(liste, plages.map((_, i) => `file '${fichier(i)}'`).join("\n"));
   // Le son est encodé par ffmpeg : l'encodeur AAC livré avec Remotion (libfdk, 48 kHz) ajoute parfois un claquement de 4 ms à +5 dB.
   const mix = path.join(racine, "public", "episodes", id, "mix.wav");
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", muet, "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", output]);
-  fs.rmSync(muet);
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", liste, "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", output]);
   console.log(`Vidéo : ${output} en ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }
 await navigateur.close({ silent: true });

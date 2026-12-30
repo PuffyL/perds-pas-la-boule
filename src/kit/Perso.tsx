@@ -25,7 +25,14 @@ export const melangePose = (a: keyof typeof POSES, b: keyof typeof POSES, p: num
 export const Perso: React.FC<{
   x: number; y: number; h?: number; tenue?: Tenue; pose?: { g: Bras; d: Bras }; mine?: Mine;
   regard?: { x: number; y: number }; penche?: number; ecrase?: number; montre?: boolean; sueur?: number; s?: number;
-}> = ({ x, y, h = 620, tenue = {}, pose = POSES.repos, mine = "neutre", regard = { x: 0, y: 0 }, penche = 0, ecrase = 0, montre = false, sueur = 0, s = 0 }) => {
+  /** Ouverture de la bouche, de 0 à 1 : T.parle("hugo"). */
+  parle?: number;
+  ombre?: boolean;
+  /** Dessins ajoutés sur la tête (centre 0,0 ; rayon 88) : devant le visage, ou derrière le crâne. */
+  tete?: React.ReactNode; derriere?: React.ReactNode;
+  /** Objet tenu dans la main à droite de l'image, dessiné droit, la main en 0,0. */
+  tient?: React.ReactNode;
+}> = ({ x, y, h = 620, tenue = {}, pose = POSES.repos, mine = "neutre", regard = { x: 0, y: 0 }, penche = 0, ecrase = 0, montre = false, sueur = 0, s = 0, parle = 0, ombre = true, tete, derriere, tient }) => {
   const { peau = "#F0B58A", manteau = C.corail, echarpe = C.jaune, bonnet = C.menthe, cheveux = "#4A2C1D", coiffure = "court", barbe = false, lunettes = false } = tenue;
   const u = h / 620, ep = 46, av = 118, bz = 112;
   const bras = (cote: -1 | 1, b: Bras) => {
@@ -35,11 +42,13 @@ export const Perso: React.FC<{
     const a2 = (90 - b.epaule - b.coude) * (Math.PI / 180);
     const mx = cx + cote * Math.cos(a2) * bz, my = cy + Math.sin(a2) * bz;
     const ang = (Math.atan2(my - cy, mx - cx) * 180) / Math.PI;
+    const gx = mx + Math.cos((ang * Math.PI) / 180) * 26, gy = my + Math.sin((ang * Math.PI) / 180) * 26;
     return (
       <g>
+        {cote === 1 && tient && <g transform={`translate(${gx} ${gy}) rotate(${-penche})`}>{tient}</g>}
         <path d={`M${ax} ${ay} L${cx} ${cy} L${mx} ${my}`} fill="none" stroke={manteau} strokeWidth={ep + 10} strokeLinecap="round" strokeLinejoin="round" />
         <path d={`M${ax} ${ay} L${cx} ${cy} L${mx} ${my}`} fill="none" stroke={C.encre} strokeOpacity={0.12} strokeWidth={ep + 10} strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx={mx + Math.cos((ang * Math.PI) / 180) * 26} cy={my + Math.sin((ang * Math.PI) / 180) * 26} r={33} fill={peau} />
+        <circle cx={gx} cy={gy} r={33} fill={peau} />
         {montre && cote === -1 && (
           <g transform={`translate(${mx - Math.cos((ang * Math.PI) / 180) * 8} ${my - Math.sin((ang * Math.PI) / 180) * 8}) rotate(${ang})`}>
             <rect x={-15} y={-36} width={30} height={72} rx={8} fill={C.encre} />
@@ -69,7 +78,7 @@ export const Perso: React.FC<{
   }[mine];
   return (
     <g transform={`translate(${x} ${y}) scale(${u * (1 + ecrase)} ${u * (1 - ecrase)}) rotate(${penche})`}>
-      <ellipse cx={0} cy={4} rx={150} ry={20} fill={C.encre} opacity={0.35} />
+      {ombre && <ellipse cx={0} cy={4} rx={150} ry={20} fill={C.encre} opacity={0.35} />}
       <rect x={-66} y={-96} width={50} height={96} rx={18} fill="#1D2B3A" /><rect x={16} y={-96} width={50} height={96} rx={18} fill="#1D2B3A" />
       <rect x={-82} y={-24} width={72} height={28} rx={13} fill={C.encre} /><rect x={10} y={-24} width={72} height={28} rx={13} fill={C.encre} />
       {bras(1, pose.d)}
@@ -78,6 +87,7 @@ export const Perso: React.FC<{
       {[-330, -250, -170].map((b) => <circle key={b} cx={20} cy={b} r={9} fill={C.encre} opacity={0.4} />)}
       {bras(-1, pose.g)}
       <g transform={`translate(${rx * 5} -512)`}>
+        {derriere}
         {coiffure === "long" && <path d="M-92 -20 Q-104 -104 0 -108 Q104 -104 92 -20 L98 88 Q0 124 -98 88 Z" fill={cheveux} />}
         <rect x={-28} y={56} width={56} height={56} fill={peau} />
         <circle cx={-88} cy={8} r={19} fill={peau} /><circle cx={88} cy={8} r={19} fill={peau} />
@@ -90,9 +100,10 @@ export const Perso: React.FC<{
         {lunettes && <g fill="none" stroke={C.encre} strokeWidth={7}><circle cx={-34 + rx * 8} cy={-6} r={27} /><circle cx={34 + rx * 8} cy={-6} r={27} /><path d={`M${-7 + rx * 8} -6 h14`} /></g>}
         {(mine === "gene" || mine === "doute") && <g stroke={C.encre} strokeWidth={8} strokeLinecap="round"><path d="M-50 -40 L-24 -48" /><path d="M50 -40 L24 -48" /></g>}
         {mine === "hurle" && <g stroke={C.encre} strokeWidth={8} strokeLinecap="round"><path d="M-52 -38 L-26 -34" /><path d="M52 -38 L26 -34" /></g>}
-        <g transform={`translate(${rx * 13} ${42 + ry * 6})`}>{bouche}</g>
+        <g transform={`translate(${rx * 13} ${42 + ry * 6})`}>{parle > 0.07 ? (<g><ellipse rx={20 + 5 * Math.sin(s * 21)} ry={5 + 19 * parle} fill={C.encre} />{parle > 0.35 && <ellipse cy={3 + 11 * parle} rx={12} ry={7 * parle} fill={C.corail} />}</g>) : bouche}</g>
         <circle cx={-58} cy={26} r={13} fill={C.corail} opacity={0.35} /><circle cx={58} cy={26} r={13} fill={C.corail} opacity={0.35} />
         {sueur > 0 && <path d={`M70 ${-52 + sueur * 46} q 17 26 0 34 q -17 -8 0 -34`} fill={C.ciel} opacity={borne(sueur * 3)} />}
+        {tete}
       </g>
       <path d="M-70 -424 Q0 -388 70 -424 L76 -396 Q0 -352 -76 -396 Z" fill={echarpe} />
       <path d="M30 -392 L64 -404 L78 -286 L42 -280 Z" fill={echarpe} />

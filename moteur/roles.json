@@ -1,0 +1,9 @@
+{
+  "boule": { "sid": 3, "vitesse": 0.97 },
+  "hugo": { "sid": 5, "vitesse": 1.02 },
+  "horloger": { "sid": 6, "vitesse": 0.8, "hauteur": -1.0, "effet": "salle" },
+  "nora": { "sid": 2, "vitesse": 1.0, "effet": "radio" },
+  "passant": { "sid": 8, "vitesse": 1.02 },
+  "passante": { "sid": 1, "vitesse": 1.02 },
+  "vieux": { "sid": 9, "vitesse": 0.95 }
+}

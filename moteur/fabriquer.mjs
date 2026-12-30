@@ -2,6 +2,7 @@
 //   node moteur/fabriquer.mjs <id>                      voix, son, vidéo, contrôle, couverture
 //   node moteur/fabriquer.mjs <id> --images 0,2,5.5     voix, son et planche de contrôle seulement
 //   ajouter --sans-voix pour garder la voix déjà générée
+//   ajouter --passages 0-3,41-47 pour ne redessiner que ces secondes (voix inchangée, donc avec --sans-voix)
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -20,7 +21,8 @@ if (!opt.includes("--sans-voix")) lancer(python, ["moteur/voix.py", path.join("e
 lancer(python, ["moteur/son.py", path.join("episodes", id)]);
 const k = opt.indexOf("--images");
 if (k >= 0) { lancer(process.execPath, ["moteur/rendu.mjs", "images", id, ...(opt[k + 1] && !opt[k + 1].startsWith("--") ? [opt[k + 1]] : [])]); process.exit(0); }
-lancer(process.execPath, ["moteur/rendu.mjs", "video", id]);
+const passage = opt.includes("--passages") ? ["--passages", opt[opt.indexOf("--passages") + 1]] : [];
+lancer(process.execPath, ["moteur/rendu.mjs", "video", id, "-", ...passage]);
 const mp4 = path.join(racine, "sortie", id, `${id}.mp4`);
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", String(ep.couverture ?? 2), "-i", mp4, "-frames:v", "1", "-q:v", "2", path.join(racine, "sortie", id, "couverture.jpg")]);
 lancer(python, ["moteur/controle.py", id]);

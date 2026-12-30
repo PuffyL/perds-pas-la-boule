@@ -4,13 +4,16 @@ Dans episode.json, une ligne s'écrit :
   {"id": "accroche", "dit": "Une minute a duré [61|soixante et une] secondes.", "pause": 0.25}
   [affiché|prononcé] : le sous-titre montre « 61 », la voix dit « soixante et une ».
   {"id": "rebours", "silence": 6.0} : un silence de 6 s (compte à rebours, plan muet).
+  {"id": "h1", "qui": "hugo", "dit": "Tout est normal."} : une autre voix, prise dans moteur/roles.json
+  (sid, vitesse, hauteur en demi-tons, effet « radio » ou « salle »). Sans « qui », c'est la boule.
+timing.json contient aussi « niveau » : le volume de la voix image par image, pour faire bouger les bouches.
 """
 import json, re, sys, unicodedata
 from pathlib import Path
 import numpy as np
 import sherpa_onnx as so
 import soundfile as sf
-from scipy.signal import resample_poly
+from scipy.signal import butter, fftconvolve, resample_poly, sosfilt
 
 RACINE = Path(__file__).resolve().parent.parent
 MODELES = RACINE / "modeles"
@@ -144,16 +147,40 @@ def caler(debuts, x, sr):
     return out
 
 
+def transposer(x, demitons):
+    """Change la hauteur en ralentissant ou en accélérant (la vitesse de lecture compense)."""
+    if not demitons: return x
+    k = 2 ** (demitons / 12)
+    return np.interp(np.arange(0, len(x) - 1, k), np.arange(len(x)), x).astype(np.float32)
+
+
+def habiller(x, sr, effet):
+    """Couleur de la voix : au bout du fil, ou dans une grande salle."""
+    if effet == "radio":
+        y = sosfilt(butter(3, [420, 3300], "bandpass", fs=sr, output="sos"), x)
+        y = np.tanh(3.2 * y / (np.abs(y).max() + 1e-6)) + 0.006 * np.random.default_rng(1).normal(size=len(y))
+        return (y / np.abs(y).max() * 0.74).astype(np.float32)
+    if effet == "salle":
+        t = np.arange(int(1.1 * sr)) / sr
+        ir = np.random.default_rng(3).normal(size=len(t)) * np.exp(-t * 5.2)
+        ir = sosfilt(butter(2, [160, 3800], "bandpass", fs=sr, output="sos"), ir); ir /= np.sqrt((ir ** 2).sum())
+        y = np.concatenate([x, np.zeros(int(0.7 * sr), np.float32)])
+        y = y + 0.30 * fftconvolve(y, ir)[: len(y)]
+        return (y / np.abs(y).max() * 0.82).astype(np.float32)
+    return x
+
+
 def main(dossier):
     dossier = Path(dossier)
     ep = json.loads((dossier / "episode.json").read_text("utf-8"))
     sortie = RACINE / "public" / "episodes" / ep["id"]
     sortie.mkdir(parents=True, exist_ok=True)
     v = ep.get("voix", {})
+    roles = json.loads((RACINE / "moteur" / "roles.json").read_text("utf-8"))
     tts, oreille = charger_voix(), charger_oreille()
     sr = tts.sample_rate
     piste, t = [np.zeros(int(ep.get("debut", 0.10) * sr), np.float32)], ep.get("debut", 0.10)
-    lignes, mots_out, alertes = {}, [], []
+    lignes, mots_out, alertes, queues = {}, [], [], []
     for L in ep["lignes"]:
         if "silence" in L:
             lignes[L["id"]] = {"d": round(t, 3), "f": round(t + L["silence"], 3)}
@@ -162,14 +189,16 @@ def main(dossier):
             continue
         mots = decouper(L["dit"])
         phrase = " ".join(p for _, p in mots)
+        r = {**roles["boule"], **v} if "qui" not in L else {**roles[L["qui"]], **v.get("roles", {}).get(L["qui"], {})}
+        ton = L.get("hauteur", r.get("hauteur", 0))
         meilleur = None
-        for essai in range(3):
+        for essai in range(5):
             g = so.GenerationConfig()
-            g.sid = v.get("sid", 3)
-            g.speed = L.get("vitesse", v.get("vitesse", 1.08)) * (1 - 0.02 * essai)
-            g.num_steps = v.get("etapes", 16)
+            g.sid = r.get("sid", 3)
+            g.speed = L.get("vitesse", r.get("vitesse", 1.08)) * (1 - 0.02 * essai) * 2 ** (-ton / 12)
+            g.num_steps = r.get("etapes", 16)
             g.extra = {"lang": "fr"}
-            x = np.array(tts.generate(phrase, g).samples, dtype=np.float32)
+            x = transposer(np.array(tts.generate(phrase, g).samples, dtype=np.float32), ton)
             env = enveloppe(x, sr)
             on = np.where(env > 0.015)[0]
             x = x[max(0, on[0] - int(0.02 * sr)): min(len(x), on[-1] + int(0.05 * sr))]
@@ -177,7 +206,7 @@ def main(dossier):
             debuts, score = aligner(mots, jetons, len(x) / sr)
             if meilleur is None or score > meilleur[0]:
                 meilleur = (score, x, texte, debuts)
-            if score >= 0.82:
+            if score >= 0.96:
                 break
         score, x, texte, debuts = meilleur
         x = x / (np.abs(x).max() + 1e-6) * 0.82
@@ -188,20 +217,28 @@ def main(dossier):
         duree = len(x) / sr
         if score < 0.70:
             alertes.append({"ligne": L["id"], "attendu": phrase, "entendu": texte, "score": round(score, 2)})
-        lignes[L["id"]] = {"d": round(t, 3), "f": round(t + duree, 3)}
+        lignes[L["id"]] = {"d": round(t, 3), "f": round(t + duree, 3), "qui": L.get("qui", "boule")}
         for i, (aff, _) in enumerate(mots):
             fin = debuts[i + 1] if i + 1 < len(mots) else duree
             mots_out.append({"l": L["id"], "txt": aff, "d": round(t + debuts[i], 3), "f": round(t + fin, 3)})
         print(f"{L['id']:<14}{duree:5.2f} s  accord {score:.2f}  {texte}")
         pause = L.get("pause", 0.22)
-        piste += [x, np.zeros(int(pause * sr), np.float32)]
+        y = habiller(x * L.get("vol", 1.0), sr, L.get("effet", r.get("effet")))
+        depart = sum(len(q) for q in piste)
+        if len(y) > len(x): queues.append((depart + len(x), y[len(x):]))  # la résonance déborde sur la suite sans la décaler
+        piste += [y[: len(x)], np.zeros(int(pause * sr), np.float32)]
         t += duree + pause
     fin = ep.get("fin", 0.6)
     piste.append(np.zeros(int(fin * sr), np.float32))
     audio = np.concatenate(piste)
     duree = int(np.ceil(len(audio) / sr * FPS)) / FPS
+    im = int(sr / FPS); n = int(duree * FPS)
+    rms = np.array([np.sqrt((audio[i * im:(i + 1) * im] ** 2).mean()) if i * im < len(audio) else 0 for i in range(n)])
+    niveau = [round(float(v), 2) for v in np.clip(rms / (np.percentile(rms[rms > 0.01], 92) + 1e-6), 0, 1)]
+    for i, q in queues:
+        q = q[: max(0, len(audio) - i)]; audio[i:i + len(q)] += q
     sf.write(sortie / "voix.wav", audio, sr)
-    timing = {"id": ep["id"], "duree": round(duree, 4), "lignes": lignes, "mots": mots_out, "alertes": alertes}
+    timing = {"id": ep["id"], "duree": round(duree, 4), "lignes": lignes, "mots": mots_out, "alertes": alertes, "niveau": niveau}
     (sortie / "timing.json").write_text(json.dumps(timing, ensure_ascii=False, indent=1), "utf-8")
     print(f"Durée totale : {duree:.2f} s, {len(mots_out)} mots, {len(alertes)} alerte(s)")
     for a in alertes:

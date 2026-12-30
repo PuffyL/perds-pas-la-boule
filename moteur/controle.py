@@ -29,7 +29,8 @@ def main(id_):
     if v["codec_name"] != "h264" or v["pix_fmt"] not in ("yuv420p", "yuvj420p"): bloque.append(f"codec {v['codec_name']} {v['pix_fmt']}")
     if v["r_frame_rate"] != "30/1": bloque.append(f"cadence {v['r_frame_rate']}")
     if not a: bloque.append("pas de son")
-    if not 20 <= duree <= 45: bloque.append(f"durée {duree:.1f} s hors de 20 à 45 s")
+    long = 100 if ep.get("serie") else 45  # un épisode de la série dure de 60 à 100 s
+    if not 20 <= duree <= long: bloque.append(f"durée {duree:.1f} s hors de 20 à {long} s")
     if poids > 95: bloque.append(f"poids {poids:.0f} Mo (GitHub refuse au-delà de 100 Mo)")
 
     e = lancer("ffmpeg", "-hide_banner", "-i", str(mp4), "-vf", "blackdetect=d=0.4:pix_th=0.05,freezedetect=n=0.0006:d=1.6", "-af", "ebur128=peak=true", "-f", "null", "-").stderr

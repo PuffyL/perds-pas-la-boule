@@ -39,8 +39,8 @@ const grouper = (mots: { l: string; txt: string; d: number; f: number }[], maxLe
 };
 
 /** Sous-titres synchronisés mot à mot, dans la bande centrale de l'image. */
-export const SousTitres: React.FC<{ y?: number; taille?: number; accent?: string; maxLettres?: number; masquer?: string[]; yParLigne?: Record<string, number> }> = ({
-  y = 1262, taille = 82, accent = C.jaune, maxLettres = 21, masquer = [], yParLigne = {},
+export const SousTitres: React.FC<{ y?: number; taille?: number; accent?: string; maxLettres?: number; masquer?: string[]; yParLigne?: Record<string, number>; /** Couleur du mot actif selon le rôle : { hugo: C.corail }. */ couleurs?: Record<string, string> }> = ({
+  y = 1262, taille = 82, accent = C.jaune, maxLettres = 21, masquer = [], yParLigne = {}, couleurs = {},
 }) => {
   const { s, timing } = useTemps();
   const groupes = React.useMemo(() => grouper(timing.mots.filter((m) => !masquer.includes(m.l)), maxLettres), [timing, maxLettres, masquer.join()]);
@@ -48,6 +48,7 @@ export const SousTitres: React.FC<{ y?: number; taille?: number; accent?: string
   if (i < 0) return null;
   const g = groupes[i];
   const l = timing.mots.find((m) => m.d === g.d)?.l ?? "";
+  const vif = couleurs[timing.lignes[l]?.qui ?? "boule"] ?? accent;
   const e = pop(s, g.d - 0.06, 0.28);
   const lettres = g.mots.reduce((a, m) => a + m.txt.length + 1.4, 0);
   const t = Math.min(taille, 905 / (lettres * 0.565));
@@ -58,7 +59,7 @@ export const SousTitres: React.FC<{ y?: number; taille?: number; accent?: string
         const passe = s >= m.d - 0.03;
         const z = actif ? 1 + 0.07 * (1 - prog(s, m.d, m.d + 0.18)) : 1;
         return (
-          <span key={k} style={{ display: "inline-block", margin: `0 ${t * 0.13}px`, transform: `scale(${z})`, color: actif ? accent : passe ? C.creme : "#D9CFB8", WebkitTextStroke: `${t * 0.2}px ${C.encre}`, paintOrder: "stroke fill" }}>
+          <span key={k} style={{ display: "inline-block", margin: `0 ${t * 0.13}px`, transform: `scale(${z})`, color: actif ? vif : passe ? C.creme : "#D9CFB8", WebkitTextStroke: `${t * 0.2}px ${C.encre}`, paintOrder: "stroke fill" }}>
             {m.txt}
           </span>
         );
@@ -76,7 +77,7 @@ export const Surtitre: React.FC<{ lignes: string[]; a?: number; b?: number; y?: 
   const sort = E.entree(prog(s, b, b + 0.4));
   let n = 0;
   return (
-    <div style={{ position: "absolute", left: 0, width: L, top: y - sort * 520, textAlign: "center", fontFamily: "Bowlby", fontSize: t, lineHeight: 1.05, letterSpacing: "-0.01em" }}>
+    <div style={{ position: "absolute", left: 0, width: L, top: y - sort * 520, textAlign: "center", fontFamily: "Bowlby", fontSize: t, lineHeight: 1.05, letterSpacing: "-0.01em", WebkitTextStroke: `${t * 0.14}px ${C.encre}`, paintOrder: "stroke fill" }}>
       {lignes.map((l, i) => (
         <div key={i} style={{ color: i === lignes.length - 1 ? accent : C.creme, whiteSpace: "pre" }}>
           {[...l].map((c, k) => {

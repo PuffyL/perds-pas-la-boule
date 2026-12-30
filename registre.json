@@ -8,5 +8,15 @@
     "astuce": "Le compte à rebours de la vidéo dure six secondes au lieu de cinq",
     "genre": "inedite",
     "question": "Qui a triché ?"
+  },
+  {
+    "id": "s1e01-reflets",
+    "date": "2026-12-30",
+    "titre": "La ville mal coiffée",
+    "fait": "Disparus : les reflets",
+    "chute": "La flaque était vide dès la première image, et la boule ne brillait plus",
+    "astuce": "Le balancier de la Grande Horloge n'a qu'un crochet vide",
+    "genre": "serie",
+    "question": "Qu'est-ce qui a disparu ?"
   }
 ]

@@ -1,0 +1,729 @@
+{
+ "id": "s1e01-reflets",
+ "numero": 1,
+ "serie": "La seconde de trop",
+ "episode": 1,
+ "compteur": 28,
+ "titre": "La ville mal coiffée",
+ "date": "2026-12-30",
+ "theme": "la seconde de trop",
+ "surtitre": [
+  "QU'EST-CE QUI",
+  "A DISPARU ?"
+ ],
+ "couverture": 2.6,
+ "debut": 0.1,
+ "fin": 2.9,
+ "lignes": [
+  {
+   "id": "accroche",
+   "dit": "Ce soir, toute la ville est mal coiffée.",
+   "pause": 0.16
+  },
+  {
+   "id": "question",
+   "dit": "Qu'est-ce qui a disparu ?",
+   "pause": 0.5
+  },
+  {
+   "id": "regle1",
+   "dit": "Chaque nuit, la Grande Horloge lâche une seconde de trop.",
+   "pause": 0.25
+  },
+  {
+   "id": "regle2",
+   "dit": "Cette seconde emporte une chose. Et tout le monde l'oublie.",
+   "pause": 0.4
+  },
+  {
+   "id": "moi",
+   "dit": "Sauf moi.",
+   "pause": 0.4
+  },
+  {
+   "id": "regle3",
+   "dit": "Si je dis son nom avant minuit, la chose revient.",
+   "pause": 0.4
+  },
+  {
+   "id": "jauge",
+   "dit": "On en est à [28|vingt-huit]. À [60|soixante], tout s'arrête.",
+   "pause": 0.65
+  },
+  {
+   "id": "indice1",
+   "dit": "Premier indice : Hugo s'est rasé, ce matin.",
+   "pause": 0.4
+  },
+  {
+   "id": "h1",
+   "qui": "hugo",
+   "dit": "Quoi ? Tout est normal.",
+   "pause": 0.5
+  },
+  {
+   "id": "indice2",
+   "dit": "Deuxième indice : douze voitures ont reculé dans le même lampadaire.",
+   "pause": 0.3
+  },
+  {
+   "id": "h2",
+   "qui": "passant",
+   "dit": "J'ai rien vu derrière !",
+   "pause": 0.4
+  },
+  {
+   "id": "indice3",
+   "dit": "Troisième indice : la lune est là-haut.",
+   "pause": 0.2
+  },
+  {
+   "id": "flaque",
+   "dit": "Cherche-la dans la flaque.",
+   "pause": 0.75
+  },
+  {
+   "id": "piste",
+   "dit": "Les peignes ? Toujours là. Les miroirs ? Toujours là.",
+   "pause": 0.35
+  },
+  {
+   "id": "top",
+   "dit": "Alors, quoi ? Tu as cinq secondes.",
+   "pause": 0.15
+  },
+  {
+   "id": "rebours",
+   "silence": 5.1
+  },
+  {
+   "id": "reponse",
+   "dit": "Les reflets !",
+   "pause": 1.8
+  },
+  {
+   "id": "h3",
+   "qui": "hugo",
+   "dit": "Aaah ! C'est qui, lui ?",
+   "pause": 0.45
+  },
+  {
+   "id": "preuve",
+   "dit": "Regarde la première image : la flaque était déjà vide.",
+   "pause": 0.25
+  },
+  {
+   "id": "brille",
+   "dit": "Et moi, je ne brillais plus.",
+   "pause": 0.55
+  },
+  {
+   "id": "suite1",
+   "dit": "Les reflets sont revenus. Alors je me suis regardée dans la flaque.",
+   "vitesse": 0.94,
+   "pause": 0.5
+  },
+  {
+   "id": "suite2",
+   "dit": "Derrière moi, il y avait quelqu'un.",
+   "vitesse": 0.92,
+   "pause": 1.0
+  },
+  {
+   "id": "suite3",
+   "dit": "Je me suis retournée. Personne.",
+   "vitesse": 0.92,
+   "pause": 0.75
+  },
+  {
+   "id": "suite4",
+   "dit": "Et dans la flaque, il était toujours là.",
+   "vitesse": 0.9,
+   "pause": 0.9
+  },
+  {
+   "id": "voix",
+   "qui": "horloger",
+   "dit": "Vingt-neuf.",
+   "pause": 0.4
+  }
+ ],
+ "musique": {
+  "graine": 28,
+  "tempo": 108,
+  "tonique": "re",
+  "instrument": "boite",
+  "volume": 1.0,
+  "parties": [
+   {
+    "quand": "debut",
+    "ambiance": "mystere"
+   },
+   {
+    "quand": "moi",
+    "ambiance": "silence",
+    "plus": -0.12
+   },
+   {
+    "quand": "regle3",
+    "ambiance": "groove",
+    "plus": -0.12
+   },
+   {
+    "quand": "jauge:arrête",
+    "ambiance": "silence",
+    "plus": 0.02
+   },
+   {
+    "quand": "indice1",
+    "ambiance": "groove",
+    "plus": -0.14
+   },
+   {
+    "quand": "indice3",
+    "ambiance": "mystere",
+    "plus": -0.14
+   },
+   {
+    "quand": "piste",
+    "ambiance": "groove",
+    "plus": -0.16
+   },
+   {
+    "quand": "top",
+    "ambiance": "suspense",
+    "plus": -0.1
+   },
+   {
+    "quand": "rebours",
+    "ambiance": "rebours"
+   },
+   {
+    "quand": "reponse",
+    "ambiance": "revelation"
+   },
+   {
+    "quand": "h3",
+    "ambiance": "silence",
+    "plus": -0.1
+   },
+   {
+    "quand": "preuve",
+    "ambiance": "groove",
+    "plus": -0.12
+   },
+   {
+    "quand": "suite1",
+    "ambiance": "mystere",
+    "plus": -0.16
+   },
+   {
+    "quand": "suite1:regardée",
+    "ambiance": "nuit",
+    "plus": -0.05
+   }
+  ]
+ },
+ "bruitages": [
+  {
+   "quand": "debut",
+   "son": "cloche",
+   "vol": 0.5
+  },
+  {
+   "quand": "accroche:mal",
+   "son": "boing",
+   "vol": 0.55
+  },
+  {
+   "quand": "question:disparu",
+   "son": "tampon",
+   "vol": 0.5
+  },
+  {
+   "quand": "regle1",
+   "son": "woosh",
+   "plus": -0.24
+  },
+  {
+   "quand": "regle1:seconde",
+   "son": "tictour",
+   "plus": -0.62,
+   "vol": 1.2
+  },
+  {
+   "quand": "regle1:seconde",
+   "son": "tictour",
+   "plus": -0.02,
+   "vol": 1.3
+  },
+  {
+   "quand": "regle1:seconde",
+   "son": "cloche",
+   "vol": 0.7
+  },
+  {
+   "quand": "regle1:seconde",
+   "son": "choc",
+   "vol": 0.35
+  },
+  {
+   "quand": "regle1.fin",
+   "son": "chute",
+   "plus": -0.34,
+   "vol": 0.9
+  },
+  {
+   "quand": "regle2",
+   "son": "pluie",
+   "plus": -0.14,
+   "reglage": {
+    "d": 3.2
+   }
+  },
+  {
+   "quand": "regle2",
+   "son": "monte",
+   "plus": 0.05,
+   "vol": 0.9
+  },
+  {
+   "quand": "regle2:emporte",
+   "son": "avale",
+   "plus": -0.06
+  },
+  {
+   "quand": "regle2:emporte",
+   "son": "pop",
+   "plus": 0.44,
+   "vol": 0.9
+  },
+  {
+   "quand": "regle2:emporte",
+   "son": "woosh",
+   "plus": 0.5,
+   "vol": 0.8
+  },
+  {
+   "quand": "regle2:oublie",
+   "son": "goutte",
+   "plus": 0.05,
+   "vol": 0.8,
+   "fois": 3,
+   "ecart": 0.17
+  },
+  {
+   "quand": "moi",
+   "son": "choc",
+   "plus": -0.05,
+   "vol": 0.5
+  },
+  {
+   "quand": "moi",
+   "son": "boing",
+   "vol": 0.4
+  },
+  {
+   "quand": "regle3",
+   "son": "pluie",
+   "plus": -0.12,
+   "reglage": {
+    "d": 2.8
+   }
+  },
+  {
+   "quand": "regle3:nom",
+   "son": "plop"
+  },
+  {
+   "quand": "regle3:revient",
+   "son": "juste"
+  },
+  {
+   "quand": "regle3:revient",
+   "son": "pop",
+   "plus": 0.05
+  },
+  {
+   "quand": "jauge",
+   "son": "woosh",
+   "plus": -0.16,
+   "vol": 0.9
+  },
+  {
+   "quand": "jauge",
+   "son": "compteur",
+   "plus": 0.1,
+   "reglage": {
+    "d": 1.0,
+    "n": 28
+   }
+  },
+  {
+   "quand": "jauge:60",
+   "son": "montee",
+   "plus": -0.12,
+   "reglage": {
+    "d": 0.75
+   }
+  },
+  {
+   "quand": "jauge:arrête",
+   "son": "gros_choc",
+   "vol": 0.62
+  },
+  {
+   "quand": "indice1",
+   "son": "woosh",
+   "plus": -0.42,
+   "vol": 0.7
+  },
+  {
+   "quand": "indice1",
+   "son": "pop",
+   "vol": 0.8
+  },
+  {
+   "quand": "h1.fin",
+   "son": "couine",
+   "plus": 0.08,
+   "vol": 0.5
+  },
+  {
+   "quand": "h1",
+   "son": "grillons",
+   "plus": 1.1,
+   "vol": 0.8
+  },
+  {
+   "quand": "indice2",
+   "son": "woosh",
+   "plus": -0.16,
+   "vol": 0.9
+  },
+  {
+   "quand": "indice2",
+   "son": "pop",
+   "plus": 0.04,
+   "vol": 0.8
+  },
+  {
+   "quand": "indice2:reculé",
+   "son": "bip",
+   "vol": 0.6,
+   "fois": 6,
+   "ecart": 0.2
+  },
+  {
+   "quand": "indice2:douze",
+   "son": "tampon",
+   "vol": 0.45
+  },
+  {
+   "quand": "indice2:lampadaire",
+   "son": "tole",
+   "plus": 0.12
+  },
+  {
+   "quand": "indice2:lampadaire",
+   "son": "cliquetis",
+   "plus": 0.26,
+   "vol": 1.2
+  },
+  {
+   "quand": "h2",
+   "son": "plop",
+   "plus": -0.2,
+   "vol": 0.5
+  },
+  {
+   "quand": "indice3",
+   "son": "woosh",
+   "plus": -0.16,
+   "vol": 0.9
+  },
+  {
+   "quand": "indice3",
+   "son": "pop",
+   "plus": 0.04,
+   "vol": 0.8
+  },
+  {
+   "quand": "flaque",
+   "son": "chute",
+   "plus": -0.2,
+   "vol": 0.6
+  },
+  {
+   "quand": "flaque",
+   "son": "goutte",
+   "plus": 0.42,
+   "vol": 1.2
+  },
+  {
+   "quand": "flaque",
+   "son": "goutte",
+   "plus": 0.86,
+   "reglage": {
+    "h": 1.25
+   }
+  },
+  {
+   "quand": "flaque",
+   "son": "goutte",
+   "plus": 1.24,
+   "vol": 0.9,
+   "reglage": {
+    "h": 0.85
+   }
+  },
+  {
+   "quand": "piste",
+   "son": "woosh",
+   "plus": -0.18,
+   "vol": 0.7
+  },
+  {
+   "quand": "piste",
+   "son": "plop",
+   "vol": 0.7
+  },
+  {
+   "quand": "piste:là",
+   "son": "juste",
+   "plus": 0.04,
+   "vol": 0.8
+  },
+  {
+   "quand": "piste:miroirs",
+   "son": "plop",
+   "plus": -0.1,
+   "vol": 0.7
+  },
+  {
+   "quand": "piste.fin",
+   "son": "juste",
+   "plus": -0.2,
+   "vol": 0.8
+  },
+  {
+   "quand": "top",
+   "son": "choc",
+   "plus": -0.08,
+   "vol": 0.35
+  },
+  {
+   "quand": "rebours",
+   "son": "tictour",
+   "vol": 1.2,
+   "fois": 5,
+   "ecart": 1.0
+  },
+  {
+   "quand": "rebours",
+   "son": "pop",
+   "plus": 0.02,
+   "vol": 0.7,
+   "fois": 5,
+   "ecart": 1.0,
+   "monte": 0.06
+  },
+  {
+   "quand": "reponse",
+   "son": "reveil",
+   "vol": 0.75
+  },
+  {
+   "quand": "reponse",
+   "son": "eclat",
+   "plus": 0.1,
+   "vol": 1.2
+  },
+  {
+   "quand": "reponse",
+   "son": "goutte",
+   "plus": 0.7,
+   "vol": 0.9,
+   "fois": 3,
+   "ecart": 0.24,
+   "monte": 0.12
+  },
+  {
+   "quand": "h3",
+   "son": "scratch",
+   "plus": -0.12,
+   "vol": 0.7
+  },
+  {
+   "quand": "h3",
+   "son": "choc",
+   "vol": 0.35
+  },
+  {
+   "quand": "h3.fin",
+   "son": "boing",
+   "plus": 0.05,
+   "vol": 0.4
+  },
+  {
+   "quand": "preuve",
+   "son": "clavier",
+   "plus": -0.12
+  },
+  {
+   "quand": "preuve:flaque",
+   "son": "woosh",
+   "vol": 0.5
+  },
+  {
+   "quand": "brille",
+   "son": "woosh",
+   "plus": -0.1,
+   "vol": 0.5
+  },
+  {
+   "quand": "brille",
+   "son": "ding",
+   "plus": 0.42,
+   "vol": 0.6
+  },
+  {
+   "quand": "suite1",
+   "son": "goutte",
+   "plus": -0.1
+  },
+  {
+   "quand": "suite1:regardée",
+   "son": "goutte",
+   "vol": 1.3,
+   "reglage": {
+    "h": 0.75
+   }
+  },
+  {
+   "quand": "suite1:regardée",
+   "son": "vent",
+   "vol": 0.9,
+   "reglage": {
+    "d": 3.6
+   }
+  },
+  {
+   "quand": "suite2",
+   "son": "frisson",
+   "plus": 0.1
+  },
+  {
+   "quand": "suite2:quelqu",
+   "son": "coeur",
+   "fois": 2,
+   "ecart": 0.62
+  },
+  {
+   "quand": "suite3",
+   "son": "woosh",
+   "plus": -0.12,
+   "vol": 0.9
+  },
+  {
+   "quand": "suite3",
+   "son": "vent",
+   "vol": 1.1,
+   "reglage": {
+    "d": 2.4
+   }
+  },
+  {
+   "quand": "suite3:Personne",
+   "son": "clavier",
+   "plus": 0.02,
+   "vol": 0.9,
+   "fois": 3,
+   "ecart": 0.13
+  },
+  {
+   "quand": "suite4",
+   "son": "goutte",
+   "plus": -0.1,
+   "vol": 1.3,
+   "reglage": {
+    "h": 0.75
+   }
+  },
+  {
+   "quand": "suite4",
+   "son": "coeur",
+   "plus": 0.15,
+   "fois": 4,
+   "ecart": 0.66
+  },
+  {
+   "quand": "suite4:toujours",
+   "son": "frisson",
+   "vol": 0.9
+  },
+  {
+   "quand": "voix",
+   "son": "tictour",
+   "plus": -0.05,
+   "vol": 1.4
+  },
+  {
+   "quand": "voix",
+   "son": "cloche",
+   "plus": 0.02,
+   "vol": 0.9,
+   "reglage": {
+    "h": 0.75
+   }
+  },
+  {
+   "quand": "voix.fin",
+   "son": "chute",
+   "plus": 0.26
+  },
+  {
+   "quand": "voix.fin",
+   "son": "gros_choc",
+   "plus": 0.6,
+   "vol": 0.75
+  },
+  {
+   "quand": "voix.fin",
+   "son": "tampon",
+   "plus": 1.24,
+   "vol": 0.55
+  },
+  {
+   "quand": "voix.fin",
+   "son": "tampon",
+   "plus": 1.36,
+   "vol": 0.6
+  },
+  {
+   "quand": "voix.fin",
+   "son": "tictour",
+   "plus": 1.75,
+   "vol": 1.1,
+   "fois": 3,
+   "ecart": 0.5
+  },
+  {
+   "quand": "accroche.fin",
+   "plus": 0.12,
+   "son": "pop",
+   "vol": 0.8
+  }
+ ],
+ "accroche": "Ce soir, toute la ville est mal coiffée. Qu'est-ce qui a disparu ?",
+ "legende": "Qu'est-ce qui a disparu ?\n\nCe soir, toute la ville est mal coiffée, et personne ne trouve ça bizarre. Regarde bien la première image.\n\nLa seconde de trop, épisode 1. La suite demain soir.",
+ "motsDiese": [
+  "#enigme",
+  "#devinette",
+  "#serie",
+  "#animation",
+  "#perdspaslaboule"
+ ],
+ "reponse": "les reflets",
+ "sources": []
+}
