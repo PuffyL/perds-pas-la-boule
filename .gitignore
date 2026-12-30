@@ -1,0 +1,8 @@
+node_modules/
+modeles/
+.venv/
+sortie/
+*.log
+.DS_Store
+__pycache__/
+.remotion/
