@@ -561,6 +561,10 @@
     {
       "titre": "Observatoire de Paris, Bulletin C 72 : rien d'ajouté fin 2026",
       "url": "https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.dat"
+    },
+    {
+      "titre": "Observatoire de Paris : la liste des 27 secondes ajoutées, de 1972 à 2016",
+      "url": "https://hpiers.obspm.fr/iers/bul/bulc/Leap_Second.dat"
     }
   ]
 }
