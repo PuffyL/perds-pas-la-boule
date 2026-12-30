@@ -1,0 +1,30 @@
+{
+  "name": "perds-pas-la-boule",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "installer": "node moteur/installer.mjs",
+    "fabriquer": "node moteur/fabriquer.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.552",
+    "@remotion/cli": "4.0.552",
+    "@remotion/noise": "4.0.552",
+    "@remotion/paths": "4.0.552",
+    "@remotion/renderer": "4.0.552",
+    "d3-geo": "3.1.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.552",
+    "topojson-client": "3.1.0"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "3.1.1",
+    "@types/react": "19.3.4",
+    "@types/topojson-client": "3.1.5",
+    "@types/webpack-env": "1.18.8",
+    "typescript": "7.1.2"
+  }
+}

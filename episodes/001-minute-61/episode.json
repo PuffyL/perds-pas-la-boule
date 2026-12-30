@@ -1,0 +1,566 @@
+{
+  "id": "001-minute-61",
+  "numero": 1,
+  "titre": "La minute de 61 secondes",
+  "date": "2026-12-31",
+  "theme": "mesure du temps",
+  "accroche": "Le 31 décembre 2016, à Londres, une minute a duré 61 secondes. Personne n'a triché.",
+  "surtitre": [
+    "LA MINUTE DE",
+    "61 SECONDES"
+  ],
+  "couverture": 2.35,
+  "voix": {
+    "sid": 3,
+    "vitesse": 1.06
+  },
+  "debut": 0.12,
+  "fin": 0.9,
+  "lignes": [
+    {
+      "id": "accroche",
+      "dit": "Il y a dix ans, une minute a duré [61|soixante et une] secondes.",
+      "pause": 0.35
+    },
+    {
+      "id": "lieu",
+      "dit": "Londres, [31|trente et un] décembre [2016|deux mille seize].",
+      "pause": 0.18
+    },
+    {
+      "id": "hugo",
+      "dit": "Hugo porte une montre parfaite.",
+      "pause": 0.22
+    },
+    {
+      "id": "cri",
+      "dit": "Sa montre dit minuit. Il hurle : bonne année !",
+      "pause": 0.75
+    },
+    {
+      "id": "rate",
+      "dit": "Raté. Il a une seconde d'avance.",
+      "pause": 0.35
+    },
+    {
+      "id": "indice1",
+      "dit": "Sa montre marche.",
+      "pause": 0.16
+    },
+    {
+      "id": "indice2",
+      "dit": "L'horloge officielle aussi.",
+      "pause": 0.2
+    },
+    {
+      "id": "indice3",
+      "dit": "Et le coupable… t'es assis dessus.",
+      "pause": 0.3
+    },
+    {
+      "id": "top",
+      "dit": "Tu as cinq secondes.",
+      "pause": 0.15
+    },
+    {
+      "id": "rebours",
+      "silence": 6.0
+    },
+    {
+      "id": "terre",
+      "dit": "C'est la Terre !",
+      "pause": 0.25
+    },
+    {
+      "id": "traine",
+      "dit": "Elle traîne : un ou deux millièmes de seconde par jour.",
+      "pause": 0.2
+    },
+    {
+      "id": "ajout",
+      "dit": "Alors parfois, on rajoutait une seconde à l'heure officielle.",
+      "pause": 0.22
+    },
+    {
+      "id": "soixante",
+      "dit": "Ce soir-là, il a été [23 h 59|vingt-trois heures cinquante-neuf]… et soixante secondes.",
+      "pause": 0.75
+    },
+    {
+      "id": "aveu",
+      "dit": "Au fait : ton compte à rebours a duré six secondes.",
+      "pause": 0.25
+    },
+    {
+      "id": "appel",
+      "dit": "Si t'avais vu, écris six.",
+      "pause": 0.3
+    }
+  ],
+  "musique": {
+    "graine": 61,
+    "tempo": 120,
+    "tonique": "la",
+    "instrument": "marimba",
+    "volume": 1.0,
+    "parties": [
+      {
+        "quand": "debut",
+        "ambiance": "mystere"
+      },
+      {
+        "quand": "lieu",
+        "plus": -0.25,
+        "ambiance": "groove"
+      },
+      {
+        "quand": "cri:hurle",
+        "ambiance": "fete"
+      },
+      {
+        "quand": "cri.fin",
+        "ambiance": "silence"
+      },
+      {
+        "quand": "indice1",
+        "plus": -0.1,
+        "ambiance": "suspense"
+      },
+      {
+        "quand": "rebours",
+        "ambiance": "rebours"
+      },
+      {
+        "quand": "terre",
+        "ambiance": "revelation"
+      },
+      {
+        "quand": "soixante",
+        "plus": -0.12,
+        "ambiance": "suspense"
+      },
+      {
+        "quand": "soixante:soixante",
+        "ambiance": "silence"
+      },
+      {
+        "quand": "soixante:soixante",
+        "plus": 0.76,
+        "ambiance": "fete"
+      },
+      {
+        "quand": "aveu",
+        "plus": -0.15,
+        "ambiance": "mystere"
+      },
+      {
+        "quand": "appel",
+        "plus": -0.12,
+        "ambiance": "fin"
+      }
+    ]
+  },
+  "bruitages": [
+    {
+      "quand": "lieu",
+      "plus": 0.12,
+      "son": "plop",
+      "fois": 4,
+      "ecart": 0.46,
+      "vol": 0.35
+    },
+    {
+      "quand": "debut",
+      "son": "compteur",
+      "reglage": {
+        "d": 1.55,
+        "n": 46
+      },
+      "vol": 0.8
+    },
+    {
+      "quand": "accroche:61",
+      "plus": -0.42,
+      "son": "chute"
+    },
+    {
+      "quand": "accroche:61",
+      "son": "choc"
+    },
+    {
+      "quand": "accroche:61",
+      "plus": 0.02,
+      "son": "boing",
+      "vol": 0.6
+    },
+    {
+      "quand": "accroche:61",
+      "plus": 0.72,
+      "son": "siffle"
+    },
+    {
+      "quand": "lieu",
+      "plus": -0.36,
+      "son": "woosh"
+    },
+    {
+      "quand": "lieu",
+      "son": "pop",
+      "fois": 7,
+      "ecart": 0.045,
+      "monte": 0.09,
+      "vol": 0.55
+    },
+    {
+      "quand": "lieu:31",
+      "son": "tampon",
+      "vol": 0.7
+    },
+    {
+      "quand": "hugo",
+      "plus": -0.25,
+      "son": "monte"
+    },
+    {
+      "quand": "hugo",
+      "plus": 0.08,
+      "son": "boing",
+      "vol": 0.5
+    },
+    {
+      "quand": "hugo:montre",
+      "plus": -0.08,
+      "son": "woosh"
+    },
+    {
+      "quand": "hugo:montre",
+      "plus": 0.25,
+      "son": "bip"
+    },
+    {
+      "quand": "cri:minuit",
+      "plus": -0.5,
+      "son": "bip"
+    },
+    {
+      "quand": "cri:minuit",
+      "plus": 0.02,
+      "son": "alarme"
+    },
+    {
+      "quand": "cri:hurle",
+      "son": "confettis"
+    },
+    {
+      "quand": "cri:hurle",
+      "plus": 0.1,
+      "son": "trompette",
+      "vol": 0.8
+    },
+    {
+      "quand": "cri:hurle",
+      "plus": 0.05,
+      "son": "feu",
+      "fois": 3,
+      "ecart": 0.35,
+      "vol": 0.6
+    },
+    {
+      "quand": "cri.fin",
+      "plus": 0.02,
+      "son": "scratch"
+    },
+    {
+      "quand": "cri.fin",
+      "plus": 0.36,
+      "son": "grillons",
+      "vol": 1.6
+    },
+    {
+      "quand": "cri.fin",
+      "plus": 0.2,
+      "son": "siffle",
+      "vol": 0.7
+    },
+    {
+      "quand": "rate",
+      "plus": 0.02,
+      "son": "tampon"
+    },
+    {
+      "quand": "rate",
+      "plus": 0.3,
+      "son": "rate",
+      "vol": 0.75
+    },
+    {
+      "quand": "rate",
+      "plus": 0.35,
+      "son": "cliquetis"
+    },
+    {
+      "quand": "rate:seconde",
+      "son": "pop"
+    },
+    {
+      "quand": "indice1",
+      "plus": -0.14,
+      "son": "woosh",
+      "vol": 0.8
+    },
+    {
+      "quand": "indice1:marche",
+      "son": "juste"
+    },
+    {
+      "quand": "indice2",
+      "plus": -0.12,
+      "son": "woosh",
+      "vol": 0.8
+    },
+    {
+      "quand": "indice2:officielle",
+      "son": "juste"
+    },
+    {
+      "quand": "indice3",
+      "plus": -0.12,
+      "son": "woosh",
+      "vol": 0.8
+    },
+    {
+      "quand": "indice3",
+      "plus": 0.5,
+      "son": "plop"
+    },
+    {
+      "quand": "indice3:assis",
+      "son": "couine",
+      "vol": 0.9
+    },
+    {
+      "quand": "indice3:dessus",
+      "son": "tampon",
+      "vol": 0.5
+    },
+    {
+      "quand": "top",
+      "plus": -0.05,
+      "son": "pop",
+      "fois": 4,
+      "ecart": 0.07,
+      "monte": 0.12,
+      "vol": 0.6
+    },
+    {
+      "quand": "rebours",
+      "son": "poum",
+      "fois": 6,
+      "ecart": 1.0
+    },
+    {
+      "quand": "rebours",
+      "plus": 4.4,
+      "son": "montee",
+      "reglage": {
+        "d": 1.55
+      }
+    },
+    {
+      "quand": "terre",
+      "son": "reveil"
+    },
+    {
+      "quand": "terre",
+      "plus": 0.02,
+      "son": "gros_choc",
+      "vol": 0.55
+    },
+    {
+      "quand": "terre",
+      "plus": 0.1,
+      "son": "woosh",
+      "reglage": {
+        "d": 0.7
+      }
+    },
+    {
+      "quand": "traine",
+      "plus": 0.1,
+      "son": "ronfle"
+    },
+    {
+      "quand": "traine:millièmes",
+      "son": "pop"
+    },
+    {
+      "quand": "traine",
+      "plus": 1.35,
+      "son": "ronfle",
+      "vol": 0.8
+    },
+    {
+      "quand": "ajout",
+      "plus": -0.14,
+      "son": "woosh"
+    },
+    {
+      "quand": "ajout:seconde",
+      "plus": -0.42,
+      "son": "chute"
+    },
+    {
+      "quand": "ajout:seconde",
+      "son": "choc"
+    },
+    {
+      "quand": "ajout:officielle",
+      "plus": -0.25,
+      "son": "pop"
+    },
+    {
+      "quand": "soixante",
+      "plus": -0.14,
+      "son": "woosh"
+    },
+    {
+      "quand": "soixante:soixante",
+      "plus": -2.25,
+      "son": "bip",
+      "fois": 3,
+      "ecart": 1.05
+    },
+    {
+      "quand": "soixante:23",
+      "plus": 0.5,
+      "son": "montee",
+      "reglage": {
+        "d": 1.6
+      },
+      "vol": 0.9
+    },
+    {
+      "quand": "soixante:soixante",
+      "son": "gros_choc"
+    },
+    {
+      "quand": "soixante:soixante",
+      "plus": 0.05,
+      "son": "alarme",
+      "vol": 0.8
+    },
+    {
+      "quand": "soixante:soixante",
+      "plus": 0.78,
+      "son": "foule"
+    },
+    {
+      "quand": "soixante:soixante",
+      "plus": 0.8,
+      "son": "feu",
+      "fois": 4,
+      "ecart": 0.17,
+      "vol": 0.6
+    },
+    {
+      "quand": "soixante:soixante",
+      "plus": 0.78,
+      "son": "confettis",
+      "vol": 0.8
+    },
+    {
+      "quand": "aveu",
+      "plus": -0.1,
+      "son": "roule"
+    },
+    {
+      "quand": "aveu",
+      "plus": 0.22,
+      "son": "plop",
+      "fois": 6,
+      "ecart": 0.24,
+      "monte": 0.0
+    },
+    {
+      "quand": "aveu:six",
+      "son": "tampon",
+      "vol": 0.8
+    },
+    {
+      "quand": "appel",
+      "plus": -0.12,
+      "son": "woosh",
+      "vol": 0.7
+    },
+    {
+      "quand": "appel",
+      "plus": 0.02,
+      "son": "pop"
+    },
+    {
+      "quand": "appel",
+      "plus": 0.24,
+      "son": "clavier"
+    },
+    {
+      "quand": "appel:écris",
+      "son": "pop"
+    },
+    {
+      "quand": "appel",
+      "plus": 0.42,
+      "son": "roule"
+    },
+    {
+      "quand": "appel",
+      "plus": 0.88,
+      "son": "plop"
+    },
+    {
+      "quand": "appel",
+      "plus": 0.92,
+      "son": "juste",
+      "vol": 1.1
+    },
+    {
+      "quand": "top",
+      "plus": 0.3,
+      "son": "boing",
+      "vol": 0.7
+    },
+    {
+      "quand": "fin",
+      "plus": -0.55,
+      "son": "boing",
+      "vol": 0.8
+    },
+    {
+      "quand": "fin",
+      "plus": -0.45,
+      "son": "monte",
+      "vol": 1.0
+    }
+  ],
+  "legende": "Il y a dix ans, à minuit pile, il a été 23:59:60. ⏱️\n\nLa Terre traîne un peu. Alors, 27 fois depuis 1972, on a ajouté une seconde à l'heure officielle. Celle du 31 décembre 2016 restera la dernière : c'est supprimé à partir du 20 mai 2027.\n\nEt ton compte à rebours, t'en as compté combien ?",
+  "motsDiese": [
+    "#enigme",
+    "#devinette",
+    "#nouvelan",
+    "#lesaviezvous",
+    "#perdspaslaboule"
+  ],
+  "sources": [
+    {
+      "titre": "LNE : 28e Conférence générale des poids et mesures",
+      "url": "https://lne.fr/fr/communiques-de-presse/2026/28e-conference-generale-poids-mesures-redefinition-temps-en-ligne-mire"
+    },
+    {
+      "titre": "BBC Afrique : 27 secondes intercalaires, fin le 20 mai 2027",
+      "url": "https://bbc.com/afrique/articles/c6dj1mv492glo"
+    },
+    {
+      "titre": "Observatoire de Paris, Bulletin C 72 : rien d'ajouté fin 2026",
+      "url": "https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.dat"
+    }
+  ]
+}

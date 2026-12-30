@@ -6,3 +6,4 @@ sortie/
 .DS_Store
 __pycache__/
 .remotion/
+public/episodes/

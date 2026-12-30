@@ -1,0 +1,4 @@
+sherpa-onnx==2.0.4
+soundfile==0.14.0
+scipy==1.18.1
+numpy==2.6.0
