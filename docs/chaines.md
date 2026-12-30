@@ -46,3 +46,7 @@ node moteur/fabriquer.mjs <id> --sans-voix
 ## Héberger
 
 `bash moteur/heberger.sh <id>` garde les 14 dernières vidéos de « Perds pas la boule » et les 2 dernières (`garde`) de chaque autre chaîne. GitHub Pages s'arrête à 1 Go pour tout le site : au-delà de 950 Mo, l'envoi d'une autre chaîne est refusé. Deux chaînes peuvent envoyer en même temps. Le repère à vérifier est `derniere-<préfixe>.txt` (`derniere.txt` pour la première chaîne).
+
+## Réseau
+
+Les modèles de voix viennent de Hugging Face : l'environnement doit autoriser `huggingface.co` et `us.aws.cdn.hf.co`. Compter environ 9 Go à télécharger quand la machine est neuve, moitié moins si aucune voix n'est à dessiner.
