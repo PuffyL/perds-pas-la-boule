@@ -9,8 +9,8 @@
  "crf": 23,
  "roles": {
   "marco": {
-   "description": "Voix française de France, naturelle et réaliste. Voix inventée, qui n'imite personne. Timbre d'homme adulte, plutôt grave, jamais aigu. Homme de soixante ans, baryton à la voix grave et un peu cassée, gouailleur, débit rapide mais ton bas et assuré, animateur de jeu drôle et de mauvaise foi.",
-   "modele": "Bonsoir à tous, et bienvenue ! Deux questions, cinq secondes, et pas une minute de plus. Moi, je ne me trompe jamais. J'ai parfois presque raison !",
+   "description": "Voix française de France, naturelle et réaliste. Voix inventée, qui n'imite personne. Homme de soixante ans, voix de basse très grave, profonde et bien timbrée, légèrement cassée. Il est parfaitement sûr de lui, autoritaire et goguenard : il prend son temps, appuie ses mots et ne monte jamais dans les aigus. Un animateur de jeu télévisé qui sait qu'il a toujours raison.",
+   "modele": "Bonsoir. Ici, c'est mon plateau, et ce sont mes règles. Deux questions, cinq secondes. Moi, je ne me trompe jamais. Il m'arrive seulement d'avoir raison trop tôt.",
    "debits": [
     5.6,
     7.0

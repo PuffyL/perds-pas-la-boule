@@ -32,6 +32,7 @@ node moteur/fabriquer.mjs <id> --sans-voix
 
 - Point de départ : `episodes/<préfixe>-essai/` montre chaque personnage et chaque décor de la chaîne. Copier ses plans, puis changer les textes et la mise en scène. Il porte `"essai": true` et ne se publie jamais.
 - Chaque ligne de `episode.json` nomme son personnage dans `qui`. Un nom absent de `chaine.json` arrête tout, au lieu de prendre une autre voix.
+- Pour passer la minute, compter environ 180 mots de dialogue : 150 mots n'ont donné que 54,8 s sur le pilote du quiz.
 - `--brouillon` (sur `voix.py` et `fabriquer.mjs`) remplace les voix par des voix provisoires, pour caler les images. Le contrôle refuse alors la vidéo.
 - Un plan neuf s'écrit avec `Plan2`, calé sur `d("ligne")`, `f("ligne")` et `mot("ligne", "mot")`. Si une idée revient dans trois épisodes, la ranger dans le kit : c'est ce qui rend l'épisode suivant plus court à écrire.
 
@@ -39,7 +40,8 @@ node moteur/fabriquer.mjs <id> --sans-voix
 
 1. Son dessin dans le kit : `perso({ peau, habit, tenue, cheveux, ... })`, et sa couleur dans `ROLES`.
 2. Son rôle dans `chaine.json` : `description` (qui parle, sans jamais citer une personne réelle), `modele` (une phrase d'une dizaine de secondes, dans son caractère), `sid` (la voix provisoire) et `debit`.
-3. Sa voix : `.venv/bin/python moteur/dessiner.py <nom> <rôle>`. Trois essais, le plus compréhensible est gardé dans `voix/`. Une voix existante n'est jamais refaite : elle est fixe.
+   Le ton de `modele` décide de la hauteur de la voix : une phrase criée donne une voix aiguë. L'écrire calme.
+3. Sa voix : `.venv/bin/python moteur/dessiner.py <nom> <rôle>`. Trois essais, le plus compréhensible, à la bonne hauteur, est gardé dans `voix/`. Une voix existante n'est jamais refaite : elle est fixe.
 
 **Un personnage secret** n'entre dans le dépôt, qui est public, que le jour où son épisode est fabriqué. Pareil pour les bibles, les réponses et les fins : jamais ici, même en commentaire.
 
