@@ -1,0 +1,589 @@
+{
+ "id": "cq-h1e01-troisieme-but",
+ "numero": 1,
+ "titre": "Le troisième but",
+ "date": "2027-01-05",
+ "couverture": 1.9,
+ "debut": 0.05,
+ "fin": 0.35,
+ "musique": {
+  "graine": 7,
+  "tempo": 124,
+  "tonique": "re",
+  "instrument": "clarinette",
+  "parties": [
+   {
+    "quand": "debut",
+    "ambiance": "groove",
+    "plus": 0
+   },
+   {
+    "quand": "m1",
+    "ambiance": "groove",
+    "plus": 0
+   },
+   {
+    "quand": "q1",
+    "ambiance": "suspense",
+    "plus": -0.05
+   },
+   {
+    "quand": "l3.fin",
+    "ambiance": "revelation",
+    "plus": 0
+   },
+   {
+    "quand": "m3",
+    "ambiance": "groove",
+    "plus": -0.05
+   },
+   {
+    "quand": "q2",
+    "ambiance": "suspense",
+    "plus": -0.05
+   },
+   {
+    "quand": "t",
+    "ambiance": "rebours",
+    "plus": 0
+   },
+   {
+    "quand": "l4",
+    "ambiance": "revelation",
+    "plus": -0.05
+   },
+   {
+    "quand": "m4",
+    "ambiance": "groove",
+    "plus": -0.05
+   },
+   {
+    "quand": "r1",
+    "ambiance": "mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "m6",
+    "ambiance": "groove",
+    "plus": -0.05
+   },
+   {
+    "quand": "l6",
+    "ambiance": "mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "l7:cadenas",
+    "ambiance": "silence",
+    "plus": -0.05
+   },
+   {
+    "quand": "m8",
+    "ambiance": "suspense",
+    "plus": -0.05
+   },
+   {
+    "quand": "m8.fin",
+    "ambiance": "fin",
+    "plus": 0
+   }
+  ]
+ },
+ "lignes": [
+  {
+   "id": "a0",
+   "qui": "marco",
+   "dit": "Mon champion n'est pas venu. J'ai pris la remplaçante.",
+   "pause": 0.16
+  },
+  {
+   "id": "l1",
+   "qui": "lison",
+   "dit": "Bonsoir. Moi, j'étais venue regarder.",
+   "pause": 0.14
+  },
+  {
+   "id": "m1",
+   "qui": "marco",
+   "dit": "Lison, [29|vingt-neuf] ans. Dans ton club, combien de buts ?",
+   "pause": 0.14
+  },
+  {
+   "id": "l2",
+   "qui": "lison",
+   "dit": "Zéro. Je ne suis jamais entrée.",
+   "pause": 0.16
+  },
+  {
+   "id": "m2",
+   "qui": "marco",
+   "dit": "Parfait. Deux questions par étage. Deux erreurs, dehors !",
+   "pause": 0.18
+  },
+  {
+   "id": "q1",
+   "qui": "marco",
+   "dit": "Finale [98|quatre-vingt-dix-huit], France, Brésil. Quel score ?",
+   "pause": 0.3
+  },
+  {
+   "id": "l3",
+   "qui": "lison",
+   "dit": "[3-0|Trois à zéro].",
+   "pause": 0.22
+  },
+  {
+   "id": "m3",
+   "qui": "marco",
+   "dit": "Ça, même mon chien le sait. Et il préfère le curling.",
+   "pause": 0.2
+  },
+  {
+   "id": "q2",
+   "qui": "marco",
+   "dit": "Zidane marque les deux premiers. Mais qui marque le troisième ?",
+   "pause": 0.16
+  },
+  {
+   "id": "c2",
+   "qui": "marco",
+   "dit": "Petit, Dugarry, ou Vieira ?",
+   "pause": 0.16
+  },
+  {
+   "id": "t2",
+   "qui": "marco",
+   "dit": "Et toi, derrière ton écran ? Cinq secondes !",
+   "pause": 0.05
+  },
+  {
+   "id": "t",
+   "silence": 5.0
+  },
+  {
+   "id": "l4",
+   "qui": "lison",
+   "dit": "Emmanuel Petit. La dernière action du match. Tout le monde fêtait déjà.",
+   "pause": 0.18
+  },
+  {
+   "id": "m4",
+   "qui": "marco",
+   "dit": "Exact. Tout le monde l'oublie, celui-là.",
+   "pause": 0.16
+  },
+  {
+   "id": "l5",
+   "qui": "lison",
+   "dit": "Pas moi. Moi, les oubliés, je les retiens tous.",
+   "pause": 0.22
+  },
+  {
+   "id": "m5",
+   "qui": "marco",
+   "dit": "Premier étage ! Un coup de chance, évidemment.",
+   "pause": 0.18
+  },
+  {
+   "id": "r1",
+   "qui": "monique",
+   "dit": "Marco, je te rappelle qu'en vingt ans, personne n'est arrivé au bout.",
+   "pause": 0.16
+  },
+  {
+   "id": "m6",
+   "qui": "marco",
+   "dit": "Et ce n'est pas la remplaçante qui va commencer.",
+   "pause": 0.2
+  },
+  {
+   "id": "l6",
+   "qui": "lison",
+   "dit": "Dites, il y a quoi, sous la bâche, tout en haut ?",
+   "pause": 0.3
+  },
+  {
+   "id": "m7",
+   "qui": "marco",
+   "dit": "Rien du tout. Des travaux.",
+   "pause": 0.16
+  },
+  {
+   "id": "l7",
+   "qui": "lison",
+   "dit": "Des travaux, avec un cadenas ?",
+   "pause": 0.26
+  },
+  {
+   "id": "m8",
+   "qui": "marco",
+   "dit": "Question suivante !",
+   "pause": 0.1
+  },
+  {
+   "id": "fin",
+   "silence": 1.5
+  }
+ ],
+ "bruitages": [
+  {
+   "quand": "debut",
+   "son": "boom",
+   "plus": 0,
+   "vol": 0.8
+  },
+  {
+   "quand": "a0:pris",
+   "son": "fouet",
+   "plus": -0.15,
+   "vol": 0.8
+  },
+  {
+   "quand": "a0:remplaçante",
+   "son": "choc",
+   "plus": 0,
+   "vol": 0.8
+  },
+  {
+   "quand": "l1",
+   "son": "pop",
+   "plus": -0.05,
+   "vol": 0.6
+  },
+  {
+   "quand": "m1",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.8
+  },
+  {
+   "quand": "m1:combien",
+   "son": "woosh",
+   "plus": -0.1,
+   "vol": 0.7
+  },
+  {
+   "quand": "l2",
+   "son": "tampon",
+   "plus": 0.05,
+   "vol": 0.9
+  },
+  {
+   "quand": "l2:jamais",
+   "son": "woosh",
+   "plus": -0.2,
+   "vol": 0.7
+  },
+  {
+   "quand": "m2:Deux",
+   "son": "lampe",
+   "plus": 0,
+   "vol": 0.8,
+   "fois": 6,
+   "ecart": 0.09,
+   "monte": 0.06
+  },
+  {
+   "quand": "m2:erreurs",
+   "son": "fouet",
+   "plus": -0.1,
+   "vol": 0.7
+  },
+  {
+   "quand": "m2:dehors",
+   "son": "choc",
+   "plus": 0,
+   "vol": 0.8
+  },
+  {
+   "quand": "m2:dehors",
+   "son": "siffle",
+   "plus": 0.05,
+   "vol": 1
+  },
+  {
+   "quand": "q1",
+   "son": "choc",
+   "plus": -0.06,
+   "vol": 0.8
+  },
+  {
+   "quand": "q1:Quel",
+   "son": "pop",
+   "plus": 0,
+   "vol": 0.8,
+   "fois": 3,
+   "ecart": 0.22,
+   "monte": 0.1
+  },
+  {
+   "quand": "l3.fin",
+   "son": "juste",
+   "plus": 0,
+   "vol": 1.2
+  },
+  {
+   "quand": "l3.fin",
+   "son": "foule",
+   "plus": 0.02,
+   "vol": 0.7
+  },
+  {
+   "quand": "m3",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.6
+  },
+  {
+   "quand": "m3:curling",
+   "son": "roule",
+   "plus": -0.5,
+   "vol": 0.9
+  },
+  {
+   "quand": "m3:curling",
+   "son": "tampon",
+   "plus": 0.25,
+   "vol": 0.8
+  },
+  {
+   "quand": "q2",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.8
+  },
+  {
+   "quand": "q2:deux",
+   "son": "poum",
+   "plus": 0,
+   "vol": 0.9,
+   "fois": 2,
+   "ecart": 0.3
+  },
+  {
+   "quand": "q2:qui",
+   "son": "choc",
+   "plus": -0.05,
+   "vol": 0.7
+  },
+  {
+   "quand": "c2:Petit",
+   "son": "pop",
+   "plus": 0,
+   "vol": 0.9
+  },
+  {
+   "quand": "c2:Dugarry",
+   "son": "pop",
+   "plus": 0,
+   "vol": 0.9
+  },
+  {
+   "quand": "c2:Vieira",
+   "son": "pop",
+   "plus": 0,
+   "vol": 0.9
+  },
+  {
+   "quand": "t2:toi",
+   "son": "fouet",
+   "plus": -0.1,
+   "vol": 0.8
+  },
+  {
+   "quand": "t2:toi",
+   "son": "choc",
+   "plus": 0,
+   "vol": 0.6
+  },
+  {
+   "quand": "t",
+   "son": "tictour",
+   "plus": 0,
+   "vol": 1.1,
+   "fois": 5,
+   "ecart": 1.0
+  },
+  {
+   "quand": "t",
+   "son": "coeur",
+   "plus": 0.5,
+   "vol": 0.7,
+   "fois": 4,
+   "ecart": 1.0
+  },
+  {
+   "quand": "t",
+   "son": "montee",
+   "plus": 3.3,
+   "vol": 0.9,
+   "reglage": {
+    "d": 1.6
+   }
+  },
+  {
+   "quand": "l4",
+   "son": "choc",
+   "plus": -0.05,
+   "vol": 0.8
+  },
+  {
+   "quand": "l4",
+   "son": "juste",
+   "plus": 0.75,
+   "vol": 1.2
+  },
+  {
+   "quand": "l4:dernière",
+   "son": "woosh",
+   "plus": -0.15,
+   "vol": 0.7
+  },
+  {
+   "quand": "l4:match",
+   "son": "poum",
+   "plus": 0,
+   "vol": 1
+  },
+  {
+   "quand": "l4:fêtait",
+   "son": "foule",
+   "plus": -0.1,
+   "vol": 1
+  },
+  {
+   "quand": "l4:fêtait",
+   "son": "confettis",
+   "plus": 0,
+   "vol": 0.8
+  },
+  {
+   "quand": "m4",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.6
+  },
+  {
+   "quand": "l5",
+   "son": "woosh",
+   "plus": -0.12,
+   "vol": 0.5
+  },
+  {
+   "quand": "l5:retiens",
+   "son": "ding",
+   "plus": 0,
+   "vol": 0.7
+  },
+  {
+   "quand": "m5",
+   "son": "lampe",
+   "plus": 0,
+   "vol": 1.2
+  },
+  {
+   "quand": "m5",
+   "son": "choc",
+   "plus": -0.05,
+   "vol": 0.7
+  },
+  {
+   "quand": "m5:chance",
+   "son": "couine",
+   "plus": 0,
+   "vol": 0.6
+  },
+  {
+   "quand": "r1",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.6
+  },
+  {
+   "quand": "r1",
+   "son": "clavier",
+   "plus": 0,
+   "vol": 0.8
+  },
+  {
+   "quand": "r1:personne",
+   "son": "chute",
+   "plus": -0.05,
+   "vol": 0.9,
+   "fois": 3,
+   "ecart": 0.32
+  },
+  {
+   "quand": "r1:bout",
+   "son": "tampon",
+   "plus": 0,
+   "vol": 0.7
+  },
+  {
+   "quand": "m6",
+   "son": "fouet",
+   "plus": -0.1,
+   "vol": 0.6
+  },
+  {
+   "quand": "l6",
+   "son": "woosh",
+   "plus": -0.15,
+   "vol": 0.7
+  },
+  {
+   "quand": "l6:bâche",
+   "son": "braam",
+   "plus": -0.05,
+   "vol": 0.8
+  },
+  {
+   "quand": "m7",
+   "son": "choc",
+   "plus": -0.05,
+   "vol": 0.7
+  },
+  {
+   "quand": "m7:travaux",
+   "son": "empile",
+   "plus": 0,
+   "vol": 0.9
+  },
+  {
+   "quand": "l7",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.6
+  },
+  {
+   "quand": "l7:cadenas",
+   "son": "cliquetis",
+   "plus": -0.05,
+   "vol": 1.3
+  },
+  {
+   "quand": "l7:cadenas",
+   "son": "ding",
+   "plus": 0,
+   "vol": 0.6
+  },
+  {
+   "quand": "m8",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.8
+  },
+  {
+   "quand": "m8.fin",
+   "son": "boom",
+   "plus": 0,
+   "vol": 0.9
+  },
+  {
+   "quand": "m8.fin",
+   "son": "braam",
+   "plus": 0.02,
+   "vol": 0.7
+  }
+ ]
+}
