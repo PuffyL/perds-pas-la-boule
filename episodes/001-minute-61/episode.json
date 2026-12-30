@@ -2,7 +2,7 @@
   "id": "001-minute-61",
   "numero": 1,
   "titre": "La minute de 61 secondes",
-  "date": "2026-12-31",
+  "date": "2026-12-30",
   "theme": "mesure du temps",
   "accroche": "Londres, 31 décembre 2016 : cette minute a duré 61 secondes. Qui a triché ?",
   "surtitre": [
@@ -544,7 +544,7 @@
       "vol": 0.7
     }
   ],
-  "legende": "Cette minute a duré 61 secondes. Qui a triché ? ⏱️\n\nPose-la à quelqu'un ce soir, juste avant minuit.\n\nL'explication : la Terre traînait un peu. Alors, 27 fois depuis 1972, on a ajouté une seconde à l'heure officielle. Celle du 31 décembre 2016, il y a dix ans pile, restera la dernière : c'est supprimé à partir du 20 mai 2027.",
+  "legende": "Cette minute a duré 61 secondes. Qui a triché ? ⏱️\n\nPose-la à quelqu'un le 31 au soir, juste avant minuit.\n\nL'explication : la Terre traînait un peu. Alors, 27 fois depuis 1972, on a ajouté une seconde à l'heure officielle. Celle du 31 décembre 2016, il y a dix ans, restera la dernière : c'est supprimé à partir du 20 mai 2027.",
   "motsDiese": [
     "#enigme",
     "#devinette",
