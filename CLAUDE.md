@@ -15,7 +15,7 @@ Règle d'or : **toujours une vidéo d'avance.** Ce qui part aujourd'hui a été 
 **0. État.** Lire `reglages/etat`. Si `enMarche` vaut `false` : ne rien faire, l'écrire au journal, s'arrêter.
 
 **1. Publier.** Prendre la vidéo au statut `prete` dont la date est aujourd'hui ou passée (la plus ancienne). `bloquee` : on n'y touche pas.
-   - Vérifier que `urlPublique` répond, puis publier avec le connecteur de publication : Instagram (Reel) et TikTok chaque jour, YouTube en plus les **lundi, mercredi et vendredi**.
+   - Vérifier que `urlPublique` répond (méthode à l'étape 7), puis publier avec le connecteur de publication : Instagram (Reel) et TikTok chaque jour, YouTube en plus les **lundi, mercredi et vendredi**.
    - Activer l'étiquette « contenu généré par IA » partout où elle existe.
    - Écrire le résultat réseau par réseau dans la fiche. Un réseau en échec n'arrête pas les autres. **Ne jamais relancer une publication sans avoir vérifié sur le compte qu'elle n'est pas déjà passée.**
    - Pas de connecteur : laisser la vidéo `prete`, et finir le passage par un message à l'humain avec le MP4 et la légende, pour qu'il la poste lui-même.
@@ -39,7 +39,7 @@ Règle d'or : **toujours une vidéo d'avance.** Ce qui part aujourd'hui a été 
 
 **6. Relecture à froid.** Relire le script comme un inconnu : comprend-on sans le son ? les indices suffisent-ils ? la phrase finale est-elle vraie mot pour mot ? Contrôle automatique non `ok`, fait non confirmé ou image ratée : la vidéo ne sort pas. Mieux vaut un jour sans vidéo qu'une énigme fausse.
 
-**7. Déposer.** `bash moteur/heberger.sh <id>` donne l'adresse publique. Envoyer le MP4 et la couverture au tableau de bord (`upload_asset`), écrire la fiche `videos/<id>`, passer l'idée à `faite`, compléter `registre.json`, une ligne au journal, puis commit et push sur `main`.
+**7. Déposer.** `bash moteur/heberger.sh <id>` donne l'adresse publique. GitHub Pages met 1 à 3 minutes à la servir, et le shell n'a pas accès à github.io. Pour vérifier : `firecrawl_scrape` sur `https://puffyl.github.io/perds-pas-la-boule/derniere.txt` avec `maxAge: 0` doit rendre l'identifiant de la vidéo ; sur le MP4 lui-même, le refus « file type video/mp4 » prouve qu'il est en ligne, alors qu'un 404 veut dire qu'il manque. Envoyer le MP4 et la couverture au tableau de bord (`upload_asset`), écrire la fiche `videos/<id>`, passer l'idée à `faite`, compléter `registre.json`, une ligne au journal, puis commit et push sur `main`.
 
 **8. Dire** en deux phrases ce qui est parti et ce qui part demain.
 
