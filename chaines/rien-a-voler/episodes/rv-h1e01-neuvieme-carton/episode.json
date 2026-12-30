@@ -1,0 +1,706 @@
+{
+ "id": "rv-h1e01-neuvieme-carton",
+ "numero": 1,
+ "titre": "Le neuvième carton",
+ "date": "2027-01-05",
+ "couverture": 0.3,
+ "debut": 0.05,
+ "fin": 2.2,
+ "musique": {
+  "graine": 23,
+  "tempo": 118,
+  "tonique": "re",
+  "instrument": "pizz",
+  "parties": [
+   {
+    "quand": "debut",
+    "ambiance": "mystere",
+    "plus": 0
+   },
+   {
+    "quand": "d02",
+    "ambiance": "groove",
+    "plus": -0.05
+   },
+   {
+    "quand": "d09",
+    "ambiance": "mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "d10",
+    "ambiance": "suspense",
+    "plus": -0.05
+   },
+   {
+    "quand": "d12",
+    "ambiance": "rebours",
+    "plus": 0
+   },
+   {
+    "quand": "d13",
+    "ambiance": "groove",
+    "plus": -0.05
+   },
+   {
+    "quand": "d14",
+    "ambiance": "suspense",
+    "plus": -0.05
+   },
+   {
+    "quand": "d15",
+    "ambiance": "silence",
+    "plus": 0.2
+   },
+   {
+    "quand": "d16",
+    "ambiance": "mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "d18",
+    "ambiance": "suspense",
+    "plus": -0.05
+   },
+   {
+    "quand": "d20",
+    "ambiance": "silence",
+    "plus": -0.05
+   },
+   {
+    "quand": "d21",
+    "ambiance": "suspense",
+    "plus": -0.05
+   },
+   {
+    "quand": "d22",
+    "ambiance": "nuit",
+    "plus": -0.05
+   }
+  ]
+ },
+ "lignes": [
+  {
+   "id": "d00",
+   "dit": "Chut. On cambriole une loterie. À l'envers.",
+   "pause": 0.6,
+   "qui": "maud"
+  },
+  {
+   "id": "d01",
+   "dit": "Tiens. Ton carton. Tu vois bien, par les trous ?",
+   "pause": 0.2,
+   "qui": "maud"
+  },
+  {
+   "id": "d02",
+   "dit": "Moi, c'est Maud. Je souffle les plans. Toi, tu surveilles.",
+   "pause": 0.15,
+   "qui": "maud"
+  },
+  {
+   "id": "d03",
+   "dit": "Et là-dedans, c'est qui ?",
+   "pause": 0.12,
+   "qui": "firmin"
+  },
+  {
+   "id": "d04",
+   "dit": "Notre neuvième complice.",
+   "pause": 0.2,
+   "qui": "maud"
+  },
+  {
+   "id": "eq",
+   "silence": 3.5
+  },
+  {
+   "id": "d05",
+   "dit": "Le plan ? Trois gestes. On entre. On remplit le coffre. On sort.",
+   "pause": 0.12,
+   "qui": "maud"
+  },
+  {
+   "id": "d06",
+   "dit": "D'habitude, on le vide, non ?",
+   "pause": 0.12,
+   "qui": "sacha"
+  },
+  {
+   "id": "d07",
+   "dit": "D'habitude, oui.",
+   "pause": 0.2,
+   "qui": "maud"
+  },
+  {
+   "id": "x2",
+   "silence": 0.7
+  },
+  {
+   "id": "d08",
+   "dit": "Six cent mille euros par carton. On ne les prend pas. On les rend.",
+   "pause": 0.2,
+   "qui": "maud",
+   "debit": 6.2
+  },
+  {
+   "id": "d09",
+   "dit": "Pourquoi ? Pas ici. Quelqu'un écoute.",
+   "pause": 0.25,
+   "qui": "maud",
+   "debit": 6.2
+  },
+  {
+   "id": "d10",
+   "dit": "À vingt heures, le bâtiment se ferme jusqu'au tirage. Il reste huit minutes.",
+   "pause": 0.15,
+   "qui": "maud",
+   "debit": 6.2
+  },
+  {
+   "id": "d11",
+   "dit": "Alors, complice ? On ouvre la trappe, ou on attend ?",
+   "pause": 0.1,
+   "qui": "maud",
+   "debit": 6.2
+  },
+  {
+   "id": "d12",
+   "silence": 5.0
+  },
+  {
+   "id": "d13",
+   "dit": "Allez, hop. Un de moins.",
+   "pause": 0.08,
+   "qui": "firmin"
+  },
+  {
+   "id": "av",
+   "silence": 1.2
+  },
+  {
+   "id": "d14",
+   "dit": "Le coffre avale. Il compte. Il recompte.",
+   "pause": 0.15,
+   "qui": "maud"
+  },
+  {
+   "id": "d15",
+   "silence": 2.0
+  },
+  {
+   "id": "d16",
+   "dit": "C'est grave, trop d'argent ?",
+   "pause": 0.12,
+   "qui": "sacha"
+  },
+  {
+   "id": "d17",
+   "dit": "Pour une loterie ? C'est pire qu'un vol.",
+   "pause": 0.2,
+   "qui": "maud"
+  },
+  {
+   "id": "d18",
+   "dit": "Alarme. Les rideaux tombent. Il reste sept cartons, et plus une seule sortie.",
+   "pause": 0.1,
+   "qui": "maud"
+  },
+  {
+   "id": "noir",
+   "silence": 0.95
+  },
+  {
+   "id": "d19",
+   "dit": "Police ! Reposez ce que vous avez pris !",
+   "pause": 0.2,
+   "qui": "kerbrat",
+   "effet": "radio"
+  },
+  {
+   "id": "d20",
+   "dit": "Mais… on n'a rien pris !",
+   "pause": 0.05,
+   "qui": "firmin"
+  },
+  {
+   "id": "x3",
+   "silence": 0.65
+  },
+  {
+   "id": "d21",
+   "dit": "Je vous vois à la caméra thermique. Au rez-de-chaussée, vous êtes neuf.",
+   "pause": 0.2,
+   "qui": "kerbrat",
+   "effet": "radio"
+  },
+  {
+   "id": "d22",
+   "dit": "Neuf ? Non. On est huit.",
+   "pause": 0.05,
+   "qui": "maud"
+  },
+  {
+   "id": "x4",
+   "silence": 0.85
+  },
+  {
+   "id": "d23",
+   "dit": "Ils t'ont compté, toi ?",
+   "pause": 0,
+   "qui": "maud"
+  }
+ ],
+ "bruitages": [
+  {
+   "quand": "debut",
+   "son": "woosh",
+   "vol": 0.7,
+   "plus": 0
+  },
+  {
+   "quand": "d00:envers",
+   "son": "boing",
+   "vol": 0.9,
+   "plus": 0
+  },
+  {
+   "quand": "d01",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": 0
+  },
+  {
+   "quand": "d01",
+   "son": "poum",
+   "vol": 1,
+   "plus": 0.36
+  },
+  {
+   "quand": "d01:Tu",
+   "son": "fouet",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "d02:Je",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": 0
+  },
+  {
+   "quand": "d02:Toi",
+   "son": "pop",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "d04:neuvième",
+   "son": "tampon",
+   "vol": 1,
+   "plus": 0
+  },
+  {
+   "quand": "eq",
+   "son": "empile",
+   "vol": 0.8,
+   "plus": 0.0
+  },
+  {
+   "quand": "eq",
+   "son": "empile",
+   "vol": 0.8,
+   "plus": 0.5
+  },
+  {
+   "quand": "eq",
+   "son": "empile",
+   "vol": 0.8,
+   "plus": 1.0
+  },
+  {
+   "quand": "eq",
+   "son": "empile",
+   "vol": 0.8,
+   "plus": 1.5
+  },
+  {
+   "quand": "eq",
+   "son": "empile",
+   "vol": 0.8,
+   "plus": 2.0
+  },
+  {
+   "quand": "eq",
+   "son": "empile",
+   "vol": 0.8,
+   "plus": 2.5
+  },
+  {
+   "quand": "eq",
+   "son": "empile",
+   "vol": 0.8,
+   "plus": 3.0
+  },
+  {
+   "quand": "d05:entre",
+   "son": "roule",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "d05:remplit",
+   "son": "pop",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "d05:remplit",
+   "son": "pop",
+   "vol": 0.8,
+   "plus": 0.24
+  },
+  {
+   "quand": "d05:remplit",
+   "son": "pop",
+   "vol": 0.8,
+   "plus": 0.48
+  },
+  {
+   "quand": "d05:sort",
+   "son": "woosh",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "d06",
+   "son": "woosh",
+   "vol": 0.4,
+   "plus": 0
+  },
+  {
+   "quand": "x2",
+   "son": "grillons",
+   "vol": 1,
+   "plus": 0
+  },
+  {
+   "quand": "d08",
+   "son": "poum",
+   "vol": 1,
+   "plus": 0
+  },
+  {
+   "quand": "d08:prend",
+   "son": "fouet",
+   "vol": 1,
+   "plus": 0
+  },
+  {
+   "quand": "d08:rend#2",
+   "son": "confettis",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "d09",
+   "son": "souffle",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "d09:Quelqu",
+   "son": "bip",
+   "vol": 0.6,
+   "plus": 0.5
+  },
+  {
+   "quand": "d10",
+   "son": "tac",
+   "vol": 1,
+   "plus": 0
+  },
+  {
+   "quand": "d10",
+   "son": "tic",
+   "vol": 1,
+   "plus": 0.35
+  },
+  {
+   "quand": "d10:ferme",
+   "son": "tole",
+   "vol": 0.6,
+   "plus": 0.2
+  },
+  {
+   "quand": "d10:tirage",
+   "son": "cliquetis",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "d10:huit",
+   "son": "boom",
+   "vol": 0.6,
+   "plus": 0
+  },
+  {
+   "quand": "d11",
+   "son": "woosh",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "d11:trappe",
+   "son": "trappe",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "d12",
+   "son": "choc",
+   "vol": 0.6,
+   "plus": 0
+  },
+  {
+   "quand": "d12",
+   "son": "tac",
+   "vol": 1,
+   "plus": 0.5
+  },
+  {
+   "quand": "d12",
+   "son": "tic",
+   "vol": 1,
+   "plus": 1.0
+  },
+  {
+   "quand": "d12",
+   "son": "tac",
+   "vol": 1,
+   "plus": 1.5
+  },
+  {
+   "quand": "d12",
+   "son": "tic",
+   "vol": 1,
+   "plus": 2.0
+  },
+  {
+   "quand": "d12",
+   "son": "tac",
+   "vol": 1,
+   "plus": 2.5
+  },
+  {
+   "quand": "d12",
+   "son": "tic",
+   "vol": 1,
+   "plus": 3.0
+  },
+  {
+   "quand": "d12",
+   "son": "tac",
+   "vol": 1,
+   "plus": 3.5
+  },
+  {
+   "quand": "d12",
+   "son": "tic",
+   "vol": 1,
+   "plus": 4.0
+  },
+  {
+   "quand": "d12",
+   "son": "tac",
+   "vol": 1,
+   "plus": 4.5
+  },
+  {
+   "quand": "d13",
+   "son": "woosh",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "av",
+   "son": "avale",
+   "vol": 1,
+   "plus": 0
+  },
+  {
+   "quand": "av",
+   "son": "trappe",
+   "vol": 1,
+   "plus": 0.38
+  },
+  {
+   "quand": "av",
+   "son": "poum",
+   "vol": 0.8,
+   "plus": 0.42
+  },
+  {
+   "quand": "d14:compte",
+   "son": "compteur",
+   "vol": 0.9,
+   "plus": 0
+  },
+  {
+   "quand": "d14:recompte",
+   "son": "compteur",
+   "vol": 1,
+   "plus": 0
+  },
+  {
+   "quand": "d15",
+   "son": "alerte",
+   "vol": 1,
+   "plus": 0
+  },
+  {
+   "quand": "d15",
+   "son": "tampon",
+   "vol": 1,
+   "plus": 0.5
+  },
+  {
+   "quand": "d15",
+   "son": "alerte",
+   "vol": 0.8,
+   "plus": 0.85
+  },
+  {
+   "quand": "d16",
+   "son": "boing",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "d17:pire",
+   "son": "tampon",
+   "vol": 1,
+   "plus": 0
+  },
+  {
+   "quand": "d18",
+   "son": "alarme",
+   "vol": 1,
+   "plus": 0
+  },
+  {
+   "quand": "d18",
+   "son": "alarme",
+   "vol": 0.7,
+   "plus": 0.35
+  },
+  {
+   "quand": "d18:rideaux",
+   "son": "tole",
+   "vol": 1,
+   "plus": 0.28
+  },
+  {
+   "quand": "d18:sept",
+   "son": "empile",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "d18:sortie",
+   "son": "buzz",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "noir",
+   "son": "gros_choc",
+   "vol": 0.7,
+   "plus": 0
+  },
+  {
+   "quand": "noir",
+   "son": "pop",
+   "vol": 0.5,
+   "plus": 0.4
+  },
+  {
+   "quand": "noir",
+   "son": "pop",
+   "vol": 0.5,
+   "plus": 0.55
+  },
+  {
+   "quand": "d19",
+   "son": "braam",
+   "vol": 0.6,
+   "plus": 0
+  },
+  {
+   "quand": "d20",
+   "son": "woosh",
+   "vol": 0.4,
+   "plus": 0
+  },
+  {
+   "quand": "x3",
+   "son": "grillons",
+   "vol": 1,
+   "plus": 0
+  },
+  {
+   "quand": "d21",
+   "son": "woosh",
+   "vol": 0.4,
+   "plus": 0
+  },
+  {
+   "quand": "d21:thermique",
+   "son": "bip",
+   "vol": 1,
+   "plus": 0
+  },
+  {
+   "quand": "d21:neuf",
+   "son": "boom",
+   "vol": 1,
+   "plus": 0
+  },
+  {
+   "quand": "d22",
+   "son": "scratch",
+   "vol": 0.6,
+   "plus": 0
+  },
+  {
+   "quand": "x4",
+   "son": "frisson",
+   "vol": 1,
+   "plus": 0
+  },
+  {
+   "quand": "x4",
+   "son": "coeur",
+   "vol": 0.9,
+   "plus": 0.1
+  },
+  {
+   "quand": "d23",
+   "son": "coeur",
+   "vol": 0.9,
+   "plus": 0
+  },
+  {
+   "quand": "d23.fin",
+   "son": "braam",
+   "vol": 0.9,
+   "plus": 0.35
+  },
+  {
+   "quand": "d23.fin",
+   "son": "tampon",
+   "vol": 1,
+   "plus": 0.7
+  }
+ ]
+}
