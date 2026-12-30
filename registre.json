@@ -22,7 +22,8 @@
     "date": "2026-12-31",
     "titre": "Six verres",
     "genre": "serie",
-    "question": "Trois verres pleins, trois vides : fais-les alterner en n'en touchant qu'un seul."
+    "question": "Trois verres pleins, trois vides : fais-les alterner en n'en touchant qu'un seul.",
+    "fait": "Il prend le deuxième verre, le vide dans le cinquième et le repose : un seul verre touché, et les six alternent."
   },
   {
     "id": "e03-deux-centimetres",
