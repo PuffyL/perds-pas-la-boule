@@ -31,8 +31,9 @@ Rien d'autre dans Buffer : aucun autre compte, aucune retouche d'une publication
 ## La story qui annonce la vidéo (Instagram seulement)
 
 Une fois la vidéo en ligne sur Instagram, une story l'annonce. Elle ne compte jamais dans la réussite du passage : en échec, on le note et on continue, sans nouvel essai.
-1. `node moteur/story.mjs <couverture> <story.jpg>`, avec la couverture de la vidéo publiée.
+1. `node moteur/story.mjs <couverture> <story.jpg>`, avec la couverture de la vidéo publiée : `videos/<id>.jpg` sur la branche `gh-pages`.
 2. Dans Buffer, `list_posts` du compte Instagram : si une story est déjà partie depuis moins d'une heure, s'arrêter là.
-3. `upload_asset` de l'image, puis un `create_post` : `schedulingType: "automatic"`, `mode: "shareNow"`, `assets: [{image: {id}}]`, `metadata: {instagram: {type: "story", shouldShareToFeed: false, isAiGenerated: true}}`.
+3. Donner une adresse publique à l'image, car le shell n'atteint pas `uploads.buffer.com`. Dans un clone neuf de `gh-pages` : retirer `videos/*-story.jpg`, déposer `videos/<id>-story.jpg`, un commit simple, puis `git push` sans forcer (d'autres tâches écrivent sur cette branche). GitHub Pages met 1 à 2 minutes à la servir.
+4. `upload_asset` avec cette adresse en `url`, puis un `create_post` : `schedulingType: "automatic"`, `mode: "shareNow"`, `assets: [{image: {id}}]`, `metadata: {instagram: {type: "story", shouldShareToFeed: false, isAiGenerated: true}}`.
 
 Par Meta, le workflow s'en charge : `docs/publier-zernio-meta.md`. TikTok n'accepte pas de story par ce chemin.
