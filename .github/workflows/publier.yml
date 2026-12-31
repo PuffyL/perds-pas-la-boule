@@ -1,0 +1,42 @@
+# Publie une vidéo déjà acceptée : TikTok par Zernio, Instagram par l'API officielle de Meta.
+# Lancé à la main ou par la tâche de publication. Mode d'emploi : docs/publier-zernio-meta.md
+name: Publier une vidéo
+run-name: "${{ inputs.mode }} ${{ inputs.id || 'les accès' }} ${{ inputs.cle }}"
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "verifier : ne publie rien. publier : met en ligne.", type: choice, options: [verifier, publier], default: verifier }
+      id: { description: "Identifiant de la vidéo", type: string, default: "" }
+      accord: { description: "« oui » seulement si Léo a accepté cette version de la vidéo", type: string, default: "" }
+      tiktok: { description: "Nom du compte TikTok dans Zernio (vide : pas de TikTok)", type: string, default: "" }
+      instagram: { description: "Nom du compte Instagram (vide : pas d'Instagram)", type: string, default: "" }
+      video: { description: "Adresse publique du MP4", type: string, default: "" }
+      sha256: { description: "Empreinte du MP4 accepté", type: string, default: "" }
+      legende: { description: "Légende et mots-dièse", type: string, default: "" }
+      couverture: { description: "Image de couverture, en millisecondes", type: string, default: "1000" }
+      cle: { description: "Repère libre, pour retrouver ce lancement", type: string, default: "" }
+permissions:
+  contents: read
+concurrency:
+  group: publier-${{ inputs.id || github.run_id }}
+  cancel-in-progress: false
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: python3 moteur/publier.py
+        env:
+          MODE: ${{ inputs.mode }}
+          ID: ${{ inputs.id }}
+          ACCORD: ${{ inputs.accord }}
+          TIKTOK: ${{ inputs.tiktok }}
+          INSTAGRAM: ${{ inputs.instagram }}
+          VIDEO: ${{ inputs.video }}
+          SHA256: ${{ inputs.sha256 }}
+          LEGENDE: ${{ inputs.legende }}
+          COUVERTURE: ${{ inputs.couverture }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          META_IG_TOKEN: ${{ secrets.META_IG_TOKEN }}
