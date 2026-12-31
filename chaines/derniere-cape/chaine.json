@@ -282,6 +282,50 @@
    "trou": 0.18,
    "sid": 5,
    "debit": 4.6
+  },
+  "alma": {
+   "description": "Voix française de France, naturelle et vivante, avec du relief et un rythme irrégulier, comme une actrice ou un acteur de série. Voix inventée, qui n'imite personne. Femme de vingt-six ans, voix un peu basse et proche du micro, tendue mais maîtrisée, elle se confie comme à un complice et cache sa peur.",
+   "modele": "Écoute-moi bien. Ici, tout le monde a un pouvoir. Tout le monde, sauf moi. Alors je regarde, je réfléchis, et surtout... je ne tremble pas.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.22,
+   "sid": 1,
+   "debit": 4.8
+  },
+  "arbitre": {
+   "description": "Voix française de France, naturelle et vivante, avec du relief et un rythme irrégulier, comme une actrice ou un acteur de série. Voix inventée, qui n'imite personne. Timbre d'homme adulte, grave, jamais aigu. Homme de cinquante ans, voix profonde, lente et solennelle, calme inquiétant, il annonce les règles sans jamais s'énerver.",
+   "modele": "Bienvenue dans l'arène. Ici, une seule règle compte. Celui qui perd donne tout ce qu'il a. Et celui qui gagne... continue.",
+   "debits": [
+    4.7,
+    5.9
+   ],
+   "trou": 0.22,
+   "sid": 2,
+   "debit": 4.6
+  },
+  "rempart": {
+   "description": "Voix française de France, naturelle et vivante, avec du relief et un rythme irrégulier, comme une actrice ou un acteur de série. Voix inventée, qui n'imite personne. Timbre d'homme adulte, grave, jamais aigu. Homme de quarante ans, colosse, voix rauque et puissante, sûr de lui, un peu moqueur.",
+   "modele": "Moi, je n'ai jamais perdu. Les murs, je passe au travers. Alors ton épreuve, tu sais, je vais la finir avant que tu aies compris.",
+   "debits": [
+    4.7,
+    6.0
+   ],
+   "trou": 0.2,
+   "sid": 4,
+   "debit": 4.7
+  },
+  "souverain": {
+   "description": "Voix française de France, naturelle et vivante, avec du relief et un rythme irrégulier, comme une actrice ou un acteur de série. Voix inventée, qui n'imite personne. Timbre d'homme adulte, grave, jamais aigu. Homme de trente-cinq ans, voix douce, élégante et froide, presque un murmure, amusé, dangereux.",
+   "modele": "Tu mens très bien, tu sais. Presque aussi bien que moi. Mais ne t'inquiète pas : ton secret m'intéresse, je vais le garder.",
+   "debits": [
+    4.4,
+    5.8
+   ],
+   "trou": 0.22,
+   "sid": 3,
+   "debit": 4.6
   }
  }
 }
