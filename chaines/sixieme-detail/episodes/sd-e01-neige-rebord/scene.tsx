@@ -22,7 +22,7 @@ export default () => {
   const { s, d, f, parle, mot, duree } = useTemps(), u = (l: string) => d(l) - 0.06, m = (l: string, x: string, n = 1) => mot(l, x, n) - 0.08;
   const G = parle("gabriel"), I = parle("ines"), Ho = parle("hector"), t0 = d("rebours"), t1 = u("r1"), fin = f("f1") + 0.12;
   const faux = m("accroche", "C'est"), pia = m("rappel", "J'accordais"), cher = m("rappel", "Maintenant"), gens = m("rappel", "faux"), met = m("i1", "Un"), eur = m("i1", "300"), vole = m("i1", "Volé"), coup = m("i1", "coupure");
-  const loin = m("i2", "Il"), ecoute = m("g1", "Ne"), reg = m("g1", "Regarde"), six = m("toi", "Le"), dix = m("r1", "Dix"), marque = m("r2", "Et"), vol = m("g3", "Le"), cam = m("f1", "nous");
+  const loin = m("i2", "Il"), ecoute = m("g1", "Ne"), reg = m("g1", "Regarde"), six = m("toi", "Le"), dix = m("r1", "Dix"), marque = m("r2", "Et"), seuls = m("h2", "Ils"), fab = m("g2", "Le"), fuite = m("g2", "Pour"), cam = m("f1", "nous");
   return (
     <>
       <Plan2 a={0} b={faux} de={{ z: 1.02, x: 545 }} vers={{ z: 1.1, x: 540 }}><Piece s={s}><Gabriel s={s} x={800} y={1760} z={1.35} moue="malin" parle={G} regard={{ x: -0.8, y: 0 }} mg={[-290, -560]} gg="index" rg={184} /></Piece></Plan2>
@@ -59,11 +59,16 @@ export default () => {
       <Plan2 a={dix} b={u("r2")} entree="frappe" de={{ z: 1.02 }} vers={{ z: 1.1 }}><Rebord /><Regle p={pop(s, dix + 0.1, 0.4)} /></Plan2>
       <Plan2 a={u("r2")} b={marque} entree="gauche" de={{ z: 1 }} vers={{ z: 1.05 }}><Rebord creux={borne(prog(s, m("r2", "passer") + 0.1, m("r2", "passer") + 0.3))} /><g opacity={0.9} transform={`translate(560 ${entre(s, u("r2") + 0.2, m("r2", "passer") + 0.25, 380, 935, E.entree)})`}><path d="M-86 -900 H76 L70 -150 Q180 -120 214 -60 V0 H-100 Z" fill="#2B2550" stroke={S6.creme} strokeWidth={10} strokeDasharray="34 24" /></g></Plan2>
       <Plan2 a={marque} b={u("i3")} entree="frappe" chocs={[[mot("r2", "marque"), 18]]} de={{ z: 1.02 }} vers={{ z: 1.12 }} dessus={<Frappe txt="INTACTE" a={mot("r2", "marque") - 0.05} y={560} taille={260} c={S6.orange} />}><Rebord /></Plan2>
-      <Plan2 a={u("i3")} b={u("g2")} entree="droite" de={{ z: 1 }} vers={{ z: 1.06 }}><Piece s={s}><Ines s={s} x={790} y={1760} z={1.4} moue="choc" parle={I} regard={{ x: -0.9, y: 0.1 }} /></Piece></Plan2>
-      <Plan2 a={u("g2")} b={u("h2")} entree="frappe" chocs={[[m("g2", "tout"), 26]]} de={{ z: 1 }} vers={{ z: 1.12 }}><Salon s={s} mur="#3A2459" /><Gabriel s={s} x={540} y={2130} z={1.95} moue="malin" parle={G} /></Plan2>
-      <Plan2 a={u("h2")} b={u("g3")} entree="gauche" de={{ z: 1.02 }} vers={{ z: 1.12 }}><Salon s={s} mur="#7A2236" /><Hector s={s} x={540} y={2060} z={1.85} moue="peur" parle={Ho} regard={{ x: Math.sin(s * 7), y: 0 }} mg={[-240, -640]} md={[240, -640]} gg="paume" gd="paume" /></Plan2>
-      <Plan2 a={u("g3")} b={vol} entree="droite" de={{ z: 1 }} vers={{ z: 1.05 }}><Salon s={s} /><Gabriel s={s} x={540} y={1960} z={1.65} moue="sourire" parle={G} md={[230, -640]} gd="index" rd={-80} /></Plan2>
-      <Plan2 a={vol} b={u("i4")} entree="bas" de={{ z: 1.15, y: 760 }} vers={{ z: 0.95, y: 900 }} courbe={E.douce}><Facade s={s} />{[["110"], ["970"]].map(([x], i) => <g key={x} transform={`translate(${x} 0)`} fill={S6.encre}><circle cx={Math.sin(s * 1.6 + i) * 34} cy={640} r={36} /><path d="M-62 812 Q-60 690 0 690 Q60 690 62 812 Z" transform={`translate(${Math.sin(s * 1.6 + i) * 34} 0)`} /></g>)}</Plan2>
+      <Plan2 a={u("i3")} b={u("h2")} entree="droite" de={{ z: 1 }} vers={{ z: 1.06 }}><Piece s={s}><Ines s={s} x={790} y={1760} z={1.4} moue="choc" parle={I} regard={{ x: -0.9, y: 0.1 }} /></Piece></Plan2>
+      {/* les pas : une mise en scène, et elle se voit */}
+      <Plan2 a={u("h2")} b={seuls} entree="frappe" chocs={[[d("h2") + 0.1, 22]]} de={{ z: 1.02 }} vers={{ z: 1.1 }}><Salon s={s} mur="#7A2236" /><Hector s={s} x={540} y={2060} z={1.85} moue="colere" parle={Ho} mg={[-240, -640]} md={[240, -640]} gg="paume" gd="paume" /></Plan2>
+      <Plan2 a={seuls} b={u("g2")} entree="bas" de={{ z: 1, y: 960 }} vers={{ z: 1.1, y: 1060 }} dessus={<Frappe txt="ET LES PAS ?" a={seuls + 0.1} y={420} taille={220} c={S6.laiton} />}><Facade s={s} combien={prog(s, seuls, u("g2") - 0.5)} /></Plan2>
+      <Plan2 a={u("g2")} b={fab} entree="droite" de={{ z: 1 }} vers={{ z: 1.06 }}><Salon s={s} mur="#3A2459" /><Gabriel s={s} x={540} y={2130} z={1.95} moue="malin" parle={G} md={[230, -640]} gd="index" rd={-80} /></Plan2>
+      <Plan2 a={fab} b={fuite} entree="frappe" chocs={[[mot("g2", "exprès"), 30]]} de={{ z: 1 }} vers={{ z: 1.1 }} dessus={<Frappe txt="FAITS EXPRÈS" a={mot("g2", "exprès") - 0.05} y={420} taille={210} c={S6.orange} />}><Pose s={s} t={mot("g2", "exprès")} /></Plan2>
+      <Plan2 a={fuite} b={u("g3")} entree="haut" de={{ z: 1.05, y: 940 }} vers={{ z: 1.16, y: 860 }} dessus={<Frappe txt="FAUSSE PISTE" a={mot("g2", "croire")} y={1120} taille={200} rot={-7} c="#fff" fond={S6.bordeaux} />}><Parc /></Plan2>
+      <Plan2 a={u("g3")} b={u("i5")} entree="gauche" de={{ z: 1 }} vers={{ z: 1.12, x: 580 }}><Entree s={s} a={u("g3") + 0.3} b={m("g3", "bien") + 0.2} /></Plan2>
+      <Plan2 a={u("i5")} b={u("g4")} entree="droite" de={{ z: 1 }} vers={{ z: 1.06 }}><Piece s={s}><Ines s={s} x={790} y={1760} z={1.4} moue="soupcon" parle={I} regard={{ x: -0.9, y: 0.1 }} mg={[-280, -560]} gg="index" rg={184} /></Piece></Plan2>
+      <Plan2 a={u("g4")} b={u("i4")} entree="frappe" de={{ z: 1 }} vers={{ z: 1.1 }}><Salon s={s} mur="#3A2459" /><Gabriel s={s} x={540} y={2130} z={1.95} moue="malin" parle={G} clin={s > f("g4") - 0.5} /></Plan2>
       <Plan2 a={u("i4")} b={m("i4", "Gabriel")} entree="gauche" de={{ z: 1 }} vers={{ z: 1.06 }}><Salon s={s} sol={1360} /><LesSix s={s} vers={0.3} /><Suspects s={s} a={m("i4", "six")} y={330} /></Plan2>
       <Plan2 a={m("i4", "Gabriel")} b={u("f1")} entree="droite" de={{ z: 1 }} vers={{ z: 1.05 }}><Salon s={s} /><Ines s={s} x={540} y={2080} z={1.9} moue="soupcon" parle={I} /></Plan2>
       <Plan2 a={u("f1")} b={m("f1", "en")} entree="frappe" de={{ z: 1 }} vers={{ z: 1.08 }}><Salon s={s} lampe={0.7} mur="#3A2459" /><Gabriel s={s} x={540} y={2130} z={1.95} moue="soupcon" parle={G} regard={{ x: -0.8, y: 0 }} /></Plan2>
@@ -72,6 +77,27 @@ export default () => {
 
       <Karaoke roles={ROLES} y={1420} taille={112} tais={[[faux, u("rappel")], [fin, duree + 1]]} />
     </>
+  );
+};
+
+/** Une chaussure marque la neige, vue de côté : la trace est fabriquée. */
+const Pose: React.FC<{ s: number; t: number }> = ({ s, t }) => {
+  const h = s < t ? 300 * (1 - E.entree(prog(s, t - 0.45, t))) : 260 * E.sortie(prog(s, t + 0.35, t + 0.8)), k = prog(s, t - 0.05, t + 0.06), r = 540;
+  return (
+    <g><rect x={-300} y={-300} width={1700} height={2600} fill="#3C52A0" /><path d="M-300 900 Q300 850 700 890 T1400 870 V1400 H-300 Z" fill="#8FA5DC" />
+      <rect x={-300} y={1130} width={1700} height={1300} fill="#B9C6EA" /><path d={`M-300 1130 H120 M960 1130 H1400`} stroke="#fff" strokeWidth={2} />
+      <path d={`M-300 1120 H${r - 260} Q${r - 220} 1120 ${r - 214} ${1120 + 110 * k} H${r + 214} Q${r + 220} 1120 ${r + 260} 1120 H1400 V2300 H-300 Z`} fill={S6.neige} />
+      <g transform={`translate(${r} ${1230 - h - (1 - k) * 110})`}><path d="M-200 -1700 H20 L30 -190 Q190 -170 214 -70 V-34 H-214 V-190 Z" fill="#2B2550" /><path d="M-214 -36 H214 V0 H-214 Z" fill={S6.encre} /><path d="M30 -190 Q190 -170 214 -70 V-34 H20 Z" fill="#17101F" /></g>
+      {k > 0 && s < t + 0.5 && [-1, 1].map((c) => [0, 1, 2].map((i) => { const q = prog(s, t, t + 0.5); return <circle key={`${c}${i}`} cx={r + c * (240 + (60 + i * 50) * q)} cy={1110 - (120 + i * 60) * q + 200 * q * q} r={16 - i * 3} fill="#fff" />; }))}</g>
+  );
+};
+/** Une silhouette sans visage rentre par une porte et la referme. */
+const Entree: React.FC<{ s: number; a: number; b: number }> = ({ s, a, b }) => {
+  const p = E.douce(prog(s, a, b)), o = 1 - E.douce(prog(s, b, b + 0.4)), x = 540 + 330 * p, y = 1470 + 70 * p, z = 0.86 + 0.24 * p, pas = Math.sin(s * 11) * 26 * (p < 1 ? 1 : 0);
+  return (
+    <g><Salon s={s} /><rect x={270} y={560} width={540} height={870} fill="#D9CFE6" /><rect x={306} y={596} width={468} height={834} fill="#16224E" /><path d="M306 1180 Q520 1130 774 1190 V1430 H306 Z" fill="#8FA5DC" />{Array.from({ length: 9 }).map((_, i) => <circle key={i} cx={330 + ((i * 97) % 420)} cy={640 + ((i * 131) % 420)} r={4} fill="#fff" />)}
+      <path d={`M306 596 L${306 + 468 * (1 - o * 0.86)} ${596 - 46 * o} V${1430 + 60 * o} L306 1430 Z`} fill={S6.bois} stroke={S6.encre} strokeWidth={8} /><circle cx={306 + 468 * (1 - o * 0.86) - 34 * (1 - o * 0.6)} cy={1030} r={17} fill={S6.laiton} />
+      <g transform={`translate(${x} ${y}) scale(${z})`} fill={S6.encre}><path d={`M-46 -330 L${-60 + pas} 0 H${-6 + pas} L0 -300 L${10 - pas} 0 H${66 - pas} L50 -330 Z`} /><path d="M-130 -300 Q-150 -640 0 -650 Q150 -640 130 -300 Z" /><circle cy={-740} r={96} /></g></g>
   );
 };
 

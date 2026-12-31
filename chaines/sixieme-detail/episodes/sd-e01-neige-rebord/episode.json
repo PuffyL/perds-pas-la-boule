@@ -2,7 +2,7 @@
  "id": "sd-e01-neige-rebord",
  "numero": 1,
  "titre": "La neige sur le rebord",
- "date": "2027-01-05",
+ "date": "2027-01-01",
  "couverture": 1.0,
  "debut": 0.05,
  "fin": 2.4,
@@ -141,31 +141,43 @@
   },
   {
    "id": "i3",
-   "dit": "Donc personne n'est sorti par là.",
+   "dit": "Donc personne n'a sauté par là.",
    "pause": 0.16,
    "qui": "ines"
   },
   {
-   "id": "g2",
-   "dit": "Personne n'est sorti du tout.",
-   "pause": 0.2,
-   "qui": "gabriel"
-  },
-  {
    "id": "h2",
-   "dit": "Mais enfin, toutes les portes sont fermées !",
-   "pause": 0.14,
+   "dit": "Et les pas, alors ? Ils sont venus tout seuls ?",
+   "pause": 0.2,
    "qui": "hector"
   },
   {
-   "id": "g3",
-   "dit": "Justement. Le voleur est resté au chaud.",
+   "id": "g2",
+   "dit": "Non. Le voleur les a faits exprès. Pour faire croire à une fuite.",
    "pause": 0.16,
    "qui": "gabriel"
   },
   {
+   "id": "g3",
+   "dit": "Ensuite, il est rentré par une porte, bien au chaud.",
+   "pause": 0.18,
+   "qui": "gabriel"
+  },
+  {
+   "id": "i5",
+   "dit": "Mais aucun pas ne revient !",
+   "pause": 0.16,
+   "qui": "ines"
+  },
+  {
+   "id": "g4",
+   "dit": "C'est son meilleur tour. On y reviendra.",
+   "pause": 0.2,
+   "qui": "gabriel"
+  },
+  {
    "id": "i4",
-   "dit": "Ils sont six dans cette maison, Gabriel.",
+   "dit": "Donc il est encore ici. Et ils sont six, Gabriel.",
    "pause": 0.2,
    "qui": "ines"
   },
@@ -498,34 +510,78 @@
    "plus": -0.1
   },
   {
-   "quand": "g2",
-   "son": "fouet",
+   "quand": "h2",
+   "son": "choc",
    "vol": 0.7,
-   "plus": -0.1
+   "plus": 0
   },
   {
-   "quand": "g2:tout",
+   "quand": "h2:Ils",
+   "son": "poum",
+   "vol": 0.45,
+   "plus": 0,
+   "fois": 5,
+   "ecart": 0.24
+  },
+  {
+   "quand": "g2",
    "son": "boom",
    "vol": 0.8,
    "plus": 0
   },
   {
-   "quand": "h2",
-   "son": "choc",
-   "vol": 0.6,
+   "quand": "g2:exprès",
+   "son": "poum",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "g2:croire",
+   "son": "tampon",
+   "vol": 0.9,
    "plus": 0
   },
   {
    "quand": "g3",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": -0.1
+  },
+  {
+   "quand": "g3:porte",
+   "son": "lampe",
+   "vol": 0.7,
+   "plus": 0
+  },
+  {
+   "quand": "g3:chaud",
    "son": "feu",
+   "vol": 0.4,
+   "plus": 0
+  },
+  {
+   "quand": "i5",
+   "son": "fouet",
+   "vol": 0.7,
+   "plus": -0.1
+  },
+  {
+   "quand": "i5:revient",
+   "son": "choc",
    "vol": 0.5,
    "plus": 0
   },
   {
-   "quand": "g3:voleur",
-   "son": "woosh",
-   "vol": 0.5,
-   "plus": -0.1
+   "quand": "g4",
+   "son": "ding",
+   "vol": 0.7,
+   "plus": 0
+  },
+  {
+   "quand": "g4:reviendra",
+   "son": "frisson",
+   "vol": 0.6,
+   "plus": 0
   },
   {
    "quand": "i4",
