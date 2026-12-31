@@ -14,6 +14,8 @@ on:
       sha256: { description: "Empreinte du MP4 accepté", type: string, default: "" }
       legende: { description: "Légende et mots-dièse", type: string, default: "" }
       couverture: { description: "Image de couverture, en millisecondes", type: string, default: "1000" }
+      story: { description: "Adresse publique de l'image de story (vide : pas de story)", type: string, default: "" }
+      story_sha256: { description: "Empreinte de l'image de story", type: string, default: "" }
       cle: { description: "Repère libre, pour retrouver ce lancement", type: string, default: "" }
 permissions:
   contents: read
@@ -38,5 +40,7 @@ jobs:
           SHA256: ${{ inputs.sha256 }}
           LEGENDE: ${{ inputs.legende }}
           COUVERTURE: ${{ inputs.couverture }}
+          STORY: ${{ inputs.story }}
+          STORY_SHA256: ${{ inputs.story_sha256 }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           META_IG_TOKEN: ${{ secrets.META_IG_TOKEN }}

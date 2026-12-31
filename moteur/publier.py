@@ -4,6 +4,8 @@
 Lancé par .github/workflows/publier.yml, qui passe tout par l'environnement.
 Un réseau en échec n'arrête pas l'autre. Rien n'est renvoyé deux fois : avant
 chaque envoi, on regarde si la légende est déjà sur le compte.
+Si une image de story est donnée, elle part sur Instagram une fois la vidéo en
+ligne. Une story en échec est signalée, sans faire échouer la publication.
 Le résultat sort en JSON, dans une annotation du lancement (titre « resultat »).
 """
 import datetime as dt, hashlib, json, os, re, sys, time
@@ -48,16 +50,16 @@ def premiere_ligne(t):
     return " ".join(((t or "").strip().splitlines() or [""])[0].split()).casefold()
 
 
-def recent(date):
+def recent(date, delai=dt.timedelta(days=7)):
     if not date:
         return True
     d = dt.datetime.fromisoformat(re.sub(r"([+-]\d\d)(\d\d)$", r"\1:\2", date.replace("Z", "+00:00")))
     if d.tzinfo is None:
         d = d.replace(tzinfo=dt.timezone.utc)
-    return dt.datetime.now(dt.timezone.utc) - d < dt.timedelta(days=7)
+    return dt.datetime.now(dt.timezone.utc) - d < delai
 
 
-def attendre_video(url, sha):
+def attendre_fichier(url, sha):
     """GitHub Pages met une à trois minutes : on attend exactement le fichier accepté."""
     vu = "rien"
     for _ in range(ESSAIS):
@@ -69,7 +71,7 @@ def attendre_video(url, sha):
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             vu = str(e)
         time.sleep(PAUSE)
-    raise Refus(f"la vidéo en ligne n'est pas celle qui a été acceptée ({vu[:80]})")
+    raise Refus(f"le fichier en ligne n'est pas celui qui a été accepté ({vu[:80]})")
 
 
 # --- TikTok, par Zernio ---------------------------------------------------
@@ -155,6 +157,17 @@ def meta_deja(ig, legende, jeton):
             return {"statut": "en-ligne", "lien": m.get("permalink"), "id": m["id"]}
 
 
+def meta_preparer(boite, jeton, quoi):
+    for _ in range(ESSAIS):
+        s = appel("GET", f"{META}/{boite}?fields=status_code,status", jeton)
+        if s.get("status_code") == "FINISHED":
+            return
+        if s.get("status_code") in ("ERROR", "EXPIRED"):
+            raise Refus(f"Instagram refuse {quoi} : {s.get('status')}")
+        time.sleep(PAUSE)
+    raise Refus(f"Instagram n'a pas fini de préparer {quoi} : rien n'est publié")
+
+
 def instagram(v, jeton):
     ig = meta_compte(v["instagram"], jeton)
     if not v["id"]:
@@ -167,15 +180,7 @@ def instagram(v, jeton):
     boite = appel("POST", f"{META}/{ig}/media", jeton, {
         "media_type": "REELS", "video_url": v["video"], "caption": v["legende"], "share_to_feed": True,
         "thumb_offset": v["couverture"], "is_ai_generated": True})["id"]
-    for _ in range(ESSAIS):
-        s = appel("GET", f"{META}/{boite}?fields=status_code,status", jeton)
-        if s.get("status_code") == "FINISHED":
-            break
-        if s.get("status_code") in ("ERROR", "EXPIRED"):
-            raise Refus(f"Instagram refuse la vidéo : {s.get('status')}")
-        time.sleep(PAUSE)
-    else:
-        raise Refus("Instagram n'a pas fini de préparer la vidéo : rien n'est publié")
+    meta_preparer(boite, jeton, "la vidéo")
     try:
         media = appel("POST", f"{META}/{ig}/media_publish", jeton, {"creation_id": boite})["id"]
     except Refus:
@@ -192,10 +197,38 @@ def instagram(v, jeton):
     return {"statut": "en-ligne", "lien": lien, "id": media}
 
 
+def meta_story_deja(ig, jeton):
+    """Une story n'a pas de légende : celle de moins d'une heure est celle de cette vidéo (deux heures entre deux vidéos)."""
+    for m in appel("GET", f"{META}/{ig}/stories?fields=id,permalink,timestamp", jeton)["data"]:
+        if recent(m.get("timestamp"), dt.timedelta(hours=1)):
+            return {"statut": "en-ligne", "lien": m.get("permalink"), "id": m["id"]}
+
+
+def story(v, jeton):
+    ig = meta_compte(v["instagram"], jeton)
+    deja = meta_story_deja(ig, jeton)
+    if deja:
+        return {**deja, "deja": True}
+    attendre_fichier(v["story"], v["story_sha256"])
+    if v["mode"] != "publier":
+        return {"statut": "verifie"}
+    boite = appel("POST", f"{META}/{ig}/media", jeton, {"media_type": "STORIES", "image_url": v["story"], "is_ai_generated": True})["id"]
+    meta_preparer(boite, jeton, "la story")
+    try:
+        media = appel("POST", f"{META}/{ig}/media_publish", jeton, {"creation_id": boite})["id"]
+    except Refus:
+        time.sleep(PAUSE)
+        deja = meta_story_deja(ig, jeton)
+        if deja:
+            return deja
+        raise
+    return {"statut": "en-ligne", "id": media}
+
+
 # --------------------------------------------------------------------------
 
 def lire(env):
-    v = {k: env.get(k.upper(), "").strip() for k in ("mode", "id", "accord", "tiktok", "instagram", "video", "sha256", "legende", "couverture")}
+    v = {k: env.get(k.upper(), "").strip() for k in ("mode", "id", "accord", "tiktok", "instagram", "video", "sha256", "legende", "couverture", "story", "story_sha256")}
     v["mode"] = v["mode"] or "verifier"
     v["tiktok"], v["instagram"] = v["tiktok"].lstrip("@"), v["instagram"].lstrip("@")
     if v["mode"] not in ("verifier", "publier"):
@@ -215,6 +248,13 @@ def lire(env):
             raise Refus("adresse de vidéo refusée")
         if not re.fullmatch(r"[0-9a-f]{64}", v["sha256"]):
             raise Refus("empreinte de la vidéo manquante")
+        if v["story"]:
+            if not v["instagram"]:
+                raise Refus("une story demande un compte Instagram")
+            if not re.fullmatch(re.escape(VIDEOS) + r"[A-Za-z0-9/_.-]+\.jpg", v["story"]):
+                raise Refus("adresse de story refusée")
+            if not re.fullmatch(r"[0-9a-f]{64}", v["story_sha256"]):
+                raise Refus("empreinte de la story manquante")
     v["couverture"] = int(v["couverture"] or 1000)
     return v
 
@@ -224,7 +264,7 @@ def principal(env):
     try:
         v = lire(env)
         if v["id"]:
-            attendre_video(v["video"], v["sha256"])
+            attendre_fichier(v["video"], v["sha256"])
     except (Refus, ValueError) as e:
         return {"erreur": str(e)}, False
     for reseau, envoi, secret in (("tiktok", tiktok, "ZERNIO_API_KEY"), ("instagram", instagram, "META_IG_TOKEN")):
@@ -239,7 +279,15 @@ def principal(env):
             resultat[reseau] = {"statut": "echec", "raison": str(e)}
         except Exception as e:  # réponse inattendue : l'autre réseau doit quand même passer
             resultat[reseau] = {"statut": "echec", "raison": f"réponse inattendue ({type(e).__name__} : {e})"}
-    return resultat, all(r["statut"] != "echec" for r in resultat.values())
+    bon = all(r["statut"] != "echec" for r in resultat.values())
+    if v["id"] and v["story"] and resultat["instagram"]["statut"] != "echec":
+        try:
+            resultat["story"] = story(v, env.get("META_IG_TOKEN", "").strip())
+        except Refus as e:
+            resultat["story"] = {"statut": "echec", "raison": str(e)}
+        except Exception as e:
+            resultat["story"] = {"statut": "echec", "raison": f"réponse inattendue ({type(e).__name__} : {e})"}
+    return resultat, bon
 
 
 if __name__ == "__main__":
