@@ -7,7 +7,7 @@ Depuis le 30 décembre 2026, c'est une série : **« Erreur de livraison »**, d
 - Les règles du monde, les personnages, la fin : `reglages/bible` dans le tableau de bord. **Privé : ne jamais copier la bible, les secrets ou la liste des épisodes à venir dans ce dépôt, qui est public.**
 - Les épisodes à venir : la collection `saison` du tableau de bord
 - Le kit de la série : `docs/arene.md`, et les épisodes de référence `episodes/e01-huit-parts/` et `episodes/e02-six-verres/`
-- Publication : `docs/publier.md` (Buffer), `docs/publier-zernio-meta.md` (Zernio et Meta, nouvelles chaînes) · Tableau de bord : `docs/tableau-de-bord.md`
+- Publication : `docs/publier.md` · Tableau de bord : `docs/tableau-de-bord.md`
 
 ## Un passage
 

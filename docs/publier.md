@@ -2,6 +2,8 @@
 
 Buffer publie sur TikTok et Instagram avec l'offre gratuite : 3 comptes, 10 publications en attente par compte. L'humain y a relié lui-même ses comptes.
 
+Les comptes qui ne sont pas dans Buffer passent par Zernio et Meta : `docs/publier-zernio-meta.md`.
+
 **1. Retrouver les comptes.** `get_account` donne l'organisation, `list_channels` les comptes. Compte absent ou déconnecté : le dire à l'humain en premier, et continuer avec l'autre.
 
 **2. Vérifier que la vidéo n'est pas déjà partie.** `list_posts` sur chaque compte, `createdAt` des trois derniers jours, tous les statuts. Si la première ligne de la légende y est déjà :
