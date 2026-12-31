@@ -1,0 +1,528 @@
+{
+ "id": "dc-a1e05-une-seule-question",
+ "numero": 5,
+ "titre": "Une seule question",
+ "date": "2027-01-03",
+ "couverture": 1.0,
+ "debut": 0.05,
+ "fin": 1.9,
+ "musique": {
+  "graine": 35,
+  "tempo": 112,
+  "tonique": "re",
+  "instrument": "pizz",
+  "parties": [
+   {
+    "quand": "debut",
+    "ambiance": "suspense",
+    "plus": 0
+   },
+   {
+    "quand": "j1",
+    "ambiance": "suspense",
+    "plus": -0.05
+   },
+   {
+    "quand": "a2",
+    "ambiance": "mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "a4.fin",
+    "ambiance": "silence",
+    "plus": -0.05
+   },
+   {
+    "quand": "j3",
+    "ambiance": "suspense",
+    "plus": -0.05
+   },
+   {
+    "quand": "a5",
+    "ambiance": "mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "t",
+    "ambiance": "rebours",
+    "plus": -0.05
+   },
+   {
+    "quand": "a6",
+    "ambiance": "suspense",
+    "plus": -0.05
+   },
+   {
+    "quand": "a9",
+    "ambiance": "revelation",
+    "plus": -0.05
+   },
+   {
+    "quand": "a10",
+    "ambiance": "mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "m1",
+    "ambiance": "suspense",
+    "plus": -0.05
+   },
+   {
+    "quand": "m3.fin",
+    "ambiance": "silence",
+    "plus": -0.05
+   },
+   {
+    "quand": "a12",
+    "ambiance": "mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "j4.fin",
+    "ambiance": "suspense",
+    "plus": -0.05
+   }
+  ]
+ },
+ "lignes": [
+  {
+   "id": "a1",
+   "qui": "alma",
+   "dit": "Deux gardes. L'un dit toujours la vérité. L'autre ment toujours.",
+   "pause": 0.2
+  },
+  {
+   "id": "j1",
+   "qui": "arbitre",
+   "dit": "Cinquième épreuve. Deux portes. Une seule mène dehors.",
+   "pause": 0.16
+  },
+  {
+   "id": "j2",
+   "qui": "arbitre",
+   "dit": "Vous avez chacun une seule question. Pour un seul garde.",
+   "pause": 0.18
+  },
+  {
+   "id": "a2",
+   "qui": "alma",
+   "dit": "Et on ne sait pas lequel ment. Rumeur passe la première.",
+   "pause": 0.18
+  },
+  {
+   "id": "r1",
+   "qui": "rumeur",
+   "dit": "Dis-moi : est-ce que tu mens ?",
+   "pause": 0.25
+  },
+  {
+   "id": "g1",
+   "qui": "garde",
+   "dit": "Non.",
+   "pause": 0.3
+  },
+  {
+   "id": "a3",
+   "qui": "alma",
+   "dit": "Les deux auraient répondu ça. Elle a gâché sa question.",
+   "pause": 0.18
+  },
+  {
+   "id": "a4",
+   "qui": "alma",
+   "dit": "Elle choisit au hasard.",
+   "pause": 0.65
+  },
+  {
+   "id": "j3",
+   "qui": "arbitre",
+   "dit": "Rumeur est éliminée.",
+   "pause": 0.2
+  },
+  {
+   "id": "a5",
+   "qui": "alma",
+   "dit": "Et toi, tu demandes quoi ?",
+   "pause": 0.1
+  },
+  {
+   "id": "t",
+   "silence": 5.0
+  },
+  {
+   "id": "a6",
+   "qui": "alma",
+   "dit": "Je ne demande pas la bonne porte. Je demande ce que dirait l'autre.",
+   "pause": 0.2
+  },
+  {
+   "id": "a7",
+   "qui": "alma",
+   "dit": "Quelle porte ton voisin me conseillerait ?",
+   "pause": 0.25
+  },
+  {
+   "id": "g2",
+   "qui": "garde",
+   "dit": "La gauche.",
+   "pause": 0.25
+  },
+  {
+   "id": "a8",
+   "qui": "alma",
+   "dit": "S'il dit vrai, il répète le mensonge de l'autre. S'il ment, il déforme sa vérité.",
+   "pause": 0.18
+  },
+  {
+   "id": "a9",
+   "qui": "alma",
+   "dit": "Dans les deux cas, c'est la mauvaise porte. Je prends la droite.",
+   "pause": 0.3
+  },
+  {
+   "id": "a10",
+   "qui": "alma",
+   "dit": "Derrière la porte, quelqu'un m'attend.",
+   "pause": 0.2
+  },
+  {
+   "id": "m1",
+   "qui": "miroir",
+   "dit": "J'ai copié tous les pouvoirs de cette arène. Devant toi, rien.",
+   "pause": 0.2
+  },
+  {
+   "id": "a11",
+   "qui": "alma",
+   "dit": "Baisse la voix. S'il te plaît.",
+   "pause": 0.25
+  },
+  {
+   "id": "m2",
+   "qui": "miroir",
+   "dit": "Non.",
+   "pause": 0.25
+  },
+  {
+   "id": "m3",
+   "qui": "miroir",
+   "dit": "Écoutez-moi tous ! Alma n'a aucun pouvoir !",
+   "pause": 0.25
+  },
+  {
+   "id": "a12",
+   "qui": "alma",
+   "dit": "Dix-sept regards se tournent vers moi.",
+   "pause": 0.25
+  },
+  {
+   "id": "j4",
+   "qui": "arbitre",
+   "dit": "Alma. Est-ce que c'est vrai ?",
+   "pause": 0.15
+  }
+ ],
+ "bruitages": [
+  {
+   "quand": "a1",
+   "son": "boom",
+   "plus": -0.05,
+   "vol": 1.0
+  },
+  {
+   "quand": "a1:vérité",
+   "son": "lampe",
+   "plus": -0.05,
+   "vol": 0.8
+  },
+  {
+   "quand": "a1:ment",
+   "son": "choc",
+   "plus": -0.05,
+   "vol": 0.9
+  },
+  {
+   "quand": "j1",
+   "son": "braam",
+   "plus": -0.05,
+   "vol": 0.8
+  },
+  {
+   "quand": "j1:portes",
+   "son": "poum",
+   "plus": -0.05,
+   "vol": 1.0
+  },
+  {
+   "quand": "j1:seule",
+   "son": "choc",
+   "plus": -0.05,
+   "vol": 0.6
+  },
+  {
+   "quand": "j2",
+   "son": "poum",
+   "plus": -0.05,
+   "vol": 0.8
+  },
+  {
+   "quand": "j2:question",
+   "son": "choc",
+   "plus": -0.05,
+   "vol": 0.7
+  },
+  {
+   "quand": "a2",
+   "son": "frisson",
+   "plus": -0.05,
+   "vol": 0.5
+  },
+  {
+   "quand": "a2:Rumeur",
+   "son": "fouet",
+   "plus": -0.05,
+   "vol": 0.6
+  },
+  {
+   "quand": "r1",
+   "son": "souffle",
+   "plus": -0.05,
+   "vol": 0.5
+  },
+  {
+   "quand": "g1",
+   "son": "poum",
+   "plus": -0.05,
+   "vol": 1.0
+  },
+  {
+   "quand": "a3",
+   "son": "fouet",
+   "plus": -0.05,
+   "vol": 0.5
+  },
+  {
+   "quand": "a3:gâché",
+   "son": "buzz",
+   "plus": -0.05,
+   "vol": 0.7
+  },
+  {
+   "quand": "a4",
+   "son": "coeur",
+   "plus": -0.05,
+   "vol": 1.0
+  },
+  {
+   "quand": "a4.fin",
+   "son": "trappe",
+   "plus": -0.05,
+   "vol": 1.0
+  },
+  {
+   "quand": "a4.fin",
+   "son": "cri",
+   "plus": -0.05,
+   "vol": 0.6
+  },
+  {
+   "quand": "j3",
+   "son": "braam",
+   "plus": -0.05,
+   "vol": 0.8
+  },
+  {
+   "quand": "j3:éliminée",
+   "son": "choc",
+   "plus": -0.05,
+   "vol": 0.7
+  },
+  {
+   "quand": "a5",
+   "son": "choc",
+   "plus": -0.05,
+   "vol": 0.7
+  },
+  {
+   "quand": "t",
+   "son": "tictour",
+   "plus": 0,
+   "vol": 1.1,
+   "fois": 5,
+   "ecart": 1.0
+  },
+  {
+   "quand": "t",
+   "son": "coeur",
+   "plus": 0.5,
+   "vol": 0.8,
+   "fois": 4,
+   "ecart": 1.0
+  },
+  {
+   "quand": "t",
+   "son": "montee",
+   "plus": 3.3,
+   "vol": 0.9,
+   "reglage": {
+    "d": 1.6
+   }
+  },
+  {
+   "quand": "a6",
+   "son": "fouet",
+   "plus": -0.05,
+   "vol": 0.6
+  },
+  {
+   "quand": "a6:autre",
+   "son": "ding",
+   "plus": -0.05,
+   "vol": 0.6
+  },
+  {
+   "quand": "a7",
+   "son": "choc",
+   "plus": -0.05,
+   "vol": 0.5
+  },
+  {
+   "quand": "g2",
+   "son": "poum",
+   "plus": -0.05,
+   "vol": 1.0
+  },
+  {
+   "quand": "a8",
+   "son": "fouet",
+   "plus": -0.05,
+   "vol": 0.6
+  },
+  {
+   "quand": "a8:mensonge",
+   "son": "buzz",
+   "plus": -0.05,
+   "vol": 0.4
+  },
+  {
+   "quand": "a8:ment",
+   "son": "fouet",
+   "plus": -0.05,
+   "vol": 0.6
+  },
+  {
+   "quand": "a8:déforme",
+   "son": "buzz",
+   "plus": -0.05,
+   "vol": 0.4
+  },
+  {
+   "quand": "a9",
+   "son": "choc",
+   "plus": -0.05,
+   "vol": 0.6
+  },
+  {
+   "quand": "a9:mauvaise",
+   "son": "buzz",
+   "plus": -0.05,
+   "vol": 0.5
+  },
+  {
+   "quand": "a9:droite",
+   "son": "juste",
+   "plus": -0.05,
+   "vol": 0.9
+  },
+  {
+   "quand": "a9.fin",
+   "son": "eclat",
+   "plus": -0.05,
+   "vol": 0.7
+  },
+  {
+   "quand": "a10",
+   "son": "vent",
+   "plus": -0.05,
+   "vol": 0.7
+  },
+  {
+   "quand": "a10:quelqu'un",
+   "son": "coeur",
+   "plus": -0.05,
+   "vol": 1.0
+  },
+  {
+   "quand": "m1",
+   "son": "souffle",
+   "plus": -0.05,
+   "vol": 0.5
+  },
+  {
+   "quand": "m1:rien",
+   "son": "choc",
+   "plus": -0.05,
+   "vol": 0.7
+  },
+  {
+   "quand": "a11",
+   "son": "coeur",
+   "plus": -0.05,
+   "vol": 1.0
+  },
+  {
+   "quand": "m2",
+   "son": "poum",
+   "plus": -0.05,
+   "vol": 1.0
+  },
+  {
+   "quand": "m3",
+   "son": "woosh",
+   "plus": -0.05,
+   "vol": 0.8
+  },
+  {
+   "quand": "m3:aucun",
+   "son": "gros_choc",
+   "plus": -0.05,
+   "vol": 0.9
+  },
+  {
+   "quand": "m3.fin",
+   "son": "foule",
+   "plus": -0.05,
+   "vol": 0.7
+  },
+  {
+   "quand": "a12",
+   "son": "coeur",
+   "plus": -0.05,
+   "vol": 1.0
+  },
+  {
+   "quand": "a12:tournent",
+   "son": "fouet",
+   "plus": -0.05,
+   "vol": 0.6
+  },
+  {
+   "quand": "j4",
+   "son": "boom",
+   "plus": -0.05,
+   "vol": 1.0
+  },
+  {
+   "quand": "j4.fin",
+   "son": "boom",
+   "plus": -0.05,
+   "vol": 1.0
+  },
+  {
+   "quand": "j4.fin",
+   "son": "braam",
+   "plus": -0.05,
+   "vol": 0.8
+  }
+ ]
+}

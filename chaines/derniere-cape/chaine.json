@@ -326,6 +326,72 @@
    "trou": 0.22,
    "sid": 3,
    "debit": 4.6
+  },
+  "vif": {
+   "description": "Voix française de France, naturelle et vivante, avec du relief et un rythme irrégulier, comme une actrice ou un acteur de série. Voix inventée, qui n'imite personne. Timbre d'homme jeune, clair mais posé, jamais criard. Homme de vingt-deux ans, voix rapide, légère, sûr de lui, un sourire dans la voix.",
+   "modele": "Facile. Le temps que tu finisses ta phrase, moi j'ai déjà fait l'aller et le retour. Allez, suivez-moi, on y va.",
+   "debits": [
+    5.0,
+    6.4
+   ],
+   "trou": 0.22,
+   "sid": 4,
+   "debit": 5.4
+  },
+  "boussole": {
+   "description": "Voix française de France, naturelle et vivante, avec du relief et un rythme irrégulier, comme une actrice ou un acteur de série. Voix inventée, qui n'imite personne. Timbre d'homme adulte, chaleureux et grave. Homme de quarante-cinq ans, voix calme, un peu lente, honnête, il réfléchit en parlant.",
+   "modele": "Je sais toujours où je suis. Ça ne m'a jamais dit où aller. Alors je réponds franchement : là, je ne sais pas.",
+   "debits": [
+    4.5,
+    5.8
+   ],
+   "trou": 0.22,
+   "sid": 2,
+   "debit": 4.8
+  },
+  "fracas": {
+   "description": "Voix française de France, naturelle et vivante, avec du relief et un rythme irrégulier, comme une actrice ou un acteur de série. Voix inventée, qui n'imite personne. Timbre d'homme adulte, très grave, rocailleux, puissant. Homme de quarante ans, voix rugueuse, bourrue, il parle fort sans crier.",
+   "modele": "Moi, j'ai pas besoin de réfléchir longtemps. La pierre, je la casse avec ma voix. Alors écartez-vous, et regardez bien.",
+   "debits": [
+    4.5,
+    5.9
+   ],
+   "trou": 0.22,
+   "sid": 3,
+   "debit": 4.9
+  },
+  "miroir": {
+   "description": "Voix française de France, naturelle et vivante, avec du relief et un rythme irrégulier, comme une actrice ou un acteur de série. Voix inventée, qui n'imite personne. Timbre de femme adulte, médium grave, lisse et froid, jamais aigu. Femme de trente-cinq ans, voix précise, calme, tranchante, elle ne sourit pas.",
+   "modele": "J'ai regardé beaucoup de gens dans ma vie. Je prends ce qu'ils ont. Mais devant toi, je ne vois rien. Rien du tout.",
+   "debits": [
+    4.6,
+    5.9
+   ],
+   "trou": 0.22,
+   "sid": 2,
+   "debit": 4.9
+  },
+  "rumeur": {
+   "description": "Voix française de France, naturelle et vivante, avec du relief et un rythme irrégulier, comme une actrice ou un acteur de série. Voix inventée, qui n'imite personne. Timbre de femme jeune, médium, soufflé, jamais criard. Femme de vingt-huit ans, voix basse et joueuse, comme si elle racontait un secret.",
+   "modele": "Je connais tous les secrets de cette arène. Il suffit de poser la bonne question, tu ne crois pas ?",
+   "debits": [
+    4.7,
+    6.0
+   ],
+   "trou": 0.22,
+   "sid": 3,
+   "debit": 5.0
+  },
+  "garde": {
+   "description": "Voix française de France, naturelle et vivante, avec du relief et un rythme irrégulier, comme une actrice ou un acteur de série. Voix inventée, qui n'imite personne. Timbre d'homme adulte, grave, sec, neutre. Homme de cinquante ans, voix plate, militaire, sans émotion, il répond en peu de mots.",
+   "modele": "Non. Une seule question, c'est la règle. Je garde cette porte, et je ne dirai rien de plus.",
+   "debits": [
+    4.3,
+    5.8
+   ],
+   "trou": 0.22,
+   "sid": 4,
+   "debit": 4.7
   }
  }
 }
