@@ -1,0 +1,437 @@
+{
+ "id": "rv-h1e03-sac-de-firmin",
+ "numero": 3,
+ "titre": "Le sac de Firmin",
+ "date": "2027-01-02",
+ "couverture": 0.5,
+ "debut": 0.15,
+ "fin": 3.8,
+ "musique": {
+  "graine": 33,
+  "tempo": 104,
+  "tonique": "sol",
+  "instrument": "pizz",
+  "parties": [
+   {
+    "quand": "debut",
+    "ambiance": "suspense",
+    "plus": 0
+   },
+   {
+    "quand": "b1",
+    "ambiance": "mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "n1",
+    "ambiance": "groove",
+    "plus": -0.05
+   },
+   {
+    "quand": "c1",
+    "ambiance": "mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "choix",
+    "ambiance": "rebours",
+    "plus": 0
+   },
+   {
+    "quand": "o1",
+    "ambiance": "groove",
+    "plus": -0.05
+   },
+   {
+    "quand": "noir",
+    "ambiance": "silence",
+    "plus": -0.05
+   },
+   {
+    "quand": "e1",
+    "ambiance": "nuit",
+    "plus": -0.05
+   }
+  ]
+ },
+ "lignes": [
+  {
+   "id": "a1",
+   "dit": "On a trouvé l'argent volé dans le sac de Firmin.",
+   "pause": 0.8,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "s1",
+   "dit": "C'est lui, le voleur !",
+   "pause": 0.5,
+   "qui": "sacha",
+   "trou": 0.45,
+   "debit": 4.4
+  },
+  {
+   "id": "f1",
+   "dit": "Non ! Quelqu'un l'a mis là !",
+   "pause": 0.7,
+   "qui": "firmin",
+   "trou": 0.45,
+   "debit": 4.2
+  },
+  {
+   "id": "b1",
+   "dit": "Moi, je le crois. Mais il faut une preuve.",
+   "pause": 0.9,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "n1",
+   "dit": "Donnez-moi les billets. Je compte.",
+   "pause": 0.8,
+   "qui": "nadege",
+   "trou": 0.45,
+   "debit": 4.4
+  },
+  {
+   "id": "n2",
+   "dit": "Dix mille euros.",
+   "pause": 0.6,
+   "qui": "nadege",
+   "trou": 0.45,
+   "debit": 4.4
+  },
+  {
+   "id": "s2",
+   "dit": "Et le reste ?",
+   "pause": 0.4,
+   "qui": "sacha",
+   "trou": 0.45,
+   "debit": 4.4
+  },
+  {
+   "id": "n3",
+   "dit": "Il manque presque tout.",
+   "pause": 1.1,
+   "qui": "nadege",
+   "trou": 0.45,
+   "debit": 4.4
+  },
+  {
+   "id": "c1",
+   "dit": "Regarde l'étiquette. Il y a une heure.",
+   "pause": 1,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "n4",
+   "dit": "Ces billets sont sortis du coffre à dix-huit heures.",
+   "pause": 0.7,
+   "qui": "nadege",
+   "trou": 0.45,
+   "debit": 4.4
+  },
+  {
+   "id": "c2",
+   "dit": "À dix-huit heures… Firmin était où ?",
+   "pause": 0.1,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "choix",
+   "silence": 5
+  },
+  {
+   "id": "o1",
+   "dit": "Je sais ! Il était avec nous !",
+   "pause": 0.5,
+   "qui": "octave",
+   "trou": 0.45,
+   "debit": 4.4
+  },
+  {
+   "id": "o2",
+   "dit": "Dans le camion. Je note toujours l'heure.",
+   "pause": 0.7,
+   "qui": "octave",
+   "trou": 0.45,
+   "debit": 4.4
+  },
+  {
+   "id": "d1",
+   "dit": "Donc Firmin n'a pas pu voler l'argent.",
+   "pause": 0.9,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "f2",
+   "dit": "Ah ! Merci !",
+   "pause": 0.5,
+   "qui": "firmin",
+   "trou": 0.45,
+   "debit": 4.2
+  },
+  {
+   "id": "d2",
+   "dit": "Quelqu'un veut qu'on l'accuse.",
+   "pause": 0.9,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "s3",
+   "dit": "Pardon, Firmin.",
+   "pause": 0.4,
+   "qui": "sacha",
+   "trou": 0.45,
+   "debit": 4.4
+  },
+  {
+   "id": "f3",
+   "dit": "Ça va, petit.",
+   "pause": 0.3,
+   "qui": "firmin",
+   "trou": 0.45,
+   "debit": 4.2
+  },
+  {
+   "id": "noir",
+   "silence": 1.6
+  },
+  {
+   "id": "f4",
+   "dit": "Euh… Maud ? J'ai peur du noir.",
+   "pause": 0.5,
+   "qui": "firmin",
+   "trou": 0.45,
+   "debit": 4.2
+  },
+  {
+   "id": "e1",
+   "dit": "Chut. Écoute.",
+   "pause": 0.9,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "x1",
+   "dit": "Oui, Monsieur. Ils accusent Firmin.",
+   "pause": 0.9,
+   "qui": "victor",
+   "trou": 0.45,
+   "debit": 4.4,
+   "effet": "radio"
+  },
+  {
+   "id": "e2",
+   "dit": "Tu as entendu ?",
+   "pause": 0.6,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "e3",
+   "dit": "Le voleur… travaille pour quelqu'un.",
+   "pause": 0,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  }
+ ],
+ "bruitages": [
+  {
+   "quand": "debut",
+   "son": "braam",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "s1",
+   "son": "boing",
+   "vol": 0.4,
+   "plus": 0
+  },
+  {
+   "quand": "f1",
+   "son": "woosh",
+   "vol": 0.4,
+   "plus": 0
+  },
+  {
+   "quand": "n1",
+   "son": "tranche",
+   "vol": 0.6,
+   "plus": 0.4
+  },
+  {
+   "quand": "n2",
+   "son": "ding",
+   "vol": 0.6,
+   "plus": 0
+  },
+  {
+   "quand": "s2",
+   "son": "woosh",
+   "vol": 0.4,
+   "plus": 0
+  },
+  {
+   "quand": "n3",
+   "son": "rate",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "c1",
+   "son": "pop",
+   "vol": 0.7,
+   "plus": 0
+  },
+  {
+   "quand": "n4",
+   "son": "cloche",
+   "vol": 0.6,
+   "plus": 0.8
+  },
+  {
+   "quand": "choix",
+   "son": "tac",
+   "vol": 1,
+   "plus": 0.5
+  },
+  {
+   "quand": "choix",
+   "son": "tic",
+   "vol": 1,
+   "plus": 1.0
+  },
+  {
+   "quand": "choix",
+   "son": "tac",
+   "vol": 1,
+   "plus": 1.5
+  },
+  {
+   "quand": "choix",
+   "son": "tic",
+   "vol": 1,
+   "plus": 2.0
+  },
+  {
+   "quand": "choix",
+   "son": "tac",
+   "vol": 1,
+   "plus": 2.5
+  },
+  {
+   "quand": "choix",
+   "son": "tic",
+   "vol": 1,
+   "plus": 3.0
+  },
+  {
+   "quand": "choix",
+   "son": "tac",
+   "vol": 1,
+   "plus": 3.5
+  },
+  {
+   "quand": "choix",
+   "son": "tic",
+   "vol": 1,
+   "plus": 4.0
+  },
+  {
+   "quand": "choix",
+   "son": "tac",
+   "vol": 1,
+   "plus": 4.5
+  },
+  {
+   "quand": "o1",
+   "son": "juste",
+   "vol": 0.7,
+   "plus": 0
+  },
+  {
+   "quand": "o2",
+   "son": "tictour",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "d1",
+   "son": "tampon",
+   "vol": 0.8,
+   "plus": 0.4
+  },
+  {
+   "quand": "f2",
+   "son": "confettis",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "d2",
+   "son": "coeur",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "noir",
+   "son": "cliquetis",
+   "vol": 0.9,
+   "plus": 0.1
+  },
+  {
+   "quand": "noir",
+   "son": "poum",
+   "vol": 0.7,
+   "plus": 0.2
+  },
+  {
+   "quand": "f4",
+   "son": "boing",
+   "vol": 0.35,
+   "plus": 0
+  },
+  {
+   "quand": "x1",
+   "son": "bip",
+   "vol": 0.6,
+   "plus": -0.5
+  },
+  {
+   "quand": "e2",
+   "son": "coeur",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "e3.fin",
+   "son": "braam",
+   "vol": 0.9,
+   "plus": 0.45
+  }
+ ]
+}

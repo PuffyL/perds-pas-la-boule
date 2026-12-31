@@ -1,7 +1,7 @@
 import React from "react";
 
-import { L, Plan2, pop } from "../../../src/commun";
-import { Carton, Comete, Complice, Hall, R9, VISAGES } from ".";
+import { L, Plan2, Pose, pop } from "../../../src/commun";
+import { Carton, Comete, Complice, Hall, Kerbrat, Megaphone, R9, VISAGES } from ".";
 
 /* La Banque Comète (inventée) et les pièces communes aux épisodes du « Coffre vide ». */
 export type Nom = keyof typeof VISAGES;
@@ -17,7 +17,7 @@ export const Banque = ({ z = 1 }: { z?: number }) => <g><rect x={-500} y={-500} 
 export const Fiche: React.FC<{ s: number; qui: Nom; a: number; b: number; nom: string; role: string; parle?: number; toi: { x: number; y: number }; children?: React.ReactNode; bras?: object }> = ({ s, qui, a, b, nom, role, parle = 0, toi, bras, children }) => <Plan2 a={a} b={b} de={{ z: 1 }} vers={{ z: 1.07 }} dessus={<><Panneau txt={nom} c={R9.ruban} y={320} /><Panneau txt={role} c={R9.creme} y={470} /></>}><Hall s={s} enseigne={false} /><Complice qui={qui} s={s} x={540} y={1960} z={1.25} parle={parle} regard={toi} {...bras} />{children}</Plan2>;
 export const Table = ({ y = 1180 }) => <g><rect x={-300} y={y} width={1700} height={46} fill="#B5793F" /><rect x={-300} y={y + 46} width={1700} height={1200} fill="#6E431E" /><rect x={-300} y={y + 46} width={1700} height={26} fill="#000" opacity={0.25} /></g>;
 /** L'équipe sur deux rangs. `bouge` décale un personnage, `vers` change son regard. */
-export const Rang: React.FC<{ s: number; parle?: (q: string) => number; regard?: (q: Nom, i: number) => { x: number; y: number }; bouge?: (q: Nom) => number; y?: number }> = ({ s, parle, regard, bouge, y = 1290 }) => <g>{TOUS.map((q, i) => <Complice key={q} qui={q} s={s} x={145 + (i % 4) * 263 + (bouge?.(q) ?? 0)} y={y + (i > 3 ? 330 : 0)} z={0.56} parle={parle?.(q) ?? 0} regard={regard?.(q, i) ?? { x: 0, y: 0.15 }} />)}</g>;
+export const Rang: React.FC<{ s: number; parle?: (q: string) => number; regard?: (q: Nom, i: number) => { x: number; y: number }; bouge?: (q: Nom) => number; y?: number; sans?: Nom }> = ({ s, parle, regard, bouge, y = 1290, sans }) => <g>{TOUS.map((q, i) => q === sans ? null : <Complice key={q} qui={q} s={s} x={145 + (i % 4) * 263 + (bouge?.(q) ?? 0)} y={y + (i > 3 ? 330 : 0)} z={0.56} parle={parle?.(q) ?? 0} regard={regard?.(q, i) ?? { x: 0, y: 0.15 }} />)}</g>;
 /** Un sac de sport posé en (x, y). `ouvre` de 0 à 1 ; les enfants dépassent du sac. */
 export const Sac: React.FC<{ x: number; y: number; z?: number; ouvre?: number; c?: string; rot?: number; children?: React.ReactNode }> = ({ x, y, z = 1, ouvre = 0, c = "#5B4B8A", rot = 0, children }) => <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${z})`}><ellipse cy={8} rx={250} ry={26} fill="#000" opacity={0.3} /><path d="M-120 -210 Q0 -370 120 -210" stroke={R9.encre} strokeWidth={24} fill="none" />{ouvre > 0 && <><ellipse cy={-212} rx={200} ry={20 + 34 * ouvre} fill="#120D1E" />{children}</>}<path d={`M-240 -190 Q-240 -215 -205 -215 ${ouvre > 0 ? `Q0 ${-215 + 80 * ouvre} 205 -215` : "H205"} Q240 -215 240 -190 V-30 Q240 0 205 0 H-205 Q-240 0 -240 -30 Z`} fill={c} /><path d="M-240 -70 H240 V-30 Q240 0 205 0 H-205 Q-240 0 -240 -30 Z" fill="#000" opacity={0.18} /><rect x={-60} y={-130} width={120} height={64} rx={10} fill={R9.creme} opacity={0.85} /></g>;
 /** Une liasse de billets de la banque. */
@@ -26,3 +26,9 @@ export const Liasse: React.FC<{ x: number; y: number; z?: number; rot?: number }
 export const Compteur: React.FC<{ s: number; a: number; b: number; txt: string; rouge?: boolean }> = ({ s, a, b, txt, rouge }) => s < a || s > b ? null : <div style={{ position: "absolute", top: 140, left: 0, width: L, textAlign: "center", fontFamily: "Rubik", fontWeight: 800, fontSize: 44 }}><span style={{ background: rouge ? R9.rouge : R9.encre, color: R9.creme, padding: "10px 24px", borderRadius: 10 }}>{txt}</span></div>;
 /** Le carton de Firmin, en gros, pour l'image de fin. */
 export const Carton9 = ({ s }: { s: number }) => <g transform="translate(540 880) scale(1.8)"><Carton qui="firmin" s={s} regard={{ x: Math.sin(s * 3), y: 0 }} /></g>;
+/** Un plan avec une seule personne de l'équipe, et un titre en haut. */
+export const Un: React.FC<Pose & { qui: Nom; a: number; b: number; titre?: string; c?: string; fond?: React.ReactNode; children?: React.ReactNode }> = ({ qui, a, b, titre, c = R9.ruban, fond, children, ...p }) => <Plan2 a={a} b={b} de={{ z: 1 }} vers={{ z: 1.07 }} dessus={titre ? <Panneau txt={titre} c={c} /> : undefined}><Hall s={p.s} enseigne={false} />{fond}<Complice qui={qui} x={540} y={1890} z={1.28} regard={{ x: 0, y: 0.15 }} {...p} />{children}</Plan2>;
+/** Deux personnes qui se regardent. */
+export const Deux: React.FC<{ s: number; a: number; b: number; g: Nom; d: Nom; parle: (q: string) => number; titre?: string; c?: string; fond?: React.ReactNode }> = ({ s, a, b, g, d, parle, titre, c = R9.creme, fond }) => <Plan2 a={a} b={b} de={{ z: 1 }} vers={{ z: 1.07 }} dessus={titre ? <Panneau txt={titre} c={c} /> : undefined}><Hall s={s} enseigne={false} />{fond}<Complice qui={g} s={s} x={290} y={1880} z={1.06} parle={parle(g)} regard={{ x: 0.9, y: 0 }} /><Complice qui={d} s={s} x={800} y={1880} z={1.06} parle={parle(d)} regard={{ x: -0.9, y: 0 }} /></Plan2>;
+/** La commissaire, dehors, la nuit. */
+export const Police: React.FC<{ s: number; a: number; b: number; parle: number; titre?: string; c?: string }> = ({ s, a, b, parle, titre, c = "#9DB4FF" }) => <Plan2 a={a} b={b} de={{ z: 1 }} vers={{ z: 1.07 }} dessus={titre ? <Panneau txt={titre} c={c} /> : undefined}><Nuit s={s} /><Kerbrat s={s} x={430} y={1800} z={1.2} moue="blase" parle={parle} regard={{ x: 0.5, y: -0.2 }} md={[190, -640]} objetD={Megaphone} /></Plan2>;
