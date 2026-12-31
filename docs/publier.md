@@ -27,3 +27,12 @@ Les comptes qui ne sont pas dans Buffer passent par Zernio et Meta : `docs/publi
 **7. Les commentaires.** On n'y répond pas depuis Buffer. Pour préparer des brouillons, les lire avec `scrapecreators/tiktok/video-comments` et `scrapecreators/instagram/post-comments`.
 
 Rien d'autre dans Buffer : aucun autre compte, aucune retouche d'une publication en ligne, aucune offre payante.
+
+## La story qui annonce la vidéo (Instagram seulement)
+
+Une fois la vidéo en ligne sur Instagram, une story l'annonce. Elle ne compte jamais dans la réussite du passage : en échec, on le note et on continue, sans nouvel essai.
+1. `node moteur/story.mjs <couverture> <story.jpg>`, avec la couverture de la vidéo publiée.
+2. Dans Buffer, `list_posts` du compte Instagram : si une story est déjà partie depuis moins d'une heure, s'arrêter là.
+3. `upload_asset` de l'image, puis un `create_post` : `schedulingType: "automatic"`, `mode: "shareNow"`, `assets: [{image: {id}}]`, `metadata: {instagram: {type: "story", shouldShareToFeed: false, isAiGenerated: true}}`.
+
+Par Meta, le workflow s'en charge : `docs/publier-zernio-meta.md`. TikTok n'accepte pas de story par ce chemin.
