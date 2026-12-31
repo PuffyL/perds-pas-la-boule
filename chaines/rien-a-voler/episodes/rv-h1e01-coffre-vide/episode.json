@@ -1,0 +1,583 @@
+{
+ "id": "rv-h1e01-coffre-vide",
+ "numero": 1,
+ "titre": "Le coffre vide",
+ "date": "2027-01-01",
+ "couverture": 0.5,
+ "debut": 0.15,
+ "fin": 4.0,
+ "musique": {
+  "graine": 23,
+  "tempo": 104,
+  "tonique": "re",
+  "instrument": "pizz",
+  "parties": [
+   {
+    "quand": "debut",
+    "ambiance": "suspense",
+    "plus": 0
+   },
+   {
+    "quand": "c1",
+    "ambiance": "groove",
+    "plus": -0.05
+   },
+   {
+    "quand": "t1",
+    "ambiance": "rebours",
+    "plus": 0
+   },
+   {
+    "quand": "ouv",
+    "ambiance": "mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "vide",
+    "ambiance": "silence",
+    "plus": -0.05
+   },
+   {
+    "quand": "m2",
+    "ambiance": "mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "al",
+    "ambiance": "suspense",
+    "plus": -0.05
+   },
+   {
+    "quand": "r2",
+    "ambiance": "silence",
+    "plus": -0.05
+   },
+   {
+    "quand": "r3",
+    "ambiance": "suspense",
+    "plus": -0.05
+   },
+   {
+    "quand": "z1",
+    "ambiance": "mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "z3",
+    "ambiance": "nuit",
+    "plus": -0.05
+   }
+  ]
+ },
+ "lignes": [
+  {
+   "id": "a1",
+   "dit": "Ce soir… on braque une banque.",
+   "pause": 0.4,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "a2",
+   "dit": "Dans son coffre… il y a cent millions d'euros.",
+   "pause": 0.7,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "c1",
+   "dit": "Moi, c'est Maud. Le cerveau.",
+   "pause": 0.5,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "c2",
+   "dit": "Dans mon équipe, on est huit.",
+   "pause": 1.0,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "c3",
+   "dit": "Firmin, la force.",
+   "pause": 0.5,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "c4",
+   "dit": "Octave, les serrures.",
+   "pause": 0.5,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "c5",
+   "dit": "Sacha, le chauffeur.",
+   "pause": 0.6,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "c6",
+   "dit": "Et le neuvième, c'est toi.",
+   "pause": 0.5,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "c7",
+   "dit": "Tiens, mets ton carton.",
+   "pause": 0.8,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "p1",
+   "dit": "Le plan. Un, on entre.",
+   "pause": 0.7,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "p2",
+   "dit": "Deux, on ouvre le coffre.",
+   "pause": 0.9,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "p3",
+   "dit": "Trois, on file avec l'argent.",
+   "pause": 0.8,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "t1",
+   "dit": "On a cinq minutes.",
+   "pause": 0.5,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "t2",
+   "dit": "Après… la police arrive.",
+   "pause": 0.6,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "o1",
+   "dit": "Silence. J'écoute.",
+   "pause": 1.1,
+   "qui": "octave",
+   "trou": 0.45,
+   "debit": 4.4
+  },
+  {
+   "id": "o2",
+   "dit": "Un… Deux… Trois…",
+   "pause": 0.5,
+   "qui": "octave",
+   "trou": 0.7,
+   "debit": 4.4
+  },
+  {
+   "id": "o3",
+   "dit": "C'est ouvert !",
+   "pause": 0.4,
+   "qui": "octave",
+   "trou": 0.45,
+   "debit": 4.4
+  },
+  {
+   "id": "ouv",
+   "silence": 1.7
+  },
+  {
+   "id": "vide",
+   "silence": 1.5
+  },
+  {
+   "id": "s1",
+   "dit": "Euh… il est où, l'argent ?",
+   "pause": 0.6,
+   "qui": "sacha",
+   "trou": 0.45,
+   "debit": 4.4
+  },
+  {
+   "id": "m1",
+   "dit": "Le coffre est vide.",
+   "pause": 0.8,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "m2",
+   "dit": "Quelqu'un est passé… avant nous.",
+   "pause": 0.7,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "al",
+   "silence": 1.6
+  },
+  {
+   "id": "e1",
+   "dit": "On est coincés.",
+   "pause": 0.8,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "r1",
+   "dit": "Police ! Rendez les cent millions !",
+   "pause": 0.5,
+   "qui": "kerbrat",
+   "trou": 0.45,
+   "debit": 4.4,
+   "effet": "radio"
+  },
+  {
+   "id": "r2",
+   "dit": "Mais… on n'a rien !",
+   "pause": 0.9,
+   "qui": "firmin",
+   "trou": 0.45,
+   "debit": 4.2
+  },
+  {
+   "id": "r3",
+   "dit": "Sans l'argent, personne ne sort.",
+   "pause": 0.7,
+   "qui": "kerbrat",
+   "trou": 0.45,
+   "debit": 4.4,
+   "effet": "radio"
+  },
+  {
+   "id": "z1",
+   "dit": "Attends… Regarde, au fond du coffre.",
+   "pause": 0.7,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  },
+  {
+   "id": "z2",
+   "dit": "Un carton. Comme les nôtres.",
+   "pause": 0.8,
+   "qui": "firmin",
+   "trou": 0.45,
+   "debit": 4.2
+  },
+  {
+   "id": "z3",
+   "dit": "Alors, le voleur… c'est l'un de nous.",
+   "pause": 0,
+   "qui": "maud",
+   "trou": 0.45,
+   "debit": 4.4,
+   "graine": 10
+  }
+ ],
+ "bruitages": [
+  {
+   "quand": "debut",
+   "son": "braam",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "a2",
+   "son": "confettis",
+   "vol": 0.8,
+   "plus": 0.1
+  },
+  {
+   "quand": "c1",
+   "son": "woosh",
+   "vol": 0.4,
+   "plus": 0
+  },
+  {
+   "quand": "c2",
+   "son": "pop",
+   "vol": 0.7,
+   "plus": 0.1
+  },
+  {
+   "quand": "c2",
+   "son": "pop",
+   "vol": 0.7,
+   "plus": 0.25
+  },
+  {
+   "quand": "c2",
+   "son": "pop",
+   "vol": 0.7,
+   "plus": 0.4
+  },
+  {
+   "quand": "c2",
+   "son": "pop",
+   "vol": 0.7,
+   "plus": 0.5499999999999999
+  },
+  {
+   "quand": "c2",
+   "son": "pop",
+   "vol": 0.7,
+   "plus": 0.7
+  },
+  {
+   "quand": "c2",
+   "son": "pop",
+   "vol": 0.7,
+   "plus": 0.85
+  },
+  {
+   "quand": "c2",
+   "son": "pop",
+   "vol": 0.7,
+   "plus": 0.9999999999999999
+  },
+  {
+   "quand": "c2",
+   "son": "pop",
+   "vol": 0.7,
+   "plus": 1.1500000000000001
+  },
+  {
+   "quand": "c3",
+   "son": "poum",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "c4",
+   "son": "cliquetis",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "c5",
+   "son": "roule",
+   "vol": 0.7,
+   "plus": 0
+  },
+  {
+   "quand": "c6",
+   "son": "tampon",
+   "vol": 0.9,
+   "plus": 0.5
+  },
+  {
+   "quand": "c7",
+   "son": "poum",
+   "vol": 1,
+   "plus": 0.5
+  },
+  {
+   "quand": "p1",
+   "son": "woosh",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "p2",
+   "son": "trappe",
+   "vol": 0.8,
+   "plus": 0.4
+  },
+  {
+   "quand": "p3",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": 0
+  },
+  {
+   "quand": "t1",
+   "son": "tic",
+   "vol": 1,
+   "plus": 0.5
+  },
+  {
+   "quand": "t1",
+   "son": "tac",
+   "vol": 1,
+   "plus": 0.9
+  },
+  {
+   "quand": "t2",
+   "son": "alerte",
+   "vol": 0.4,
+   "plus": 0
+  },
+  {
+   "quand": "o1",
+   "son": "cliquetis",
+   "vol": 0.6,
+   "plus": 1.6
+  },
+  {
+   "quand": "o2",
+   "son": "ding",
+   "vol": 0.7,
+   "plus": 0.05
+  },
+  {
+   "quand": "o2",
+   "son": "ding",
+   "vol": 0.7,
+   "plus": 0.55
+  },
+  {
+   "quand": "o2",
+   "son": "ding",
+   "vol": 0.8,
+   "plus": 1.05
+  },
+  {
+   "quand": "o3",
+   "son": "poum",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "ouv",
+   "son": "tole",
+   "vol": 0.6,
+   "plus": 0.3
+  },
+  {
+   "quand": "ouv",
+   "son": "monte",
+   "vol": 0.6,
+   "plus": 0
+  },
+  {
+   "quand": "vide",
+   "son": "goutte",
+   "vol": 0.9,
+   "plus": 0.7
+  },
+  {
+   "quand": "s1",
+   "son": "boing",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "m1",
+   "son": "rate",
+   "vol": 0.6,
+   "plus": 0.5
+  },
+  {
+   "quand": "m2",
+   "son": "woosh",
+   "vol": 0.4,
+   "plus": 0
+  },
+  {
+   "quand": "al",
+   "son": "alarme",
+   "vol": 1,
+   "plus": 0
+  },
+  {
+   "quand": "al",
+   "son": "alarme",
+   "vol": 0.8,
+   "plus": 0.8
+  },
+  {
+   "quand": "e1",
+   "son": "tole",
+   "vol": 1,
+   "plus": 0.3
+  },
+  {
+   "quand": "r1",
+   "son": "braam",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "r2",
+   "son": "woosh",
+   "vol": 0.4,
+   "plus": 0
+  },
+  {
+   "quand": "z1",
+   "son": "frisson",
+   "vol": 0.8,
+   "plus": 0
+  },
+  {
+   "quand": "z2",
+   "son": "poum",
+   "vol": 0.7,
+   "plus": 0
+  },
+  {
+   "quand": "z3",
+   "son": "coeur",
+   "vol": 0.9,
+   "plus": 0
+  },
+  {
+   "quand": "z3",
+   "son": "coeur",
+   "vol": 0.9,
+   "plus": 1
+  },
+  {
+   "quand": "z3.fin",
+   "son": "braam",
+   "vol": 0.9,
+   "plus": 0.9
+  }
+ ]
+}
