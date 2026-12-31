@@ -16,6 +16,8 @@ class Faux(BaseHTTPRequestHandler):
 
     def do_GET(self):
         e, p = self.server.etat, self.path.split("?")[0]
+        if p.endswith(".jpg"): return self.rendre(200, b"image")
+        if p == "/m/I1/stories": return self.rendre(200, {"data": e["stories"]})
         if p.endswith(".mp4"): return self.rendre(200, e["film"])
         if self.headers["Authorization"] != "Bearer cle": return self.rendre(401, {"error": {"code": "invalid_credentials", "message": "clé refusée"}})
         if p == "/z/accounts": return self.rendre(200, {"data": [{"id": "T1", "username": "lesixiemedetail", "status": "connected"}]})
@@ -34,6 +36,7 @@ class Faux(BaseHTTPRequestHandler):
         e["envois"].append((p, corps))
         if p == "/z/posts/validations": return self.rendre(200, {"valid": True, "issues": []})
         if p == "/z/posts": return self.rendre(202, {"id": "P1"})
+        if p == "/m/I1/media" and corps["media_type"] == "STORIES" and e["refus_story"]: return self.rendre(400, {"error": {"code": 9, "message": "story refusée"}})
         if p == "/m/I1/media": return self.rendre(200, {"id": "B1"})
         if p == "/m/I1/media_publish":
             if e["perdu"]:
@@ -50,7 +53,7 @@ def corps_legende(e):
 class Essais(unittest.TestCase):
     def setUp(self):
         self.s = HTTPServer(("127.0.0.1", 0), Faux)
-        self.e = self.s.etat = {"film": FILM, "posts": [], "medias": [], "fin": "published", "boite": "FINISHED", "perdu": False, "envois": []}
+        self.e = self.s.etat = {"film": FILM, "posts": [], "medias": [], "stories": [], "refus_story": False, "fin": "published", "boite": "FINISHED", "perdu": False, "envois": []}
         threading.Thread(target=self.s.serve_forever, daemon=True).start()
         base = f"http://127.0.0.1:{self.s.server_port}"
         publier.ZERNIO, publier.META, publier.VIDEOS, publier.PAUSE, publier.ESSAIS = base + "/z", base + "/m", base + "/", 0, 3
@@ -114,6 +117,41 @@ class Essais(unittest.TestCase):
         self.assertIn("absent", self.aller(TIKTOK="autre")[0]["tiktok"]["raison"])
         r = self.aller(ZERNIO_API_KEY="faux")[0]
         self.assertIn("401", r["tiktok"]["raison"]); self.assertNotIn("faux", json.dumps(r))
+
+    def avec_story(self, **k):
+        return self.aller(TIKTOK="", STORY=publier.VIDEOS + "a-publier/sd-h1e01.jpg", STORY_SHA256=hashlib.sha256(b"image").hexdigest(), **k)
+
+    def stories(self): return [c for p, c in self.e["envois"] if p == "/m/I1/media" and c["media_type"] == "STORIES"]
+
+    def test_story_apres_la_video(self):
+        r, bon = self.avec_story()
+        self.assertTrue(bon, r); self.assertEqual(r["story"]["statut"], "en-ligne")
+        self.assertEqual(self.partis(), ["/m/I1/media_publish"] * 2)
+        self.assertTrue(self.stories()[0]["is_ai_generated"]); self.assertTrue(self.stories()[0]["image_url"].endswith(".jpg"))
+
+    def test_sans_image_pas_de_story(self):
+        r, _ = self.aller(); self.assertNotIn("story", r); self.assertEqual(self.stories(), [])
+
+    def test_verifier_ne_publie_pas_la_story(self):
+        r, bon = self.avec_story(MODE="verifier")
+        self.assertTrue(bon, r); self.assertEqual(r["story"]["statut"], "verifie"); self.assertEqual(self.e["envois"], [])
+
+    def test_story_pas_en_double(self):
+        self.e["stories"] = [{"id": "S1", "timestamp": MAINTENANT}]
+        r, _ = self.avec_story(); self.assertTrue(r["story"]["deja"]); self.assertEqual(self.stories(), [])
+
+    def test_ancienne_story_n_empeche_pas(self):
+        self.e["stories"] = [{"id": "S0", "timestamp": (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%S+0000")}]
+        self.assertNotIn("deja", self.avec_story()[0]["story"])
+
+    def test_story_refusee_la_video_reste_reussie(self):
+        self.e["refus_story"] = True
+        r, bon = self.avec_story()
+        self.assertTrue(bon); self.assertEqual((r["instagram"]["statut"], r["story"]["statut"]), ("en-ligne", "echec"))
+
+    def test_video_en_echec_pas_de_story(self):
+        self.e["boite"] = "ERROR"
+        r, bon = self.avec_story(); self.assertFalse(bon); self.assertNotIn("story", r); self.assertEqual(self.stories(), [])
 
     def test_adresse_etrangere(self):
         self.assertFalse(self.aller(VIDEO="https://ailleurs.example/a.mp4")[1])
