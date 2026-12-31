@@ -1,0 +1,407 @@
+{
+ "id": "sd-e03-vitrine-brisee",
+ "numero": 3,
+ "titre": "La vitrine brisée",
+ "date": "2027-01-02",
+ "couverture": 1.0,
+ "debut": 0.05,
+ "fin": 2.4,
+ "musique": {
+  "graine": 10,
+  "tempo": 104,
+  "tonique": "re",
+  "instrument": "boite",
+  "parties": [
+   {
+    "quand": "debut",
+    "ambiance": "mystere"
+   },
+   {
+    "quand": "rappel",
+    "ambiance": "suspense"
+   },
+   {
+    "quand": "d1",
+    "ambiance": "suspense"
+   },
+   {
+    "quand": "toi",
+    "ambiance": "silence"
+   },
+   {
+    "quand": "rebours",
+    "ambiance": "rebours"
+   },
+   {
+    "quand": "r1",
+    "ambiance": "revelation"
+   },
+   {
+    "quand": "r5",
+    "ambiance": "suspense"
+   },
+   {
+    "quand": "r11",
+    "ambiance": "nuit"
+   }
+  ]
+ },
+ "lignes": [
+  {
+   "id": "accroche",
+   "dit": "Quelqu'un a cassé cette vitrine. Mais pas pour l'ouvrir.",
+   "pause": 0.16,
+   "qui": "gabriel"
+  },
+  {
+   "id": "rappel",
+   "dit": "Un métronome volé, six suspects, et une nuit pour trouver.",
+   "pause": 0.2,
+   "qui": "gabriel"
+  },
+  {
+   "id": "a1",
+   "dit": "Il a frappé la vitre et il a tout pris !",
+   "pause": 0.2,
+   "qui": "hector"
+  },
+  {
+   "id": "a2",
+   "dit": "C'est clair, non ? Un coup, et il se sert.",
+   "pause": 0.2,
+   "qui": "ines"
+  },
+  {
+   "id": "d1",
+   "dit": "Presque. Un : la vitre est en mille morceaux.",
+   "pause": 0.1,
+   "qui": "gabriel"
+  },
+  {
+   "id": "d2",
+   "dit": "Deux : un tisonnier est posé à côté.",
+   "pause": 0.1,
+   "qui": "gabriel"
+  },
+  {
+   "id": "d3",
+   "dit": "Trois : le métronome a disparu.",
+   "pause": 0.1,
+   "qui": "gabriel"
+  },
+  {
+   "id": "d4",
+   "dit": "Quatre : le tapis est couvert d'éclats.",
+   "pause": 0.1,
+   "qui": "gabriel"
+  },
+  {
+   "id": "d5",
+   "dit": "Cinq : la serrure n'a pas une rayure.",
+   "pause": 0.1,
+   "qui": "gabriel"
+  },
+  {
+   "id": "toi",
+   "dit": "Je t'en ai donné cinq. Le sixième est devant toi.",
+   "pause": 0.2,
+   "qui": "gabriel"
+  },
+  {
+   "id": "rebours",
+   "silence": 5.0
+  },
+  {
+   "id": "r1",
+   "dit": "Le velours, dans la vitrine. Il n'y a pas un seul éclat dessus.",
+   "pause": 0.16,
+   "qui": "gabriel"
+  },
+  {
+   "id": "r2",
+   "dit": "Quand tu frappes une vitre, le verre part surtout de l'autre côté.",
+   "pause": 0.16,
+   "qui": "gabriel"
+  },
+  {
+   "id": "r3",
+   "dit": "Ici, tout est dehors. Le coup est venu de l'intérieur.",
+   "pause": 0.2,
+   "qui": "gabriel"
+  },
+  {
+   "id": "r4",
+   "dit": "Il aurait fallu que la porte soit déjà ouverte.",
+   "pause": 0.2,
+   "qui": "ines"
+  },
+  {
+   "id": "r5",
+   "dit": "Exactement. Avec une clé.",
+   "pause": 0.16,
+   "qui": "gabriel"
+  },
+  {
+   "id": "r6",
+   "dit": "On ne casse pas une porte qu'on vient d'ouvrir. Sauf pour mentir.",
+   "pause": 0.2,
+   "qui": "gabriel"
+  },
+  {
+   "id": "r7",
+   "dit": "Monsieur Sauvageot, qui a la clé ?",
+   "pause": 0.2,
+   "qui": "ines"
+  },
+  {
+   "id": "r8",
+   "dit": "Moi ! Enfin... On me l'a arrachée dans le noir !",
+   "pause": 0.2,
+   "qui": "hector"
+  },
+  {
+   "id": "r9",
+   "dit": "Et il en existe d'autres ?",
+   "pause": 0.2,
+   "qui": "ines"
+  },
+  {
+   "id": "r10",
+   "dit": "Une seule. Un double. Accroché chez Basile.",
+   "pause": 0.2,
+   "qui": "hector"
+  },
+  {
+   "id": "r11",
+   "dit": "J'en viens, Gabriel. Le crochet est vide.",
+   "pause": 0.2,
+   "qui": "ines"
+  }
+ ],
+ "bruitages": [
+  {
+   "quand": "debut",
+   "son": "vent",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "debut",
+   "son": "boom",
+   "vol": 0.6,
+   "plus": 0
+  },
+  {
+   "quand": "rappel",
+   "son": "woosh",
+   "vol": 0.7,
+   "plus": -0.1
+  },
+  {
+   "quand": "a1",
+   "son": "woosh",
+   "vol": 0.55,
+   "plus": -0.1
+  },
+  {
+   "quand": "a2",
+   "son": "woosh",
+   "vol": 0.55,
+   "plus": -0.1
+  },
+  {
+   "quand": "d1",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": -0.1
+  },
+  {
+   "quand": "d1",
+   "son": "pop",
+   "vol": 0.8,
+   "plus": 0.12
+  },
+  {
+   "quand": "d1",
+   "son": "ding",
+   "vol": 0.45,
+   "plus": 0.16
+  },
+  {
+   "quand": "d2",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": -0.1
+  },
+  {
+   "quand": "d2",
+   "son": "pop",
+   "vol": 0.8,
+   "plus": 0.12
+  },
+  {
+   "quand": "d2",
+   "son": "ding",
+   "vol": 0.45,
+   "plus": 0.16
+  },
+  {
+   "quand": "d3",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": -0.1
+  },
+  {
+   "quand": "d3",
+   "son": "pop",
+   "vol": 0.8,
+   "plus": 0.12
+  },
+  {
+   "quand": "d3",
+   "son": "ding",
+   "vol": 0.45,
+   "plus": 0.16
+  },
+  {
+   "quand": "d4",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": -0.1
+  },
+  {
+   "quand": "d4",
+   "son": "pop",
+   "vol": 0.8,
+   "plus": 0.12
+  },
+  {
+   "quand": "d4",
+   "son": "ding",
+   "vol": 0.45,
+   "plus": 0.16
+  },
+  {
+   "quand": "d5",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": -0.1
+  },
+  {
+   "quand": "d5",
+   "son": "pop",
+   "vol": 0.8,
+   "plus": 0.12
+  },
+  {
+   "quand": "d5",
+   "son": "ding",
+   "vol": 0.45,
+   "plus": 0.16
+  },
+  {
+   "quand": "r1",
+   "son": "woosh",
+   "vol": 0.55,
+   "plus": -0.1
+  },
+  {
+   "quand": "r4",
+   "son": "woosh",
+   "vol": 0.55,
+   "plus": -0.1
+  },
+  {
+   "quand": "r5",
+   "son": "woosh",
+   "vol": 0.55,
+   "plus": -0.1
+  },
+  {
+   "quand": "r7",
+   "son": "woosh",
+   "vol": 0.55,
+   "plus": -0.1
+  },
+  {
+   "quand": "r8",
+   "son": "woosh",
+   "vol": 0.55,
+   "plus": -0.1
+  },
+  {
+   "quand": "r9",
+   "son": "woosh",
+   "vol": 0.55,
+   "plus": -0.1
+  },
+  {
+   "quand": "r10",
+   "son": "woosh",
+   "vol": 0.55,
+   "plus": -0.1
+  },
+  {
+   "quand": "r11",
+   "son": "woosh",
+   "vol": 0.55,
+   "plus": -0.1
+  },
+  {
+   "quand": "toi",
+   "son": "woosh",
+   "vol": 0.6,
+   "plus": -0.1
+  },
+  {
+   "quand": "toi:cinq",
+   "son": "tampon",
+   "vol": 0.6,
+   "plus": 0
+  },
+  {
+   "quand": "toi:sixième",
+   "son": "braam",
+   "vol": 0.6,
+   "plus": 0
+  },
+  {
+   "quand": "rebours",
+   "son": "coeur",
+   "vol": 0.6,
+   "plus": 0,
+   "fois": 5,
+   "ecart": 1.0
+  },
+  {
+   "quand": "rebours",
+   "son": "tictour",
+   "vol": 0.5,
+   "plus": 0
+  },
+  {
+   "quand": "r1",
+   "son": "boom",
+   "vol": 0.8,
+   "plus": -0.05
+  },
+  {
+   "quand": "r1",
+   "son": "ding",
+   "vol": 0.9,
+   "plus": 0.05
+  },
+  {
+   "quand": "r11.fin",
+   "son": "boom",
+   "vol": 0.9,
+   "plus": 0.1
+  },
+  {
+   "quand": "r11.fin",
+   "son": "braam",
+   "vol": 0.7,
+   "plus": 0.12
+  }
+ ]
+}
