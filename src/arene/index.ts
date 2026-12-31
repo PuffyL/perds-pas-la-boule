@@ -5,3 +5,4 @@ export * from "./Objets";
 export * from "./Commun";
 export * from "./Route";
 export * from "./Maison";
+export * from "./Comptoir";

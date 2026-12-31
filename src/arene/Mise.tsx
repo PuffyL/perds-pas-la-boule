@@ -94,8 +94,8 @@ export const Karaoke: React.FC<{ y?: number; taille?: number; roles?: Record<str
   return (
     <div style={{ position: "absolute", left: 0, width: L, top: yParLigne[l] ?? y, transform: `translateY(-50%) scale(${0.78 + 0.22 * e}) rotate(${(i % 2 ? 1 : -1) * 0.8}deg)`, textAlign: "center", whiteSpace: "nowrap", lineHeight: 1.12, fontFamily: "Anton", fontSize: t, textTransform: "uppercase", letterSpacing: "0.012em" }}>
       {g.mots.map((m, k) => {
-        const passe = s >= m.d - 0.05, actif = passe && (k === g.mots.length - 1 || s < g.mots[k + 1].d - 0.05), fort = forts[nu(m.txt)], z = actif ? 1 + 0.16 * Math.pow(1 - prog(s, m.d - 0.05, m.d + 0.16), 2) : 1;
-        return <span key={k} style={{ display: "inline-block", margin: `0 ${t * 0.13}px`, transform: `scale(${z})`, color: fort && passe ? fort : actif ? vif : "#fff", ...ombreTexte(t) }}>{m.txt}</span>;
+        const passe = s >= m.d - 0.05, actif = passe && (k === g.mots.length - 1 || s < g.mots[k + 1].d - 0.05), fort = forts[nu(m.txt)], z = actif ? 1 + 0.16 * Math.min(1, 4 / m.txt.length) * Math.pow(1 - prog(s, m.d - 0.05, m.d + 0.16), 2) : 1; // un mot long grossit moins, sinon il mange l'espace
+        return <span key={k} style={{ display: "inline-block", margin: `0 ${t * 0.16}px`, transform: `scale(${z})`, color: fort && passe ? fort : actif ? vif : "#fff", ...ombreTexte(t) }}>{m.txt}</span>;
       })}
     </div>
   );

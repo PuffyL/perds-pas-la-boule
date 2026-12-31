@@ -38,6 +38,14 @@
     "date": "2026-12-31",
     "titre": "Trois boutons, une lampe",
     "genre": "serie",
-    "question": "Trois boutons ici, une vieille ampoule à côté, un seul voyage : lequel l'allume ?"
+    "question": "Trois boutons ici, une vieille ampoule à côté, un seul voyage : lequel l'allume ?",
+    "fait": "Il allume le premier dix minutes, l'éteint, allume le deuxième et va voir. Allumée : le deuxième. Éteinte et chaude : le premier. Éteinte et froide : le troisième."
+  },
+  {
+    "id": "e05-piece-bouteille",
+    "date": "2027-01-01",
+    "titre": "La pièce dans la bouteille",
+    "genre": "serie",
+    "question": "Une pièce est enfermée dans une bouteille : fais-la sortir, sans casser la bouteille et sans retirer le bouchon."
   }
 ]

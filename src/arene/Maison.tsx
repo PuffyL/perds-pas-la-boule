@@ -28,12 +28,12 @@ export const Ampoule: React.FC<{ x: number; y: number; z?: number; s?: number; a
   </g>
 );
 
-/** Une porte pleine. (x, y) : le bas, au milieu. `ouverte` : de 0 à 1. */
-export const Porte: React.FC<{ x: number; y: number; z?: number; ouverte?: number; c?: string; lumiere?: number }> = ({ x, y, z = 1, ouverte = 0, c = "#8A5A34", lumiere = 0 }) => {
+/** Une porte pleine. (x, y) : le bas, au milieu. `ouverte` : de 0 à 1. `pousse` : elle s'ouvre vers le fond, quand on la pousse. */
+export const Porte: React.FC<{ x: number; y: number; z?: number; ouverte?: number; c?: string; lumiere?: number; pousse?: boolean }> = ({ x, y, z = 1, ouverte = 0, c = "#8A5A34", lumiere = 0, pousse = false }) => {
   const l = melange(300, 70, ouverte);
   return (
     <g transform={`translate(${x} ${y}) scale(${z})`} strokeLinejoin="round"><rect x={-176} y={-640} width={352} height={644} fill="#D8B98A" stroke={A.encre} strokeWidth={T} /><rect x={-150} y={-614} width={300} height={614} fill={lumiere > 0 ? "#FFE98A" : "#0A0818"} stroke={A.encre} strokeWidth={9} />
-      <path d={`M-150 -614 L${-150 + l} ${-614 + 40 * ouverte} V${40 * ouverte} L-150 0 Z`} fill={c} stroke={A.encre} strokeWidth={T} />{ouverte < 0.5 && <><rect x={-114} y={-570} width={l - 72} height={216} rx={8} fill="none" stroke="#5E3B1F" strokeWidth={10} /><rect x={-114} y={-300} width={l - 72} height={240} rx={8} fill="none" stroke="#5E3B1F" strokeWidth={10} /></>}<circle cx={-150 + l - 34} cy={-300 + 20 * ouverte} r={17} fill={A.or} stroke={A.encre} strokeWidth={8} /></g>);
+      <path d={`M-150 -614 L${-150 + l} ${-614 + 40 * ouverte} V${(pousse ? -40 : 40) * ouverte} L-150 0 Z`} fill={c} stroke={A.encre} strokeWidth={T} />{ouverte < 0.5 && <><rect x={-114} y={-570} width={l - 72} height={216} rx={8} fill="none" stroke="#5E3B1F" strokeWidth={10} /><rect x={-114} y={-300} width={l - 72} height={240} rx={8} fill="none" stroke="#5E3B1F" strokeWidth={10} /></>}<circle cx={-150 + l - 34} cy={-300 + 20 * ouverte} r={17} fill={A.or} stroke={A.encre} strokeWidth={8} /></g>);
 };
 
 /** Les deux pièces, coupées en deux : les boutons à gauche, l'ampoule à droite. */

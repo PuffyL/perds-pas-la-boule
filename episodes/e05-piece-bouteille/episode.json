@@ -1,0 +1,1506 @@
+{
+ "id": "e05-piece-bouteille",
+ "numero": 5,
+ "serie": "Erreur de livraison",
+ "episode": 5,
+ "titre": "La pièce dans la bouteille",
+ "date": "2027-01-01",
+ "theme": "erreur de livraison",
+ "couverture": 2.5,
+ "debut": 0.05,
+ "fin": 2.0,
+ "lignes": [
+  {
+   "id": "accroche",
+   "dit": "Une pièce, une bouteille, un bouchon. Et interdiction de l'enlever !",
+   "pause": 0.16,
+   "trou": 0.14
+  },
+  {
+   "id": "rappel",
+   "dit": "Une erreur, et la trappe s'ouvre. Norbert livre des pizzas. Et Hadrien cherche une preuve !",
+   "pause": 0.2,
+   "trou": 0.16
+  },
+  {
+   "id": "h0",
+   "dit": "Numéro cent ! Racine carrée de [81|quatre-vingt-un] ?",
+   "pause": 0.62,
+   "qui": "hadrien",
+   "trou": 0.16
+  },
+  {
+   "id": "o0",
+   "dit": "Oups ! Mes aiguilles !",
+   "pause": 0.24,
+   "qui": "odette",
+   "trou": 0.16
+  },
+  {
+   "id": "n0",
+   "dit": "Bougez pas, je ramasse. [7|Sept], [8|huit]... et [9|neuf] !",
+   "pause": 0.3,
+   "qui": "norbert",
+   "trou": 0.2
+  },
+  {
+   "id": "h2",
+   "dit": "C'est... exact.",
+   "pause": 0.3,
+   "qui": "hadrien",
+   "trou": 0.26
+  },
+  {
+   "id": "titre",
+   "dit": "Énigme cinq ! Une pièce est enfermée dans cette bouteille. Fais-la sortir !",
+   "pause": 0.12,
+   "trou": 0.12
+  },
+  {
+   "id": "regle",
+   "dit": "Sans casser la bouteille, et sans retirer le bouchon.",
+   "pause": 0.18
+  },
+  {
+   "id": "h1",
+   "dit": "Sans issue ! La seule sortie est bouchée.",
+   "pause": 0.2,
+   "qui": "hadrien",
+   "trou": 0.14
+  },
+  {
+   "id": "essai",
+   "dit": "Le numéro [30|trente] sort un aimant. La pièce est en or, elle s'en moque.",
+   "pause": 0.8,
+   "trou": 0.2
+  },
+  {
+   "id": "h6",
+   "dit": "Mes lunettes !",
+   "pause": 0.24,
+   "qui": "hadrien"
+  },
+  {
+   "id": "essai2",
+   "dit": "Le numéro [6|six] la secoue depuis une heure. Il a le mal de mer.",
+   "pause": 0.24,
+   "trou": 0.2
+  },
+  {
+   "id": "metier",
+   "dit": "Norbert, lui, oublie toujours son tire-bouchon.",
+   "pause": 0.2
+  },
+  {
+   "id": "toi",
+   "dit": "Et toi ? Tu fais comment ?",
+   "pause": 0.05
+  },
+  {
+   "id": "rebours",
+   "silence": 5.1
+  },
+  {
+   "id": "r1",
+   "dit": "Il ne tire pas le bouchon. Il le pousse !",
+   "pause": 0.24,
+   "trou": 0.2
+  },
+  {
+   "id": "r2",
+   "dit": "Le bouchon tombe au fond.",
+   "pause": 0.2
+  },
+  {
+   "id": "r3",
+   "dit": "Il penche la bouteille... et la pièce sort !",
+   "pause": 0.4,
+   "trou": 0.34
+  },
+  {
+   "id": "n2",
+   "dit": "Personne n'a dit de ne pas le pousser.",
+   "pause": 0.22,
+   "qui": "norbert"
+  },
+  {
+   "id": "h3",
+   "dit": "Il l'a... poussé ?",
+   "pause": 0.16,
+   "qui": "hadrien",
+   "trou": 0.24
+  },
+  {
+   "id": "n4",
+   "dit": "Ben oui. C'est écrit sur toutes les portes.",
+   "pause": 0.55,
+   "qui": "norbert",
+   "trou": 0.16
+  },
+  {
+   "id": "chute",
+   "dit": "[7|Sept] génies tiraient encore dessus.",
+   "pause": 0.6
+  },
+  {
+   "id": "reste",
+   "dit": "Plus que [22.|vingt-deux.] Toujours debout, toi ?",
+   "pause": 0.26,
+   "trou": 0.2
+  },
+  {
+   "id": "f1",
+   "dit": "Norbert a ramassé [9|neuf] aiguilles. Il y en avait [10.|dix.]",
+   "pause": 0.3,
+   "trou": 0.26
+  },
+  {
+   "id": "f2",
+   "dit": "Et la dixième porte une étiquette.",
+   "pause": 0.24
+  },
+  {
+   "id": "h4",
+   "dit": "Pizza du coin ? Tiens, tiens.",
+   "pause": 0.24,
+   "qui": "hadrien",
+   "trou": 0.2
+  },
+  {
+   "id": "f3",
+   "dit": "Quelqu'un ici connaît cette pizzeria.",
+   "pause": 0.3
+  },
+  {
+   "id": "n3",
+   "dit": "Elle est très bien notée.",
+   "pause": 0.86,
+   "qui": "norbert"
+  }
+ ],
+ "musique": {
+  "graine": 23,
+  "tempo": 139,
+  "tonique": "la",
+  "volume": 1.0,
+  "parties": [
+   {
+    "quand": "debut",
+    "ambiance": "arene",
+    "plus": 0
+   },
+   {
+    "quand": "accroche:Et",
+    "ambiance": "arene-tension",
+    "plus": -0.08
+   },
+   {
+    "quand": "rappel",
+    "ambiance": "arene-tension",
+    "plus": -0.08
+   },
+   {
+    "quand": "rappel:Norbert",
+    "ambiance": "arene-heros",
+    "plus": -0.08
+   },
+   {
+    "quand": "rappel:Hadrien",
+    "ambiance": "arene-mystere",
+    "plus": -0.15
+   },
+   {
+    "quand": "h0",
+    "ambiance": "arene-tension",
+    "plus": -0.08
+   },
+   {
+    "quand": "h0.fin",
+    "ambiance": "silence",
+    "plus": 0.04
+   },
+   {
+    "quand": "o0:Mes",
+    "ambiance": "arene-mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "n0:7",
+    "ambiance": "arene-heros",
+    "plus": -0.1
+   },
+   {
+    "quand": "h2",
+    "ambiance": "silence",
+    "plus": -0.05
+   },
+   {
+    "quand": "titre",
+    "ambiance": "arene",
+    "plus": -0.08
+   },
+   {
+    "quand": "titre:Fais",
+    "ambiance": "arene-heros",
+    "plus": -0.08
+   },
+   {
+    "quand": "regle",
+    "ambiance": "arene-tension",
+    "plus": -0.08
+   },
+   {
+    "quand": "h1",
+    "ambiance": "arene-heros",
+    "plus": -0.08
+   },
+   {
+    "quand": "h1:bouchée",
+    "ambiance": "silence",
+    "plus": 0
+   },
+   {
+    "quand": "essai",
+    "ambiance": "arene-mystere",
+    "plus": -0.08
+   },
+   {
+    "quand": "essai:elle",
+    "ambiance": "silence",
+    "plus": -0.05
+   },
+   {
+    "quand": "h6",
+    "ambiance": "arene-tension",
+    "plus": -0.05
+   },
+   {
+    "quand": "essai2",
+    "ambiance": "arene",
+    "plus": -0.08
+   },
+   {
+    "quand": "essai2:Il",
+    "ambiance": "silence",
+    "plus": -0.06
+   },
+   {
+    "quand": "metier",
+    "ambiance": "arene-heros",
+    "plus": -0.06
+   },
+   {
+    "quand": "toi",
+    "ambiance": "silence",
+    "plus": -0.1
+   },
+   {
+    "quand": "rebours",
+    "ambiance": "arene-tension",
+    "plus": 0.05
+   },
+   {
+    "quand": "r1",
+    "ambiance": "arene-mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "r1:pousse",
+    "ambiance": "arene-tension",
+    "plus": -0.3
+   },
+   {
+    "quand": "r2",
+    "ambiance": "arene-mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "r3",
+    "ambiance": "arene-tension",
+    "plus": -0.06
+   },
+   {
+    "quand": "r3:sort",
+    "ambiance": "arene-heros",
+    "plus": -0.04
+   },
+   {
+    "quand": "n2",
+    "ambiance": "silence",
+    "plus": -0.06
+   },
+   {
+    "quand": "n4:C'est",
+    "ambiance": "arene-mystere",
+    "plus": -0.06
+   },
+   {
+    "quand": "chute",
+    "ambiance": "arene-tension",
+    "plus": -0.4
+   },
+   {
+    "quand": "chute.fin",
+    "ambiance": "arene",
+    "plus": 0
+   },
+   {
+    "quand": "f1",
+    "ambiance": "arene-mystere",
+    "plus": -0.08
+   },
+   {
+    "quand": "f1:10",
+    "ambiance": "silence",
+    "plus": 0
+   },
+   {
+    "quand": "f2",
+    "ambiance": "arene-mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "f2:étiquette",
+    "ambiance": "arene-tension",
+    "plus": 0.1
+   },
+   {
+    "quand": "f3",
+    "ambiance": "arene-mystere",
+    "plus": -0.08
+   },
+   {
+    "quand": "n3",
+    "ambiance": "silence",
+    "plus": -0.06
+   },
+   {
+    "quand": "n3.fin",
+    "ambiance": "arene-tension",
+    "plus": 0.14
+   },
+   {
+    "quand": "n3.fin",
+    "ambiance": "silence",
+    "plus": 0.84
+   }
+  ]
+ },
+ "bruitages": [
+  {
+   "quand": "debut",
+   "son": "boom",
+   "plus": 0,
+   "vol": 0.7
+  },
+  {
+   "quand": "debut",
+   "son": "ding",
+   "plus": 0.05,
+   "vol": 1.0
+  },
+  {
+   "quand": "accroche:pièce",
+   "son": "verre",
+   "plus": 0,
+   "vol": 0.9
+  },
+  {
+   "quand": "accroche:bouteille",
+   "son": "verre",
+   "plus": -0.02,
+   "vol": 0.8,
+   "reglage": {}
+  },
+  {
+   "quand": "accroche:bouteille",
+   "son": "pop",
+   "plus": 0,
+   "vol": 0.6
+  },
+  {
+   "quand": "accroche:bouchon",
+   "son": "fouet",
+   "plus": -0.14,
+   "vol": 0.6
+  },
+  {
+   "quand": "accroche:bouchon",
+   "son": "plop",
+   "plus": 0,
+   "vol": 1.0
+  },
+  {
+   "quand": "accroche:Et",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.7
+  },
+  {
+   "quand": "accroche:interdiction",
+   "son": "buzz",
+   "plus": 0.02,
+   "vol": 0.8
+  },
+  {
+   "quand": "accroche:interdiction",
+   "son": "tampon",
+   "plus": 0.04,
+   "vol": 0.9
+  },
+  {
+   "quand": "accroche:enlever",
+   "son": "choc",
+   "plus": 0,
+   "vol": 0.5
+  },
+  {
+   "quand": "rappel",
+   "son": "fouet",
+   "plus": -0.14,
+   "vol": 0.8
+  },
+  {
+   "quand": "rappel:erreur",
+   "son": "buzz",
+   "plus": 0,
+   "vol": 0.8
+  },
+  {
+   "quand": "rappel:trappe",
+   "son": "trappe",
+   "plus": 0.02,
+   "vol": 1.0
+  },
+  {
+   "quand": "rappel:trappe",
+   "son": "cri",
+   "plus": 0.16,
+   "vol": 1.0
+  },
+  {
+   "quand": "rappel:trappe",
+   "son": "chute",
+   "plus": 0.2,
+   "vol": 0.5
+  },
+  {
+   "quand": "rappel:Norbert",
+   "son": "choc",
+   "plus": -0.07,
+   "vol": 0.6
+  },
+  {
+   "quand": "rappel:pizzas",
+   "son": "tampon",
+   "plus": 0,
+   "vol": 0.7
+  },
+  {
+   "quand": "rappel:Hadrien",
+   "son": "fouet",
+   "plus": -0.2,
+   "vol": 0.7
+  },
+  {
+   "quand": "rappel:cherche",
+   "son": "couine",
+   "plus": 0,
+   "vol": 0.6
+  },
+  {
+   "quand": "rappel:cherche",
+   "son": "tic",
+   "plus": 0.04,
+   "vol": 1.0,
+   "fois": 4,
+   "ecart": 0.12
+  },
+  {
+   "quand": "rappel:preuve",
+   "son": "braam",
+   "plus": -0.06,
+   "vol": 0.6
+  },
+  {
+   "quand": "h0",
+   "son": "fouet",
+   "plus": -0.13,
+   "vol": 0.7
+  },
+  {
+   "quand": "h0:Racine",
+   "son": "choc",
+   "plus": -0.07,
+   "vol": 0.6
+  },
+  {
+   "quand": "h0:81",
+   "son": "tampon",
+   "plus": -0.04,
+   "vol": 0.8
+  },
+  {
+   "quand": "h0.fin",
+   "son": "coeur",
+   "plus": 0.06,
+   "vol": 1.0,
+   "fois": 2,
+   "ecart": 0.3
+  },
+  {
+   "quand": "h0.fin",
+   "son": "goutte",
+   "plus": 0.2,
+   "vol": 1.2
+  },
+  {
+   "quand": "o0",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.7
+  },
+  {
+   "quand": "o0",
+   "son": "woosh",
+   "plus": 0,
+   "vol": 0.7
+  },
+  {
+   "quand": "o0",
+   "son": "cliquetis",
+   "plus": 0.22,
+   "vol": 1.6
+  },
+  {
+   "quand": "o0:Mes",
+   "son": "cliquetis",
+   "plus": 0.08,
+   "vol": 2.0
+  },
+  {
+   "quand": "o0:aiguilles",
+   "son": "tac",
+   "plus": 0,
+   "vol": 1.6,
+   "fois": 5,
+   "ecart": 0.07
+  },
+  {
+   "quand": "o0:aiguilles",
+   "son": "cliquetis",
+   "plus": 0.12,
+   "vol": 1.4
+  },
+  {
+   "quand": "n0",
+   "son": "fouet",
+   "plus": -0.13,
+   "vol": 0.6
+  },
+  {
+   "quand": "n0",
+   "son": "tac",
+   "plus": 0.14,
+   "vol": 1.5,
+   "fois": 6,
+   "ecart": 0.13
+  },
+  {
+   "quand": "n0:7",
+   "son": "choc",
+   "plus": -0.08,
+   "vol": 0.5
+  },
+  {
+   "quand": "n0:7",
+   "son": "pop",
+   "plus": 0,
+   "vol": 0.8
+  },
+  {
+   "quand": "n0:8",
+   "son": "pop",
+   "plus": 0,
+   "vol": 0.9,
+   "reglage": {
+    "h": 1.12
+   }
+  },
+  {
+   "quand": "n0:9",
+   "son": "pop",
+   "plus": 0,
+   "vol": 1.0,
+   "reglage": {
+    "h": 1.26
+   }
+  },
+  {
+   "quand": "n0:9",
+   "son": "juste",
+   "plus": 0.04,
+   "vol": 1.0
+  },
+  {
+   "quand": "n0:9",
+   "son": "tampon",
+   "plus": 0,
+   "vol": 0.7
+  },
+  {
+   "quand": "h2",
+   "son": "choc",
+   "plus": -0.06,
+   "vol": 0.5
+  },
+  {
+   "quand": "h2:exact",
+   "son": "ding",
+   "plus": 0,
+   "vol": 0.8
+  },
+  {
+   "quand": "h2:exact",
+   "son": "couine",
+   "plus": 0.36,
+   "vol": 0.7
+  },
+  {
+   "quand": "titre",
+   "son": "braam",
+   "plus": -0.1,
+   "vol": 0.9
+  },
+  {
+   "quand": "titre",
+   "son": "lampe",
+   "plus": 0,
+   "vol": 0.6,
+   "fois": 6,
+   "ecart": 0.1,
+   "monte": 0.07
+  },
+  {
+   "quand": "titre:Une",
+   "son": "woosh",
+   "plus": -0.2,
+   "vol": 0.7
+  },
+  {
+   "quand": "titre:enfermée",
+   "son": "verre",
+   "plus": 0,
+   "vol": 0.7
+  },
+  {
+   "quand": "titre:bouteille",
+   "son": "pop",
+   "plus": 0,
+   "vol": 0.6
+  },
+  {
+   "quand": "titre:Fais",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.7
+  },
+  {
+   "quand": "titre:Fais",
+   "son": "verre",
+   "plus": 0.1,
+   "vol": 0.9,
+   "fois": 3,
+   "ecart": 0.27
+  },
+  {
+   "quand": "titre:sortir",
+   "son": "boing",
+   "plus": 0,
+   "vol": 0.5
+  },
+  {
+   "quand": "regle",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.7
+  },
+  {
+   "quand": "regle:casser",
+   "son": "choc",
+   "plus": 0,
+   "vol": 0.7
+  },
+  {
+   "quand": "regle:casser",
+   "son": "buzz",
+   "plus": 0.06,
+   "vol": 0.7
+  },
+  {
+   "quand": "regle:casser",
+   "son": "eclat",
+   "plus": 0.02,
+   "vol": 0.35
+  },
+  {
+   "quand": "regle:et",
+   "son": "fouet",
+   "plus": -0.14,
+   "vol": 0.7
+  },
+  {
+   "quand": "regle:retirer",
+   "son": "couine",
+   "plus": -0.1,
+   "vol": 0.7
+  },
+  {
+   "quand": "regle:retirer",
+   "son": "buzz",
+   "plus": 0.06,
+   "vol": 0.7
+  },
+  {
+   "quand": "regle:retirer",
+   "son": "tampon",
+   "plus": 0.05,
+   "vol": 0.7
+  },
+  {
+   "quand": "h1",
+   "son": "choc",
+   "plus": -0.07,
+   "vol": 0.6
+  },
+  {
+   "quand": "h1:issue",
+   "son": "tampon",
+   "plus": 0.02,
+   "vol": 0.6
+  },
+  {
+   "quand": "h1:La",
+   "son": "fouet",
+   "plus": -0.14,
+   "vol": 0.6
+  },
+  {
+   "quand": "h1:sortie",
+   "son": "alerte",
+   "plus": -0.02,
+   "vol": 0.5
+  },
+  {
+   "quand": "h1:bouchée",
+   "son": "gros_choc",
+   "plus": 0,
+   "vol": 0.6
+  },
+  {
+   "quand": "h1:bouchée",
+   "son": "plop",
+   "plus": 0.05,
+   "vol": 0.8
+  },
+  {
+   "quand": "essai",
+   "son": "fouet",
+   "plus": -0.13,
+   "vol": 0.8
+  },
+  {
+   "quand": "essai:sort",
+   "son": "tole",
+   "plus": 0,
+   "vol": 0.5
+  },
+  {
+   "quand": "essai:aimant",
+   "son": "laser",
+   "plus": 0.02,
+   "vol": 0.35
+  },
+  {
+   "quand": "essai:aimant",
+   "son": "tampon",
+   "plus": 0,
+   "vol": 0.6
+  },
+  {
+   "quand": "essai:La",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.6
+  },
+  {
+   "quand": "essai:or",
+   "son": "ding",
+   "plus": 0,
+   "vol": 0.8
+  },
+  {
+   "quand": "essai:elle",
+   "son": "ronfle",
+   "plus": 0.05,
+   "vol": 1.1
+  },
+  {
+   "quand": "essai:moque",
+   "son": "grillons",
+   "plus": 0.1,
+   "vol": 1.0
+  },
+  {
+   "quand": "essai.fin",
+   "son": "siffle",
+   "plus": 0.06,
+   "vol": 0.7
+  },
+  {
+   "quand": "essai.fin",
+   "son": "woosh",
+   "plus": 0.1,
+   "vol": 0.9
+  },
+  {
+   "quand": "essai.fin",
+   "son": "tole",
+   "plus": 0.3,
+   "vol": 1.0
+  },
+  {
+   "quand": "essai.fin",
+   "son": "choc",
+   "plus": 0.3,
+   "vol": 0.7
+  },
+  {
+   "quand": "h6",
+   "son": "couine",
+   "plus": -0.05,
+   "vol": 0.6
+  },
+  {
+   "quand": "h6.fin",
+   "son": "poum",
+   "plus": 0.02,
+   "vol": 0.7,
+   "fois": 2,
+   "ecart": 0.12
+  },
+  {
+   "quand": "essai2",
+   "son": "fouet",
+   "plus": -0.13,
+   "vol": 0.8
+  },
+  {
+   "quand": "essai2",
+   "son": "verre",
+   "plus": 0.1,
+   "vol": 0.7,
+   "fois": 9,
+   "ecart": 0.17
+  },
+  {
+   "quand": "essai2",
+   "son": "woosh",
+   "plus": 0.2,
+   "vol": 0.5,
+   "fois": 5,
+   "ecart": 0.3
+  },
+  {
+   "quand": "essai2:heure",
+   "son": "tictour",
+   "plus": -0.2,
+   "vol": 0.9,
+   "fois": 3,
+   "ecart": 0.12
+  },
+  {
+   "quand": "essai2:heure",
+   "son": "reveil",
+   "plus": 0.04,
+   "vol": 0.35
+  },
+  {
+   "quand": "essai2:Il",
+   "son": "choc",
+   "plus": -0.06,
+   "vol": 0.5
+  },
+  {
+   "quand": "essai2:mal",
+   "son": "boing",
+   "plus": 0,
+   "vol": 0.7,
+   "reglage": {}
+  },
+  {
+   "quand": "essai2:mer",
+   "son": "avale",
+   "plus": 0,
+   "vol": 1.0
+  },
+  {
+   "quand": "essai2.fin",
+   "son": "goutte",
+   "plus": 0.08,
+   "vol": 1.0
+  },
+  {
+   "quand": "metier",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.8
+  },
+  {
+   "quand": "metier:oublie",
+   "son": "couine",
+   "plus": 0,
+   "vol": 0.5
+  },
+  {
+   "quand": "metier:tire",
+   "son": "buzz",
+   "plus": 0,
+   "vol": 0.7
+  },
+  {
+   "quand": "metier:tire",
+   "son": "tampon",
+   "plus": 0.02,
+   "vol": 0.8
+  },
+  {
+   "quand": "metier.fin",
+   "son": "trompette",
+   "plus": 0.02,
+   "vol": 0.3
+  },
+  {
+   "quand": "toi",
+   "son": "braam",
+   "plus": -0.1,
+   "vol": 0.7
+  },
+  {
+   "quand": "toi:toi",
+   "son": "choc",
+   "plus": 0,
+   "vol": 0.6
+  },
+  {
+   "quand": "rebours",
+   "son": "lampe",
+   "plus": 0.05,
+   "vol": 1.1,
+   "fois": 4,
+   "ecart": 1.0
+  },
+  {
+   "quand": "rebours",
+   "son": "alerte",
+   "plus": 4.05,
+   "vol": 1.0
+  },
+  {
+   "quand": "rebours",
+   "son": "montee",
+   "plus": 3.4,
+   "vol": 0.9,
+   "reglage": {
+    "d": 1.6
+   }
+  },
+  {
+   "quand": "rebours",
+   "son": "clavier",
+   "plus": 1.1,
+   "vol": 0.6
+  },
+  {
+   "quand": "rebours",
+   "son": "verre",
+   "plus": 0.55,
+   "vol": 0.6
+  },
+  {
+   "quand": "rebours",
+   "son": "ding",
+   "plus": 3.08,
+   "vol": 0.6
+  },
+  {
+   "quand": "r1",
+   "son": "choc",
+   "plus": -0.06,
+   "vol": 0.7
+  },
+  {
+   "quand": "r1:tire",
+   "son": "couine",
+   "plus": 0,
+   "vol": 0.6
+  },
+  {
+   "quand": "r1:pas",
+   "son": "woosh",
+   "plus": 0.05,
+   "vol": 0.8
+  },
+  {
+   "quand": "r1:Il#2",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.6
+  },
+  {
+   "quand": "r1:Il#2",
+   "son": "couine",
+   "plus": 0.1,
+   "vol": 0.8
+  },
+  {
+   "quand": "r1:pousse",
+   "son": "poum",
+   "plus": -0.02,
+   "vol": 0.7
+  },
+  {
+   "quand": "r1:pousse",
+   "son": "woosh",
+   "plus": 0.03,
+   "vol": 0.6
+  },
+  {
+   "quand": "r1:pousse",
+   "son": "gros_choc",
+   "plus": 0.16,
+   "vol": 0.7
+  },
+  {
+   "quand": "r1:pousse",
+   "son": "plop",
+   "plus": 0.19,
+   "vol": 1.4
+  },
+  {
+   "quand": "r1:pousse",
+   "son": "boom",
+   "plus": 0.17,
+   "vol": 0.6
+  },
+  {
+   "quand": "r2",
+   "son": "fouet",
+   "plus": -0.1,
+   "vol": 0.5
+  },
+  {
+   "quand": "r2:bouchon",
+   "son": "boing",
+   "plus": 0.1,
+   "vol": 0.8
+  },
+  {
+   "quand": "r2:tombe",
+   "son": "poum",
+   "plus": -0.05,
+   "vol": 0.9
+  },
+  {
+   "quand": "r2:tombe",
+   "son": "verre",
+   "plus": 0,
+   "vol": 0.8
+  },
+  {
+   "quand": "r2:fond",
+   "son": "plop",
+   "plus": 0,
+   "vol": 0.7
+  },
+  {
+   "quand": "r3",
+   "son": "woosh",
+   "plus": -0.04,
+   "vol": 0.8
+  },
+  {
+   "quand": "r3:bouteille",
+   "son": "roule",
+   "plus": 0.05,
+   "vol": 0.8
+  },
+  {
+   "quand": "r3:bouteille",
+   "son": "verre",
+   "plus": 0.3,
+   "vol": 0.6,
+   "fois": 2,
+   "ecart": 0.16
+  },
+  {
+   "quand": "r3:sort",
+   "son": "plop",
+   "plus": -0.03,
+   "vol": 1.3
+  },
+  {
+   "quand": "r3:sort",
+   "son": "juste",
+   "plus": 0.06,
+   "vol": 1.2
+  },
+  {
+   "quand": "r3:sort",
+   "son": "confettis",
+   "plus": 0.14,
+   "vol": 0.9
+  },
+  {
+   "quand": "r3:sort",
+   "son": "boom",
+   "plus": 0.14,
+   "vol": 0.7
+  },
+  {
+   "quand": "r3:sort",
+   "son": "ding",
+   "plus": 0.3,
+   "vol": 0.9
+  },
+  {
+   "quand": "n2",
+   "son": "pop",
+   "plus": -0.1,
+   "vol": 0.6
+  },
+  {
+   "quand": "n2:dit",
+   "son": "ding",
+   "plus": 0,
+   "vol": 0.6,
+   "fois": 3,
+   "ecart": 0.3
+  },
+  {
+   "quand": "n2.fin",
+   "son": "ding",
+   "plus": 0.06,
+   "vol": 0.6
+  },
+  {
+   "quand": "h3",
+   "son": "choc",
+   "plus": -0.07,
+   "vol": 0.6
+  },
+  {
+   "quand": "h3:poussé",
+   "son": "couine",
+   "plus": 0.4,
+   "vol": 0.6
+  },
+  {
+   "quand": "n4",
+   "son": "choc",
+   "plus": -0.06,
+   "vol": 0.4
+  },
+  {
+   "quand": "n4:C'est",
+   "son": "fouet",
+   "plus": -0.14,
+   "vol": 0.6
+  },
+  {
+   "quand": "n4:portes",
+   "son": "couine",
+   "plus": 0,
+   "vol": 0.9
+  },
+  {
+   "quand": "n4:portes",
+   "son": "poum",
+   "plus": 0.02,
+   "vol": 0.8
+  },
+  {
+   "quand": "n4:portes",
+   "son": "ding",
+   "plus": 0.2,
+   "vol": 0.6
+  },
+  {
+   "quand": "n4.fin",
+   "son": "fouet",
+   "plus": 0.02,
+   "vol": 0.7
+  },
+  {
+   "quand": "n4.fin",
+   "son": "couine",
+   "plus": 0.2,
+   "vol": 0.9
+  },
+  {
+   "quand": "n4.fin",
+   "son": "plop",
+   "plus": 0.47,
+   "vol": 0.8
+  },
+  {
+   "quand": "chute",
+   "son": "fouet",
+   "plus": 0.12,
+   "vol": 0.7
+  },
+  {
+   "quand": "chute:tiraient",
+   "son": "couine",
+   "plus": -0.05,
+   "vol": 0.9,
+   "fois": 2,
+   "ecart": 0.3
+  },
+  {
+   "quand": "chute:encore",
+   "son": "tole",
+   "plus": 0,
+   "vol": 0.4
+  },
+  {
+   "quand": "chute.fin",
+   "son": "trappe",
+   "plus": 0.02,
+   "vol": 1.0
+  },
+  {
+   "quand": "chute.fin",
+   "son": "cri",
+   "plus": 0.12,
+   "vol": 0.89
+  },
+  {
+   "quand": "chute.fin",
+   "son": "trappe",
+   "plus": 0.29000000000000004,
+   "vol": 0.8
+  },
+  {
+   "quand": "chute.fin",
+   "son": "cri",
+   "plus": 0.38,
+   "vol": 0.79
+  },
+  {
+   "quand": "chute.fin",
+   "son": "trappe",
+   "plus": 0.56,
+   "vol": 0.7
+  },
+  {
+   "quand": "chute.fin",
+   "son": "cri",
+   "plus": 0.64,
+   "vol": 0.69
+  },
+  {
+   "quand": "chute.fin",
+   "son": "foule",
+   "plus": 0.06,
+   "vol": 0.8
+  },
+  {
+   "quand": "chute.fin",
+   "son": "compteur",
+   "plus": 0.08,
+   "vol": 0.9,
+   "reglage": {
+    "d": 0.65,
+    "n": 7
+   }
+  },
+  {
+   "quand": "reste:Toujours",
+   "son": "choc",
+   "plus": -0.06,
+   "vol": 0.6
+  },
+  {
+   "quand": "reste:toi",
+   "son": "lampe",
+   "plus": 0,
+   "vol": 1.0,
+   "fois": 2,
+   "ecart": 0.12
+  },
+  {
+   "quand": "f1",
+   "son": "fouet",
+   "plus": -0.13,
+   "vol": 0.6
+  },
+  {
+   "quand": "f1:ramassé",
+   "son": "cliquetis",
+   "plus": 0,
+   "vol": 1.0
+  },
+  {
+   "quand": "f1:9",
+   "son": "tampon",
+   "plus": 0,
+   "vol": 0.7
+  },
+  {
+   "quand": "f1:Il#2",
+   "son": "choc",
+   "plus": -0.07,
+   "vol": 0.6
+  },
+  {
+   "quand": "f1:10",
+   "son": "boom",
+   "plus": -0.02,
+   "vol": 1.0
+  },
+  {
+   "quand": "f1:10",
+   "son": "braam",
+   "plus": 0,
+   "vol": 0.6
+  },
+  {
+   "quand": "f1.fin",
+   "son": "grillons",
+   "plus": 0.05,
+   "vol": 0.8
+  },
+  {
+   "quand": "f2",
+   "son": "fouet",
+   "plus": -0.1,
+   "vol": 0.6
+  },
+  {
+   "quand": "f2:porte",
+   "son": "cliquetis",
+   "plus": 0,
+   "vol": 0.7
+  },
+  {
+   "quand": "f2:étiquette",
+   "son": "tampon",
+   "plus": 0.12,
+   "vol": 0.9
+  },
+  {
+   "quand": "f2:étiquette",
+   "son": "braam",
+   "plus": 0.1,
+   "vol": 0.7
+  },
+  {
+   "quand": "h4",
+   "son": "choc",
+   "plus": -0.06,
+   "vol": 0.6
+  },
+  {
+   "quand": "h4:Tiens",
+   "son": "lame",
+   "plus": 0.02,
+   "vol": 1.0
+  },
+  {
+   "quand": "h4:Tiens",
+   "son": "ding",
+   "plus": 0.04,
+   "vol": 0.5
+  },
+  {
+   "quand": "f3",
+   "son": "fouet",
+   "plus": -0.13,
+   "vol": 0.6
+  },
+  {
+   "quand": "f3",
+   "son": "coeur",
+   "plus": 0.1,
+   "vol": 0.9,
+   "fois": 3,
+   "ecart": 0.5
+  },
+  {
+   "quand": "f3:connaît",
+   "son": "choc",
+   "plus": -0.1,
+   "vol": 0.5
+  },
+  {
+   "quand": "f3:connaît",
+   "son": "cliquetis",
+   "plus": 0,
+   "vol": 1.0,
+   "fois": 4,
+   "ecart": 0.26
+  },
+  {
+   "quand": "n3",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.5
+  },
+  {
+   "quand": "n3",
+   "son": "ding",
+   "plus": 0.12,
+   "vol": 0.8,
+   "fois": 5,
+   "ecart": 0.13,
+   "monte": 0.08
+  },
+  {
+   "quand": "n3:notée",
+   "son": "juste",
+   "plus": 0.1,
+   "vol": 0.6
+  },
+  {
+   "quand": "n3.fin",
+   "son": "braam",
+   "plus": 0.14,
+   "vol": 0.8
+  },
+  {
+   "quand": "n3.fin",
+   "son": "lame",
+   "plus": 0.5,
+   "vol": 1.1
+  },
+  {
+   "quand": "n3.fin",
+   "son": "poum",
+   "plus": 0.86,
+   "vol": 1.0
+  },
+  {
+   "quand": "n3.fin",
+   "son": "boom",
+   "plus": 1.05,
+   "vol": 1.0
+  },
+  {
+   "quand": "n3.fin",
+   "son": "tampon",
+   "plus": 1.3,
+   "vol": 0.6
+  }
+ ]
+}

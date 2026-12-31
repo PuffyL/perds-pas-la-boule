@@ -391,6 +391,7 @@ def main(dossier):
     BG, BD = reverb(BG, v=.09)[:N], reverb(BD, v=.09)[:N]; sous = 1 - .25 * np.clip(parle, 0, 1)
     mix = np.stack([voix * .92 + G + BG * sous * .8, voix * .92 + D + BD * sous * .8], 1)
     mix = np.tanh(mix * 1.05) / np.tanh(1.05); mix[-int(.12*SR):] *= np.linspace(1, 0, int(.12*SR))[:, None]
+    mix[:int(.02*SR)] *= np.linspace(0, 1, int(.02*SR))[:, None]  # un son qui part à plein volume fait déborder la première tranche de l'encodeur AAC (+1,7 dB)
     brut = d / "mix-brut.wav"; sf.write(brut, mix * .8, SR)
     mes = subprocess.run(["ffmpeg", "-hide_banner", "-i", brut, "-af", "loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     j = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", mes).group(0))
