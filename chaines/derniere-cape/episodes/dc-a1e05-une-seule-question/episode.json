@@ -142,7 +142,7 @@
   {
    "id": "a5",
    "qui": "alma",
-   "dit": "Et toi, tu demandes quoi ?",
+   "dit": "C'est mon tour. Et toi, tu demandes quoi ?",
    "pause": 0.1
   },
   {
@@ -186,10 +186,22 @@
    "pause": 0.2
   },
   {
+   "id": "a10b",
+   "qui": "alma",
+   "dit": "Elle ne sourit pas.",
+   "pause": 0.2
+  },
+  {
    "id": "m1",
    "qui": "miroir",
    "dit": "J'ai copié tous les pouvoirs de cette arène. Devant toi, rien.",
    "pause": 0.2
+  },
+  {
+   "id": "m1b",
+   "qui": "miroir",
+   "dit": "Rien à copier. Rien à craindre.",
+   "pause": 0.22
   },
   {
    "id": "a11",
@@ -213,6 +225,12 @@
    "id": "a12",
    "qui": "alma",
    "dit": "Dix-sept regards se tournent vers moi.",
+   "pause": 0.25
+  },
+  {
+   "id": "a12b",
+   "qui": "alma",
+   "dit": "Souverain baisse les yeux.",
    "pause": 0.25
   },
   {
@@ -453,6 +471,12 @@
    "vol": 1.0
   },
   {
+   "quand": "a10b",
+   "son": "fouet",
+   "plus": -0.05,
+   "vol": 0.4
+  },
+  {
    "quand": "m1",
    "son": "souffle",
    "plus": -0.05,
@@ -461,6 +485,18 @@
   {
    "quand": "m1:rien",
    "son": "choc",
+   "plus": -0.05,
+   "vol": 0.7
+  },
+  {
+   "quand": "m1b",
+   "son": "choc",
+   "plus": -0.05,
+   "vol": 0.5
+  },
+  {
+   "quand": "m1b:craindre",
+   "son": "poum",
    "plus": -0.05,
    "vol": 0.7
   },
@@ -505,6 +541,12 @@
    "son": "fouet",
    "plus": -0.05,
    "vol": 0.6
+  },
+  {
+   "quand": "a12b",
+   "son": "souffle",
+   "plus": -0.05,
+   "vol": 0.5
   },
   {
    "quand": "j4",

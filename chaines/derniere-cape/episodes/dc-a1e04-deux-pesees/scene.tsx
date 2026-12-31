@@ -5,7 +5,7 @@ import { Alma, Aura, Balance, Elimine, Epreuve, Fiche, Foule, Fracas, Gros, Juge
 /** Les neuf sphères, en trois rangées de trois. */
 const Neuf: React.FC<{ s: number; y?: number; r?: number; brise?: number; o?: [number, number, number]; or?: number }> = ({ s, y = 660, r = 104, brise = 0, o = [1, 1, 1], or = 0 }) => <g>{Array.from({ length: 9 }).map((_, i) => <Sphere key={i} s={s} x={270 + (i % 3) * 270} y={y + Math.floor(i / 3) * 260} r={r} o={o[Math.floor(i / 3)]} brise={brise} or={i === 4 ? or : 0} />)}</g>;
 const Socle: React.FC = () => <g><rect x={90} y={1390} width={900} height={90} rx={16} fill="#2F3768" /><rect x={90} y={1390} width={900} height={14} fill={N.or} opacity={0.7} /></g>;
-const Reste: React.FC<{ s: number; n: number; y?: number; or?: number; x?: number }> = ({ s, n, y = 1620, or = 0, x = 540 }) => <g>{Array.from({ length: n }).map((_, i) => <Sphere key={i} s={s} x={x + (i - (n - 1) / 2) * 130} y={y} r={56} or={or} />)}</g>;
+const Reste: React.FC<{ s: number; n: number; y?: number; or?: number; x?: number }> = ({ s, n, y = 1620, or = 0, x = 540 }) => <g>{Array.from({ length: n }).map((_, i) => <Sphere key={i} s={s} x={x + (i - (n - 1) / 2) * Math.min(130, 900 / n)} y={y} r={n > 7 ? 44 : 56} or={or} />)}</g>;
 
 export default () => {
   const { s, d, f, mot, duree } = useTemps(), u = (i: string) => d(i) - 0.06, m = (i: string, x: string, r = 1) => mot(i, x, r) - 0.06, t0 = d("t"), t1 = f("t") - 0.06, FR = "#FF7A3D", boum = f("a3") + 0.05, fin = f("m1") + 0.05;
@@ -28,7 +28,8 @@ export default () => {
       <Elimine a={u("j3")} b={m("j3", "Alma")} gens={[Fracas]} quand={mot("j3", "éliminé") - 0.04} />
       <Gros a={m("j3", "Alma")} b={u("a4")} F={Alma} e="droite" k={1.5} t="#2A2F66" pose={{ moue: "peur" }} />
       <Vue a={u("a4")} b={m("a4", "J'en")} e="gauche" z={[1, 1.06]} dessus={<Frappe txt="1 CONTRE 1 : 4 PESÉES" a={m("a4", "quatre")} y={300} taille={140} c="#fff" fond={N.rouge} />}><Balance s={s} g={1} d={1} /><Reste s={s} n={7} /></Vue>
-      <Gros a={m("a4", "J'en")} b={u("a5")} F={Alma} e="droite" k={1.6} t="#3A1E3E" pose={{ moue: "soupcon" }} dessus={<Frappe txt="J'EN AI 2" a={m("a4", "deux")} y={300} taille={230} c={N.encre} fond={N.or} />} />
+      <Gros a={m("a4", "J'en")} b={u("a4b")} F={Alma} e="droite" k={1.6} t="#3A1E3E" pose={{ moue: "soupcon" }} dessus={<Frappe txt="J'EN AI 2" a={m("a4", "deux")} y={300} taille={230} c={N.encre} fond={N.or} />} />
+      <Vue a={u("a4b")} b={u("a5")} e="gauche" t="#7A1E2E" z={[1.05, 1.18]}><Aura x={540} y={920} r={560} c={N.rouge} o={0.4 + 0.3 * Math.sin(s * 14)} s={s} /><Neuf s={s} /><Socle /></Vue>
       <Gros a={u("a5")} b={t0} F={Alma} e="frappe" pose={{ md: [80, -470], gd: "index", rd: -85 }} />
       <Vue a={t0} b={t0 + 2} e="gauche" z={[1, 1.06]}><Balance s={s} /><Reste s={s} n={9} y={1660} /></Vue>
       <Gros a={t0 + 2} b={t0 + 3.5} F={Alma} t="#2A2F66" k={1.4} pose={{ moue: "soupcon", regard: { x: Math.sin(s * 5), y: -0.6 } }} />
@@ -45,7 +46,8 @@ export default () => {
       <Vue a={m("a10", "C'est")} b={u("j4")} e="frappe" t="#1F5E4A" z={[1, 1.12]} dessus={<Frappe txt="TROUVÉE" a={m("a10", "elle")} y={300} taille={230} c={N.encre} fond="#5BE3A0" />}><Alma s={s} x={540} y={1960} z={1.4} moue="sourire" regard={{ x: 0, y: 0.6 }} mg={[-90, -560]} md={[90, -560]} gg="paume" gd="paume" /><Sphere s={s} x={540} y={1160} r={110} or={1} /></Vue>
       <Juge a={u("j4")} b={m("j4", "Montre")} e="droite" k={1.5} dessus={<Frappe txt="3 POUVOIRS GAGNÉS" a={u("j4") + 0.2} y={260} taille={150} c={N.encre} fond={N.or} />} />
       <Juge a={m("j4", "Montre")} b={u("a11")} e="coupe" k={1.9} doigt />
-      <Gros a={u("a11")} b={u("a12")} F={Alma} qui="alma" e="gauche" k={1.6} t="#2A2F66" pose={{ moue: "malin" }} />
+      <Gros a={u("a11")} b={u("a11b")} F={Alma} qui="alma" e="gauche" k={1.6} t="#2A2F66" pose={{ moue: "malin" }} />
+      <Gros a={u("a11b")} b={u("a12")} F={Alma} e="droite" k={1.8} t="#3A1E3E" pose={{ moue: "peur" }} />
       <Foule a={u("a12")} b={m("a12", "Sauf")} e="droite" moue="neutre" />
       <Gros a={m("a12", "Sauf")} b={u("a13")} F={Miroir} e="frappe" c="#E9EEFF" t="#3C4678" k={1.5} pose={{ moue: "soupcon" }} />
       <Vue a={u("a13")} b={m("a13", "Et")} e="gauche" t="#3C4678" z={[1.02, 1.1]}><Aura x={800} y={900} r={430} c={N.mauve} s={s} /><Aura x={280} y={900} r={430} c={s > m("a13", "pouvoirs") ? N.mauve : "#E9EEFF"} s={s} /><Miroir s={s} x={280} y={1700} z={1.08} moue="malin" regard={{ x: 0.9, y: 0 }} md={[230, -560]} gd="paume" /><Souverain s={s} x={810} y={1700} z={1} moue="neutre" regard={{ x: -0.5, y: 0 }} /></Vue>

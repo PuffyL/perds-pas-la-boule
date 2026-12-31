@@ -187,6 +187,12 @@
    "pause": 0.35
   },
   {
+   "id": "a10b",
+   "qui": "alma",
+   "dit": "Comme la force de Rempart. Je ne garde rien.",
+   "pause": 0.3
+  },
+  {
    "id": "a11",
    "qui": "alma",
    "dit": "Au vestiaire, un seul casier est encore fermé.",
@@ -197,6 +203,12 @@
    "qui": "alma",
    "dit": "Il porte le nom de mon frère.",
    "pause": 0.3
+  },
+  {
+   "id": "a12b",
+   "qui": "alma",
+   "dit": "Je tends la main vers la poignée.",
+   "pause": 0.35
   },
   {
    "id": "s1",
@@ -481,6 +493,18 @@
    "vol": 0.8
   },
   {
+   "quand": "a10b",
+   "son": "coeur",
+   "plus": -0.05,
+   "vol": 0.9
+  },
+  {
+   "quand": "a10b:rien",
+   "son": "choc",
+   "plus": -0.05,
+   "vol": 0.5
+  },
+  {
    "quand": "a11",
    "son": "vent",
    "plus": -0.05,
@@ -503,6 +527,21 @@
    "son": "choc",
    "plus": -0.05,
    "vol": 0.8
+  },
+  {
+   "quand": "a12b",
+   "son": "montee",
+   "plus": -0.4,
+   "vol": 0.6,
+   "reglage": {
+    "d": 1.2
+   }
+  },
+  {
+   "quand": "a12b:poignée",
+   "son": "tole",
+   "plus": -0.05,
+   "vol": 0.5
   },
   {
    "quand": "s1",

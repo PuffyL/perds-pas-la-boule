@@ -129,6 +129,12 @@
    "pause": 0.18
   },
   {
+   "id": "a4b",
+   "qui": "alma",
+   "dit": "Et si je me trompe, tout saute.",
+   "pause": 0.2
+  },
+  {
    "id": "a5",
    "qui": "alma",
    "dit": "Tu fais comment ?",
@@ -179,6 +185,12 @@
    "qui": "alma",
    "dit": "Je le garde pour la fin.",
    "pause": 0.25
+  },
+  {
+   "id": "a11b",
+   "qui": "alma",
+   "dit": "En vrai, je n'ai rien gardé du tout.",
+   "pause": 0.22
   },
   {
    "id": "a12",
@@ -339,6 +351,18 @@
    "vol": 0.6
   },
   {
+   "quand": "a4b",
+   "son": "coeur",
+   "plus": -0.05,
+   "vol": 1.0
+  },
+  {
+   "quand": "a4b:saute",
+   "son": "poum",
+   "plus": -0.05,
+   "vol": 0.8
+  },
+  {
    "quand": "a5",
    "son": "choc",
    "plus": -0.05,
@@ -476,6 +500,18 @@
    "son": "coeur",
    "plus": -0.05,
    "vol": 1.0
+  },
+  {
+   "quand": "a11b",
+   "son": "frisson",
+   "plus": -0.05,
+   "vol": 0.5
+  },
+  {
+   "quand": "a11b:rien",
+   "son": "choc",
+   "plus": -0.05,
+   "vol": 0.5
   },
   {
    "quand": "a12",

@@ -202,6 +202,12 @@
    "pause": 0.3
   },
   {
+   "id": "a11b",
+   "qui": "alma",
+   "dit": "Tout le monde attend qu'elle s'envole.",
+   "pause": 0.3
+  },
+  {
    "id": "a12",
    "qui": "alma",
    "dit": "La pierre ne bouge pas.",
@@ -211,6 +217,12 @@
    "id": "a13",
    "qui": "alma",
    "dit": "Dessous, une lueur violette la retient.",
+   "pause": 0.25
+  },
+  {
+   "id": "a13b",
+   "qui": "alma",
+   "dit": "Souverain. Encore lui.",
    "pause": 0.25
   },
   {
@@ -486,6 +498,21 @@
    }
   },
   {
+   "quand": "a11b",
+   "son": "foule",
+   "plus": -0.05,
+   "vol": 0.4
+  },
+  {
+   "quand": "a11b:envole",
+   "son": "montee",
+   "plus": -0.4,
+   "vol": 0.6,
+   "reglage": {
+    "d": 1.2
+   }
+  },
+  {
    "quand": "a12",
    "son": "coeur",
    "plus": -0.05,
@@ -508,6 +535,12 @@
    "son": "laser",
    "plus": -0.05,
    "vol": 0.5
+  },
+  {
+   "quand": "a13b",
+   "son": "coeur",
+   "plus": -0.05,
+   "vol": 1.0
   },
   {
    "quand": "j6",

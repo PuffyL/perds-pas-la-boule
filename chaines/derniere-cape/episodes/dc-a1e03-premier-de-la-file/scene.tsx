@@ -1,6 +1,6 @@
 import React from "react";
 import { Frappe, Karaoke, melange, prog, useTemps } from "../../../../src/commun";
-import { AUTRES, Alma, AlmaB, AlmaN, AlmaQ, Aura, Boussole, Bulle, Casiers, Elimine, Epreuve, Fiche, Fracas, Frere, Gros, Juge, N, Perso, ROLES, Rebours, Souverain, Suite, Vue, casque, coiffe, eteint } from "../../kit/epreuves";
+import { AUTRES, Alma, AlmaB, AlmaN, AlmaQ, Aura, Boussole, Bulle, Casiers, Elimine, Epreuve, Fiche, Fracas, Frere, Gros, Juge, N, Perso, ROLES, Rebours, Rempart, Souverain, Suite, Vue, casque, coiffe, eteint } from "../../kit/epreuves";
 
 const BB = coiffe(Boussole, "blanc"), FN = coiffe(Fracas, "noir"), FQ = coiffe(Fracas, "?"), FB = coiffe(Fracas, "blanc"), BQ = coiffe(Boussole, "?"), BoE = eteint(Boussole);
 /** La file sur ses marches : Boussole derrière voit tout, Fracas ne voit qu'Alma, Alma ne voit personne. */
@@ -13,7 +13,7 @@ const Casque: React.FC<{ x: number; y: number; z: number; c: "blanc" | "noir" }>
 
 export default () => {
   const { s, d, f, mot, parle, duree } = useTemps(), u = (i: string) => d(i) - 0.06, m = (i: string, x: string, r = 1) => mot(i, x, r) - 0.06, t0 = d("t"), t1 = f("t") - 0.06, ouvre = m("a9", "Sa"), fin = f("s1") + 0.05, BO = AUTRES[7].c;
-  const cinq = (t: number) => (["blanc", "blanc", "blanc", "noir", "noir"] as const).map((c, i) => s > (i < 3 ? m("j1", "trois", 2) + i * 0.12 : t + (i - 3) * 0.12) && <Casque key={i} x={i < 3 ? 210 + i * 330 : 375 + (i - 3) * 330} y={i < 3 ? 760 : 1120} z={0.9} c={c} />);
+  const cinq = (t: number) => (["blanc", "blanc", "blanc", "noir", "noir"] as const).map((c, i) => s > (i < 3 ? m("j1", "Cinq") + 0.15 + i * 0.15 : t + (i - 3) * 0.12) && <Casque key={i} x={i < 3 ? 210 + i * 330 : 375 + (i - 3) * 330} y={i < 3 ? 760 : 1120} z={0.9} c={c} />);
   return (
     <>
       <Gros a={0} b={m("a1", "Et")} F={AlmaQ} e="coupe" t="#2A2F66" k={1.45} dessus={<Frappe txt="QUELLE COULEUR ?" a={0} y={230} taille={170} c={N.encre} fond={N.or} />} />
@@ -34,13 +34,13 @@ export default () => {
       <Gros a={u("f1")} b={u("a4")} F={FN} qui="fracas" e="gauche" t="#7A2E1E" c="#FF7A3D" k={1.45} pose={{ moue: "colere" }} dessus={<Frappe txt="JE NE SAIS PAS" a={m("f1", "je")} y={230} taille={170} c={N.encre} fond="#FF9E73" />} />
       <Vue a={u("a4")} b={m("a4", "Et")} e="frappe" z={[1.04, 1.12]}><File s={s} al={AlmaQ} fr={FN} bo={BB} /></Vue>
       <Gros a={m("a4", "Et")} b={t0} F={AlmaQ} e="droite" k={1.45} pose={{ moue: "malin", md: [80, -470], gd: "index", rd: -85 }} />
-      <Vue a={t0} b={t0 + 2} e="gauche" z={[1.04, 1.1]}><File s={s} al={AlmaQ} fr={FN} bo={BB} vueB={1} vueF={1} /><Bulle x={210} y={440} txt="JE NE SAIS PAS" a={0} c="#FFC98C" /></Vue>
+      <Vue a={t0} b={t0 + 2} e="gauche" z={[1.02, 1.05]} y={[870, 870]}><File s={s} al={AlmaQ} fr={FN} bo={BB} vueB={1} vueF={1} /><Bulle x={350} y={395} txt="JE NE SAIS PAS" a={0} c="#FFC98C" /></Vue>
       <Gros a={t0 + 2} b={t0 + 3.5} F={AlmaQ} t="#2A2F66" k={1.45} pose={{ moue: "soupcon", regard: { x: Math.sin(s * 5), y: -0.6 } }} />
       <Vue a={t0 + 3.5} b={t1} e="gauche" t="#7A1E2E" z={[1.08, 1.14]}><File s={s} al={AlmaQ} fr={FN} bo={BB} vueB={1} vueF={1} /></Vue>
-      <Vue a={t1} b={m("a5", "Donc")} e="frappe" eclair z={[1.02, 1.08]}><File s={s} al={AlmaN} fr={FN} bo={BQ} vueB={prog(s, t1 + 0.1, m("a5", "noirs"))} /><Bulle x={250} y={440} txt="BLANC !" a={m("a5", "saurait")} barre={m("a5", "blanc") + 0.35} /></Vue>
-      <Vue a={m("a5", "Donc")} b={u("a6")} e="droite" z={[1.04, 1.1]}><File s={s} al={AlmaQ} fr={FQ} bo={BB} vueB={1} /><Bulle x={420} y={440} txt="AU MOINS 1 BLANC" a={m("a5", "voit")} c="#FFC98C" /></Vue>
+      <Vue a={t1} b={m("a5", "Donc")} e="frappe" eclair z={[1.02, 1.05]} y={[870, 870]}><File s={s} al={AlmaN} fr={FN} bo={BQ} vueB={prog(s, t1 + 0.1, m("a5", "noirs"))} /><Bulle x={250} y={395} txt="BLANC !" a={m("a5", "saurait")} barre={m("a5", "blanc") + 0.35} /></Vue>
+      <Vue a={m("a5", "Donc")} b={u("a6")} e="droite" z={[1.02, 1.05]} y={[870, 870]}><File s={s} al={AlmaQ} fr={FQ} bo={BB} vueB={1} /><Bulle x={420} y={395} txt="AU MOINS 1 BLANC" a={m("a5", "voit")} c="#FFC98C" /></Vue>
       <Vue a={u("a6")} b={m("a6", "le")} e="gauche" z={[1.14, 1.2]} x={[600, 620]} y={[980, 980]}><File s={s} al={AlmaN} fr={FQ} bo={BB} vueF={prog(s, m("a6", "Si"), m("a6", "noir"))} /></Vue>
-      <Vue a={m("a6", "le")} b={u("a7")} e="droite" z={[1.14, 1.2]} x={[600, 620]} y={[980, 980]}><File s={s} al={AlmaN} fr={FB} bo={BB} vueF={1} /><Bulle x={620} y={600} txt="BLANC !" a={m("a6", "blanc")} barre={m("a6", "aurait")} /></Vue>
+      <Vue a={m("a6", "le")} b={u("a7")} e="droite" z={[1.14, 1.2]} x={[600, 620]} y={[980, 980]}><File s={s} al={AlmaN} fr={FB} bo={BB} vueF={1} /><Bulle x={620} y={560} txt="BLANC !" a={m("a6", "blanc")} barre={m("a6", "aurait")} /></Vue>
       <Gros a={u("a7")} b={f("a7") + 0.05} F={AlmaQ} qui="alma" e="frappe" k={1.45} t="#2A2F66" pose={{ moue: "malin" }} />
       <Gros a={f("a7") + 0.05} b={u("j5")} F={AlmaB} e="coupe" eclair k={1.5} t="#1F5E4A" c="#FFF2CF" pose={{ moue: "sourire" }} />
       <Juge a={u("j5")} b={m("j5", "Choisis")} e="droite" k={1.4} />
@@ -49,10 +49,13 @@ export default () => {
       <Vue a={m("a8", "Avec")} b={u("a9")} e="gauche" t="#20505E" z={[1, 1.1]}><Aura x={540} y={900} r={620} c={N.turquoise} o={0.6} s={s} /><Frere s={s} x={540} y={1760} z={1.15} moue="sourire" md={[200, -860]} gd="paume" /></Vue>
       <Gros a={u("a9")} b={ouvre} F={Alma} qui="alma" e="frappe" k={1.6} t="#2A2F66" pose={{ moue: "triste", md: [140, -620], gd: "index", rd: -40 }} />
       <Vue a={ouvre} b={u("a10")} e="droite" z={[1, 1.08]}><BoE s={s} x={230} y={1700} z={0.95} moue="triste" regard={{ x: 0.8, y: 0.2 }} /><Alma s={s} x={840} y={1700} z={0.95} moue="peur" regard={{ x: -0.9, y: 0 }} mg={[-240, -560]} gg="paume" /><Aura x={melange(260, 640, prog(s, ouvre, u("a10") - 0.1))} y={1160} r={260} c={BO} o={1} s={s} /><circle cx={melange(260, 640, prog(s, ouvre, u("a10") - 0.1))} cy={1160} r={46} fill="#fff" /></Vue>
-      <Gros a={u("a10")} b={u("a11")} F={Alma} e="frappe" k={1.5} t="#1B2550" pose={{ moue: "triste", regard: { x: 0, y: 1 }, mg: [-150, -520], md: [150, -520], gg: "paume", gd: "paume", rg: -110, rd: -70 }} fond={<Aura x={540} y={1300} r={420} c={BO} o={0.9 * (1 - prog(s, u("a10"), f("a10") + 0.1))} s={s} />} dessus={<Frappe txt="ENCORE RIEN." a={f("a10")} y={300} taille={200} c={N.encre} fond="#fff" />} />
+      <Gros a={u("a10")} b={u("a10b")} F={Alma} e="frappe" k={1.5} t="#1B2550" pose={{ moue: "triste", regard: { x: 0, y: 1 }, mg: [-150, -520], md: [150, -520], gg: "paume", gd: "paume", rg: -110, rd: -70 }} fond={<Aura x={540} y={1300} r={420} c={BO} o={0.9 * (1 - prog(s, u("a10"), f("a10") + 0.1))} s={s} />} dessus={<Frappe txt="ENCORE RIEN." a={f("a10")} y={300} taille={200} c={N.encre} fond="#fff" />} />
+      <Vue a={u("a10b")} b={m("a10b", "Je")} e="gauche" t="#7A2E1E" z={[1, 1.08]}><g style={{ filter: "grayscale(0.85)" }}><Rempart s={s} x={300} y={1760} z={1.05} moue="triste" /></g><g style={{ filter: "grayscale(0.85)" }}><Boussole s={s} x={780} y={1760} z={1.05} moue="triste" /></g></Vue>
+      <Gros a={m("a10b", "Je")} b={u("a11")} F={Alma} e="droite" k={1.7} t="#1B2550" pose={{ moue: "peur" }} />
       <Vue a={u("a11")} b={m("a11", "encore")} nu e="gauche" z={[1.25, 1.12]} x={[300, 700]} y={[900, 900]}><Casiers s={s} /></Vue>
       <Vue a={m("a11", "encore")} b={u("a12")} nu e="frappe" z={[1.1, 1.3]} x={[540, 530]} y={[920, 940]} chocs={[[mot("a11", "fermé"), 16]]}><Casiers s={s} lueur={1} /></Vue>
-      <Vue a={u("a12")} b={u("s1") - 0.2} nu e="coupe" z={[1.9, 2.4]} x={[530, 530]} y={[900, 860]}><Casiers s={s} lueur={1} nom={prog(s, m("a12", "nom"), m("a12", "nom") + 0.3)} /></Vue>
+      <Vue a={u("a12")} b={u("a12b")} nu e="coupe" z={[1.9, 2.4]} x={[530, 530]} y={[900, 860]}><Casiers s={s} lueur={1} nom={prog(s, m("a12", "nom"), m("a12", "nom") + 0.3)} /></Vue>
+      <Vue a={u("a12b")} b={u("s1") - 0.2} nu e="gauche" z={[1.15, 1.25]} x={[500, 500]} y={[960, 960]}><Casiers s={s} lueur={1} nom={1} /><Alma s={s} x={190} y={1900} z={1.15} moue="peur" regard={{ x: 0.9, y: -0.2 }} md={[melange(180, 330, prog(s, u("a12b"), f("a12b"))), -700]} gd="paume" rd={-10} /></Vue>
       <Vue a={u("s1") - 0.2} b={fin} e="droite" t="#3A2470" z={[1.02, 1.14]}><Aura x={760} y={820} r={620} c={N.mauve} o={0.6} s={s} /><Alma s={s} x={270} y={1880} z={1.2} moue="choc" regard={{ x: 0.9, y: 0 }} /><Souverain s={s} x={760} y={1960} z={1.4} moue="soupcon" parle={parle("souverain")} regard={{ x: -0.8, y: 0 }} /></Vue>
       <Suite a={fin} b={duree + 1} F={Souverain} txt="TU OUVRIRAIS ?" aura={N.mauve} pose={{ moue: "soupcon" }} />
 
