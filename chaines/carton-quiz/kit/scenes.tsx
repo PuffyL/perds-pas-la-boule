@@ -35,7 +35,7 @@ export const Bouquet: React.FC<{ s: number; n?: number; y?: number; c?: string }
 
 /* ---------- Lison, dont la tenue change un peu à chaque épisode ---------- */
 type PL = Omit<React.ComponentProps<typeof Lison>, "sur">;
-const TENUES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => { const b = -246 + n * 11, d = `M-138 -304 Q0 -282 138 -304 L${134 - n * 0.6} ${b} Q0 ${b + 20} ${-134 + n * 0.6} ${b} Z`, id = `ourlet${n}`; return { surCorps: <><g><clipPath id={id}><path d={d} /></clipPath><path d={d} fill="#F6F1DF" /><g clipPath={`url(#${id})`}><text x={0} y={b - 6} textAnchor="middle" fontFamily="Anton" fontSize={210} fill="#B23A30">14</text></g></g>{Lison.allure.surCorps}</> }; });
+const TENUES = [0, 1, 2, 3, 4, 6, 8, 10, 12, 16, 24, 40, 96].map((n) => { const b = -246 + n, d = `M-138 -304 Q0 -282 138 -304 L${134 - n * 0.05} ${b} Q0 ${b + 20} ${-134 + n * 0.05} ${b} Z`, id = `ourlet${n}`; return { surCorps: <><g><clipPath id={id}><path d={d} /></clipPath><path d={d} fill="#F6F1DF" /><g clipPath={`url(#${id})`}><text x={0} y={b - 6} textAnchor="middle" fontFamily="Anton" fontSize={210} fill="#B23A30">14</text></g></g>{Lison.allure.surCorps}</> }; });
 
 /* ---------- écrire les plans ---------- */
 type Couple = [number, number];
