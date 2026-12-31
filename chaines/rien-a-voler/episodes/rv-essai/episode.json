@@ -1,0 +1,128 @@
+{
+ "id": "rv-essai",
+ "numero": 0,
+ "titre": "Essai du hall",
+ "essai": true,
+ "couverture": 1.0,
+ "debut": 0.05,
+ "fin": 0.8,
+ "musique": {
+  "graine": 11,
+  "tempo": 112,
+  "tonique": "sol",
+  "instrument": "pizz",
+  "parties": [
+   {
+    "quand": "debut",
+    "ambiance": "mystere"
+   },
+   {
+    "quand": "m1",
+    "ambiance": "groove"
+   },
+   {
+    "quand": "t",
+    "ambiance": "rebours"
+   },
+   {
+    "quand": "k0",
+    "ambiance": "suspense"
+   }
+  ]
+ },
+ "lignes": [
+  {
+   "id": "m0",
+   "dit": "Chut. On répète le plan.",
+   "pause": 0.15,
+   "qui": "maud"
+  },
+  {
+   "id": "m1",
+   "dit": "On entre, on pose, on sort.",
+   "pause": 0.15,
+   "qui": "maud"
+  },
+  {
+   "id": "s0",
+   "dit": "Et si ça sonne ?",
+   "pause": 0.15,
+   "qui": "sacha"
+  },
+  {
+   "id": "f0",
+   "dit": "On porte.",
+   "pause": 0.15,
+   "qui": "firmin"
+  },
+  {
+   "id": "t",
+   "silence": 2.6
+  },
+  {
+   "id": "k0",
+   "dit": "Sortez de là, tranquillement.",
+   "pause": 0.15,
+   "qui": "kerbrat"
+  },
+  {
+   "id": "n0",
+   "dit": "Huit cartons.",
+   "pause": 0.15,
+   "qui": "nadege"
+  },
+  {
+   "id": "o0",
+   "dit": "Il est vingt heures !",
+   "pause": 0.15,
+   "qui": "octave"
+  },
+  {
+   "id": "b0",
+   "dit": "Quelqu'un a faim ?",
+   "pause": 0.15,
+   "qui": "basile"
+  },
+  {
+   "id": "e0",
+   "dit": "Tout va très bien.",
+   "pause": 0.15,
+   "qui": "berenice"
+  },
+  {
+   "id": "v0",
+   "dit": "Je ferme la porte.",
+   "pause": 0.15,
+   "qui": "victor"
+  },
+  {
+   "id": "z0",
+   "dit": "Attention, c'est mouillé.",
+   "pause": 0.15,
+   "qui": "solange"
+  },
+  {
+   "id": "d0",
+   "dit": "Un simple malentendu.",
+   "pause": 0.15,
+   "qui": "montel"
+  }
+ ],
+ "bruitages": [
+  {
+   "quand": "debut",
+   "son": "woosh",
+   "vol": 0.8
+  },
+  {
+   "quand": "f0",
+   "son": "poum",
+   "vol": 1
+  },
+  {
+   "quand": "k0",
+   "son": "alerte",
+   "vol": 0.7
+  }
+ ]
+}

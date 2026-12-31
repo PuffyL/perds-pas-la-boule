@@ -1,0 +1,94 @@
+{
+ "id": "dc-essai",
+ "numero": 0,
+ "titre": "Essai du pressing",
+ "essai": true,
+ "couverture": 1.0,
+ "debut": 0.05,
+ "fin": 0.8,
+ "musique": {
+  "graine": 19,
+  "tempo": 126,
+  "tonique": "do",
+  "instrument": "marimba",
+  "parties": [
+   {
+    "quand": "debut",
+    "ambiance": "groove"
+   },
+   {
+    "quand": "t",
+    "ambiance": "rebours"
+   },
+   {
+    "quand": "b0",
+    "ambiance": "fete"
+   }
+  ]
+ },
+ "lignes": [
+  {
+   "id": "p0",
+   "dit": "Silence dans le pressing !",
+   "pause": 0.15,
+   "qui": "pli"
+  },
+  {
+   "id": "e0",
+   "dit": "Regardez bien, je vole.",
+   "pause": 0.15,
+   "qui": "eclat"
+  },
+  {
+   "id": "t0",
+   "dit": "Pardon. Moi, c'est tiède.",
+   "pause": 0.15,
+   "qui": "tiede"
+  },
+  {
+   "id": "p1",
+   "dit": "Qui envoies-tu ?",
+   "pause": 0.15,
+   "qui": "pli"
+  },
+  {
+   "id": "t",
+   "silence": 2.6
+  },
+  {
+   "id": "b0",
+   "dit": "Quelqu'un a un bocal ?",
+   "pause": 0.15,
+   "qui": "bocal"
+  },
+  {
+   "id": "p2",
+   "dit": "Au vestiaire !",
+   "pause": 0.15,
+   "qui": "pli"
+  },
+  {
+   "id": "v0",
+   "dit": "D'ici, la vue est belle.",
+   "pause": 0.15,
+   "qui": "trois-centimetres"
+  }
+ ],
+ "bruitages": [
+  {
+   "quand": "debut",
+   "son": "choc",
+   "vol": 0.8
+  },
+  {
+   "quand": "e0",
+   "son": "woosh",
+   "vol": 0.9
+  },
+  {
+   "quand": "p2",
+   "son": "monte",
+   "vol": 1
+  }
+ ]
+}

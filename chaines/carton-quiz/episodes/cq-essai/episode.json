@@ -1,0 +1,88 @@
+{
+ "id": "cq-essai",
+ "numero": 0,
+ "titre": "Essai du plateau",
+ "essai": true,
+ "couverture": 1.0,
+ "debut": 0.05,
+ "fin": 0.8,
+ "musique": {
+  "graine": 7,
+  "tempo": 124,
+  "tonique": "re",
+  "instrument": "clarinette",
+  "parties": [
+   {
+    "quand": "debut",
+    "ambiance": "groove"
+   },
+   {
+    "quand": "t",
+    "ambiance": "rebours"
+   },
+   {
+    "quand": "l1",
+    "ambiance": "revelation"
+   }
+  ]
+ },
+ "lignes": [
+  {
+   "id": "m0",
+   "dit": "Deux questions par étage. Deux erreurs, dehors !",
+   "pause": 0.15,
+   "qui": "marco"
+  },
+  {
+   "id": "l0",
+   "dit": "Moi, j'étais venue regarder.",
+   "pause": 0.15,
+   "qui": "lison"
+  },
+  {
+   "id": "q",
+   "dit": "Combien de joueurs dans une équipe de rugby à quinze ?",
+   "pause": 0.15,
+   "qui": "marco"
+  },
+  {
+   "id": "t",
+   "silence": 2.6
+  },
+  {
+   "id": "l1",
+   "dit": "Quinze. C'est écrit dedans.",
+   "pause": 0.15,
+   "qui": "lison"
+  },
+  {
+   "id": "c0",
+   "dit": "J'aurais demandé la source.",
+   "pause": 0.15,
+   "qui": "come"
+  },
+  {
+   "id": "r0",
+   "dit": "Marco, ta cravate.",
+   "pause": 0.15,
+   "qui": "monique"
+  }
+ ],
+ "bruitages": [
+  {
+   "quand": "debut",
+   "son": "choc",
+   "vol": 0.8
+  },
+  {
+   "quand": "q",
+   "son": "woosh",
+   "vol": 0.8
+  },
+  {
+   "quand": "l1",
+   "son": "juste",
+   "vol": 1
+  }
+ ]
+}

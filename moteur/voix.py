@@ -9,12 +9,15 @@ Dans episode.json, une ligne s'écrit :
 Un rôle avec « voix » parle avec Qwen3-TTS (voix/<nom>.wav, moteur/dire.py) ; un rôle avec « sid », avec Supertonic. « debit » : syllabes par seconde.
 timing.json contient aussi « niveau » : le volume de la voix image par image, pour faire bouger les bouches.
 """
-import hashlib, json, re, subprocess, sys, unicodedata
+import hashlib, json, os, re, subprocess, sys, unicodedata
 from pathlib import Path
 import numpy as np
 import sherpa_onnx as so
 import soundfile as sf
 from scipy.signal import butter, fftconvolve, resample_poly, sosfilt
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from chaines import chaine_de
 
 RACINE = Path(__file__).resolve().parent.parent
 MODELES = RACINE / "modeles"
@@ -254,7 +257,7 @@ def supertonic(L, r, ton, phrase, mots, tts, oreille, sr):
     return meilleur
 
 
-def prises(ep, roles, oreille, sr, dossier):
+def prises(ep, roles, oreille, sr, dossier, voix=RACINE / "voix"):
     """Fait dire à Qwen3-TTS (moteur/dire.py) les phrases des rôles qui ont une « voix », et garde la meilleure prise de chacune."""
     L = [l for l in ep["lignes"] if "dit" in l and "voix" in roles[l.get("qui", "boule")]]
     if not L: return {}
@@ -264,12 +267,13 @@ def prises(ep, roles, oreille, sr, dossier):
         demandes = []
         for l in reste:
             r = roles[l.get("qui", "boule")]; texte = " ".join(p for _, p in decouper(l["dit"])).replace("\u00a0", " ")
-            cle = hashlib.sha1((RACINE / "voix" / f"{r['voix']}.wav").read_bytes() + texte.encode()).hexdigest()[:12]; l["_cle"], g = cle, l.get("graine", 0) + graine
+            cle = hashlib.sha1((voix / f"{r['voix']}.wav").read_bytes() + texte.encode()).hexdigest()[:12]; l["_cle"], g = cle, l.get("graine", 0) + graine
             l["_f"] = cache / f"{cle}-{g}.wav"
             if not l["_f"].exists(): demandes.append({"cle": cle, "voix": r["voix"], "texte": texte, "graine": g})
         if demandes:
             (cache / "demandes.json").write_text(json.dumps(demandes, ensure_ascii=False), "utf-8")
-            subprocess.run([str(python), str(RACINE / "moteur" / "dire.py"), str(cache / "demandes.json"), str(cache)], check=True, stderr=subprocess.DEVNULL)
+            subprocess.run([str(python), str(RACINE / "moteur" / "dire.py"), str(cache / "demandes.json"), str(cache), str(voix)], check=True, stderr=subprocess.DEVNULL,
+                           env={**os.environ, **({} if voix == RACINE / "voix" else {"HF_HUB_DISABLE_XET": "1"})})  # sans quoi le modèle se télécharge depuis une adresse fermée ici
         encore = []
         for l in reste:
             r = roles[l.get("qui", "boule")]; y, s0 = sf.read(l["_f"], dtype="float32"); mots = decouper(l["dit"]); phrase = " ".join(p for _, p in mots)
@@ -284,16 +288,30 @@ def prises(ep, roles, oreille, sr, dossier):
     return retenues
 
 
-def main(dossier):
+def roles_de(ch, ep, brouillon):
+    """Les rôles de la chaîne. Ailleurs que sur la première, chaque ligne nomme son personnage, et il parle avec sa voix dessinée ou pas du tout."""
+    roles = ch["roles"]
+    if ch["premiere"]: return roles
+    qui = {L.get("qui") for L in ep["lignes"] if "dit" in L}
+    if qui - set(roles): raise SystemExit(f"Personnage absent de chaines/{ch['nom']}/chaine.json : {qui - set(roles)}")
+    for q in roles: roles[q].setdefault("voix", q)
+    if brouillon:
+        for q in roles: del roles[q]["voix"]
+    manque = [q for q in sorted(qui) if "voix" in roles[q] and not (ch["voix"] / f"{roles[q]['voix']}.wav").exists()]
+    if manque: raise SystemExit(f"Voix pas encore dessinées : {', '.join(manque)}. Lancer moteur/dessiner.py {ch['nom']}, ou --brouillon pour une voix provisoire.")
+    return roles
+
+
+def main(dossier, brouillon=False):
     dossier = Path(dossier)
     ep = json.loads((dossier / "episode.json").read_text("utf-8"))
     sortie = RACINE / "public" / "episodes" / ep["id"]
     sortie.mkdir(parents=True, exist_ok=True)
     v = ep.get("voix", {})
-    roles = json.loads((RACINE / "moteur" / "roles.json").read_text("utf-8"))
+    ch = chaine_de(ep["id"]); roles = roles_de(ch, ep, brouillon)
     oreille, sr = charger_oreille(), 44100
     for q in roles: roles[q].update(v.get("roles", {}).get(q, {}))
-    faites = prises(ep, roles, oreille, sr, sortie)
+    faites = prises(ep, roles, oreille, sr, sortie, ch["voix"])
     tts = charger_voix() if any("dit" in L and L["id"] not in faites for L in ep["lignes"]) else None
     piste, t = [np.zeros(int(ep.get("debut", 0.10) * sr), np.float32)], ep.get("debut", 0.10)
     lignes, mots_out, alertes, queues = {}, [], [], []
@@ -340,7 +358,7 @@ def main(dossier):
     for i, q in queues:
         q = q[: max(0, len(audio) - i)]; audio[i:i + len(q)] += q
     sf.write(sortie / "voix.wav", audio, sr)
-    timing = {"id": ep["id"], "duree": round(duree, 4), "lignes": lignes, "mots": mots_out, "alertes": alertes, "niveau": niveau}
+    timing = {"id": ep["id"], "duree": round(duree, 4), "lignes": lignes, "mots": mots_out, "alertes": alertes, "niveau": niveau, **({"brouillon": True} if brouillon and not ch["premiere"] else {})}
     (sortie / "timing.json").write_text(json.dumps(timing, ensure_ascii=False, indent=1), "utf-8")
     print(f"Durée totale : {duree:.2f} s, {len(mots_out)} mots, {len(alertes)} alerte(s)")
     for a in alertes:
@@ -348,4 +366,4 @@ def main(dossier):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], "--brouillon" in sys.argv)

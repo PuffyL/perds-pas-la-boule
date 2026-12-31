@@ -17,6 +17,7 @@ npm run fabriquer -- e01-huit-parts     # refait la vidéo dans sortie/
 - `prompts/` : le prompt maître (tes deux prompts fusionnés) et les règles de réponse aux commentaires
 - `src/kit/` : la boule, les personnages, les sous-titres, les effets
 - `episodes/` : une énigme par dossier
+- `chaines/` : les autres chaînes, chacune avec ses personnages, ses décors et ses voix (`docs/chaines.md`)
 - `moteur/` : voix, musique, rendu, contrôle, hébergement
 
 ## Licences

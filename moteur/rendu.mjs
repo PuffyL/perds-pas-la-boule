@@ -8,9 +8,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-
-const racine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+import { chaineDe, racine } from "./chaines.mjs";
 
 /** Chrome sans tête : celui de l'espace de travail Claude s'il existe, sinon Remotion télécharge le sien. */
 const chrome = () => {
@@ -26,11 +24,12 @@ const chrome = () => {
 
 const [, , mode, id, arg, ...options] = process.argv;
 if (!mode || !id) { console.error("Usage : node moteur/rendu.mjs images|video <id> [secondes] [--zones]"); process.exit(1); }
+const chaine = chaineDe(id);
 const sortie = path.join(racine, "sortie", id);
 fs.mkdirSync(sortie, { recursive: true });
 
 const t0 = Date.now();
-const serveUrl = await bundle({ entryPoint: path.join(racine, "src/index.ts"), publicDir: path.join(racine, "public"), outDir: path.join(os.tmpdir(), "perds-pas-la-boule-bundle"), onProgress: () => {} });
+const serveUrl = await bundle({ entryPoint: chaine.entree, publicDir: path.join(racine, "public"), outDir: path.join(os.tmpdir(), chaine.paquet), onProgress: () => {} });
 const browserExecutable = chrome();
 const chromiumOptions = { gl: "swiftshader" };
 const navigateur = await openBrowser("chrome", { browserExecutable, chromiumOptions });
@@ -71,7 +70,7 @@ if (mode === "images") {
       const tmp = fichier(m.i).replace(".mp4", ".tmp.mp4");
       await renderMedia({
         composition, serveUrl, codec: "h264", outputLocation: tmp, muted: true, inputProps, puppeteerInstance: nav, browserExecutable, chromiumOptions, frameRange: m.p,
-        imageFormat: "jpeg", jpegQuality: 92, crf: 20, pixelFormat: "yuv420p", concurrency: 1,
+        imageFormat: "jpeg", jpegQuality: 92, crf: chaine.crf ?? 20, pixelFormat: "yuv420p", concurrency: 1,
       });
       fs.renameSync(tmp, fichier(m.i));
       console.log(`morceau ${m.i + 1}/${plages.length} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);

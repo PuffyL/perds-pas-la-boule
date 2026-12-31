@@ -1,0 +1,133 @@
+{
+ "titre": "Rien à voler",
+ "prefixe": "rv",
+ "duree": [
+  61,
+  100
+ ],
+ "garde": 2,
+ "crf": 23,
+ "roles": {
+  "maud": {
+   "description": "Voix française de France, naturelle et réaliste. Voix inventée, qui n'imite personne. Femme de trente-quatre ans, voix chuchotée, très proche du micro, rapide et amusée, une souffleuse de théâtre qui te parle à l'oreille.",
+   "modele": "Chut. Ne bouge pas, je t'explique. Le plan tient en trois gestes. On entre, on pose, on sort. Et toi, tu surveilles la porte. Facile, non ?",
+   "debits": [
+    5.6,
+    7.0
+   ],
+   "trou": 0.18,
+   "sid": 6,
+   "debit": 4.6
+  },
+  "firmin": {
+   "description": "Voix française de France, naturelle et réaliste. Voix inventée, qui n'imite personne. Timbre d'homme adulte, plutôt grave, jamais aigu. Homme de soixante et un ans, voix très grave, lente et chaude, un déménageur costaud et doux.",
+   "modele": "Moi, je porte. C'est mon métier. Un piano, une armoire, un carton, c'est pareil. Il faut juste me laisser une petite lumière dans le couloir.",
+   "debits": [
+    4.2,
+    5.4
+   ],
+   "trou": 0.18,
+   "sid": 7,
+   "debit": 4.6
+  },
+  "berenice": {
+   "description": "Voix française de France, naturelle et réaliste. Voix inventée, qui n'imite personne. Femme de quarante-cinq ans, voix claire, posée, trop parfaite, diction de présentatrice de télévision.",
+   "modele": "Mesdames, messieurs, bonsoir. Tout va pour le mieux. Il n'y a absolument aucun problème dans ce bâtiment, et je vous le dis avec le sourire.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 8,
+   "debit": 4.6
+  },
+  "sacha": {
+   "description": "Voix française de France, naturelle et réaliste. Voix inventée, qui n'imite personne. Homme de vingt-huit ans, baryton léger, voix d'homme claire mais pas haute, débit rapide, un comédien débutant qui murmure et avale les fins de phrase.",
+   "modele": "Bon. Je veux pas vous inquiéter, mais il y a une petite lumière rouge, là. Moi, dans les colis, quand ça clignote, en général, on repose et on s'en va.",
+   "debits": [
+    5.6,
+    7.0
+   ],
+   "trou": 0.18,
+   "sid": 9,
+   "debit": 4.6
+  },
+  "octave": {
+   "description": "Voix française de France, naturelle et réaliste. Voix inventée, qui n'imite personne. Timbre d'homme adulte, plutôt grave, jamais aigu. Homme de soixante-douze ans, voix fêlée et sèche, un peu trop forte, un horloger vexé qui entend mal.",
+   "modele": "Comment ça, sourd ? Je vous entends très bien ! Il est vingt heures, dix minutes et quatre secondes. Je le note. Je note toujours l'heure.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 0,
+   "debit": 4.6
+  },
+  "nadege": {
+   "description": "Voix française de France, naturelle et réaliste. Voix inventée, qui n'imite personne. Femme de trente-huit ans, voix nette et égale, sans émotion, une comptable qui compte tout.",
+   "modele": "Huit cartons. Neuf marches. Deux portes, dont une fermée. Il nous reste quatre minutes et douze secondes. Je recompte, ne me parlez pas.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 1,
+   "debit": 4.6
+  },
+  "basile": {
+   "description": "Voix française de France, naturelle et réaliste. Voix inventée, qui n'imite personne. Timbre d'homme adulte, plutôt grave, jamais aigu. Homme de cinquante ans, voix ronde et gourmande, un cuisinier bon vivant qui accélère quand il a peur.",
+   "modele": "Quelqu'un a faim ? Non ? Moi, quand j'ai peur, je cuisine. J'ai trouvé trois œufs et un oignon, donnez-moi cinq minutes et tout ira mieux !",
+   "debits": [
+    5.6,
+    7.0
+   ],
+   "trou": 0.18,
+   "sid": 2,
+   "debit": 4.6
+  },
+  "victor": {
+   "description": "Voix française de France, naturelle et réaliste. Voix inventée, qui n'imite personne. Timbre d'homme adulte, plutôt grave, jamais aigu. Homme de quarante et un ans, voix neutre et douce, ordinaire, sans relief.",
+   "modele": "Je peux vous aider ? Je connais bien le bâtiment, j'y ai travaillé. La porte du fond ferme à clé. Je m'en occupe, ne vous dérangez pas.",
+   "debits": [
+    4.9,
+    6.2
+   ],
+   "trou": 0.18,
+   "sid": 3,
+   "debit": 4.6
+  },
+  "solange": {
+   "description": "Voix française de France, naturelle et réaliste. Voix inventée, qui n'imite personne. Femme de soixante-huit ans, voix usée et tranquille, jamais pressée.",
+   "modele": "Attention, c'est mouillé. Je passe derrière vous, ne vous occupez pas de moi. Je fais juste les bureaux, comme tous les soirs.",
+   "debits": [
+    4.2,
+    5.4
+   ],
+   "trou": 0.18,
+   "sid": 4,
+   "debit": 4.6
+  },
+  "kerbrat": {
+   "description": "Voix française de France, naturelle et réaliste. Voix inventée, qui n'imite personne. Femme de cinquante-deux ans, voix basse, fatiguée et ironique, une commissaire patiente.",
+   "modele": "Bon. On va tous se calmer. J'ai un café froid, une nuit devant moi, et tout mon temps. Dites-moi seulement ce que vous voulez.",
+   "debits": [
+    4.2,
+    5.4
+   ],
+   "trou": 0.18,
+   "sid": 5,
+   "debit": 4.6
+  },
+  "montel": {
+   "description": "Voix française de France, naturelle et réaliste. Voix inventée, qui n'imite personne. Timbre d'homme adulte, plutôt grave, jamais aigu. Homme de soixante-trois ans, voix onctueuse et très articulée, un directeur impeccable et poli.",
+   "modele": "Chers amis, il s'agit sans aucun doute d'un malentendu. Notre maison est irréprochable. Prenez donc un siège, je vous en prie.",
+   "debits": [
+    4.2,
+    5.4
+   ],
+   "trou": 0.18,
+   "sid": 6,
+   "debit": 4.6
+  }
+ }
+}
