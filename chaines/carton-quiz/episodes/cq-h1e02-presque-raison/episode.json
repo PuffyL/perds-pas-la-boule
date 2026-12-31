@@ -1,0 +1,532 @@
+{
+ "id": "cq-h1e02-presque-raison",
+ "numero": 2,
+ "titre": "Presque raison",
+ "date": "2027-01-01",
+ "couverture": 1.6,
+ "debut": 0.05,
+ "fin": 0.35,
+ "musique": {
+  "graine": 11,
+  "tempo": 124,
+  "tonique": "re",
+  "instrument": "clarinette",
+  "parties": [
+   {
+    "quand": "debut",
+    "ambiance": "groove",
+    "plus": 0
+   },
+   {
+    "quand": "q1",
+    "ambiance": "suspense",
+    "plus": -0.05
+   },
+   {
+    "quand": "l1.fin",
+    "ambiance": "revelation",
+    "plus": 0
+   },
+   {
+    "quand": "m3",
+    "ambiance": "groove",
+    "plus": -0.05
+   },
+   {
+    "quand": "q2",
+    "ambiance": "suspense",
+    "plus": -0.05
+   },
+   {
+    "quand": "t",
+    "ambiance": "rebours",
+    "plus": 0
+   },
+   {
+    "quand": "l2",
+    "ambiance": "revelation",
+    "plus": 0
+   },
+   {
+    "quand": "m4",
+    "ambiance": "groove",
+    "plus": -0.05
+   },
+   {
+    "quand": "r1",
+    "ambiance": "mystere",
+    "plus": -0.05
+   },
+   {
+    "quand": "r3",
+    "ambiance": "suspense",
+    "plus": -0.05
+   },
+   {
+    "quand": "r3.fin",
+    "ambiance": "fin",
+    "plus": 0
+   }
+  ]
+ },
+ "lignes": [
+  {
+   "id": "m0",
+   "qui": "marco",
+   "dit": "J'ai commenté mille matchs. Je me suis trompé zéro fois.",
+   "pause": 0.17
+  },
+  {
+   "id": "r0",
+   "qui": "monique",
+   "dit": "Marco, le Roland-Garros de [1983|quatre-vingt-trois].",
+   "pause": 0.17
+  },
+  {
+   "id": "m1",
+   "qui": "marco",
+   "dit": "Presque raison, Monique. Ce n'est pas pareil.",
+   "pause": 0.24
+  },
+  {
+   "id": "m2",
+   "qui": "marco",
+   "dit": "Lison, la remplaçante. Étage deux, deux questions.",
+   "pause": 0.24
+  },
+  {
+   "id": "q1",
+   "qui": "marco",
+   "dit": "Roland-Garros [1983|quatre-vingt-trois], quel Français gagne ?",
+   "pause": 0.34
+  },
+  {
+   "id": "l1",
+   "qui": "lison",
+   "dit": "Yannick Noah. Et je n'étais même pas née.",
+   "pause": 0.22
+  },
+  {
+   "id": "m3",
+   "qui": "marco",
+   "dit": "Trop facile. Je te gâte. La suivante pique un peu plus.",
+   "pause": 0.17
+  },
+  {
+   "id": "q2",
+   "qui": "marco",
+   "dit": "En finale, il bat le tenant du titre. Lequel ?",
+   "pause": 0.17
+  },
+  {
+   "id": "q3",
+   "qui": "marco",
+   "dit": "Wilander, Lendl, ou Vilas ?",
+   "pause": 0.17
+  },
+  {
+   "id": "t2",
+   "qui": "marco",
+   "dit": "À toi. Tu as cinq secondes, et zéro remplaçant.",
+   "pause": 0.05
+  },
+  {
+   "id": "t",
+   "silence": 5.0
+  },
+  {
+   "id": "l2",
+   "qui": "lison",
+   "dit": "Vilas avait perdu la finale d'avant. Donc c'est l'autre. Mats Wilander.",
+   "pause": 0.22
+  },
+  {
+   "id": "m4",
+   "qui": "marco",
+   "dit": "Exact. Moi, j'avais annoncé Wilander vainqueur.",
+   "pause": 0.17
+  },
+  {
+   "id": "l3",
+   "qui": "lison",
+   "dit": "Donc, vous vous étiez trompé.",
+   "pause": 0.17
+  },
+  {
+   "id": "m5",
+   "qui": "marco",
+   "dit": "Non. J'avais le bon match, la bonne finale, et un des deux bons joueurs.",
+   "pause": 0.17
+  },
+  {
+   "id": "l4",
+   "qui": "lison",
+   "dit": "Un sur deux. Comme à pile ou face.",
+   "pause": 0.17
+  },
+  {
+   "id": "m9",
+   "qui": "marco",
+   "dit": "Moi, je tombe toujours du bon côté.",
+   "pause": 0.17
+  },
+  {
+   "id": "l5",
+   "qui": "lison",
+   "dit": "Voilà votre premier presque. Je vais les compter.",
+   "pause": 0.17
+  },
+  {
+   "id": "m6",
+   "qui": "marco",
+   "dit": "Tu comptes quoi ?",
+   "pause": 0.17
+  },
+  {
+   "id": "l6",
+   "qui": "lison",
+   "dit": "Tout. Sur un banc, on a le temps.",
+   "pause": 0.26
+  },
+  {
+   "id": "r1",
+   "qui": "monique",
+   "dit": "Marco, téléphone. C'est ton champion.",
+   "pause": 0.17
+  },
+  {
+   "id": "m7",
+   "qui": "marco",
+   "dit": "Il est malade ?",
+   "pause": 0.17
+  },
+  {
+   "id": "r2",
+   "qui": "monique",
+   "dit": "Non. Quelqu'un l'a envoyé dans le mauvais studio.",
+   "pause": 0.17
+  },
+  {
+   "id": "m8",
+   "qui": "marco",
+   "dit": "Mais qui a fait ça ?",
+   "pause": 0.3
+  },
+  {
+   "id": "r3",
+   "qui": "monique",
+   "dit": "Aucune idée. Mais il arrive. Et il court.",
+   "pause": 0.1
+  },
+  {
+   "id": "fin",
+   "silence": 2.0
+  }
+ ],
+ "bruitages": [
+  {
+   "quand": "debut",
+   "son": "boom",
+   "plus": 0,
+   "vol": 0.8
+  },
+  {
+   "quand": "r0",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "m1",
+   "son": "woosh",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "m2",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "q1",
+   "son": "woosh",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "l1",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "m3",
+   "son": "woosh",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "q2",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "q3",
+   "son": "woosh",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "t2",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "l2",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "m4",
+   "son": "woosh",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "l3",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "m5",
+   "son": "woosh",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "l4",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "m9",
+   "son": "woosh",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "l5",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "m6",
+   "son": "woosh",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "l6",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "r1",
+   "son": "woosh",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "m7",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "r2",
+   "son": "woosh",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "m8",
+   "son": "fouet",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "r3",
+   "son": "woosh",
+   "plus": -0.12,
+   "vol": 0.55
+  },
+  {
+   "quand": "m0:zéro",
+   "son": "tampon",
+   "plus": 0,
+   "vol": 0.9
+  },
+  {
+   "quand": "r0:Roland",
+   "son": "ding",
+   "plus": 0,
+   "vol": 0.6
+  },
+  {
+   "quand": "m2:deux",
+   "son": "lampe",
+   "plus": 0,
+   "vol": 0.9
+  },
+  {
+   "quand": "q1:quel",
+   "son": "pop",
+   "plus": 0,
+   "vol": 0.8,
+   "fois": 3,
+   "ecart": 0.22,
+   "monte": 0.1
+  },
+  {
+   "quand": "l1.fin",
+   "son": "juste",
+   "plus": 0,
+   "vol": 1.1
+  },
+  {
+   "quand": "l1.fin",
+   "son": "foule",
+   "plus": 0.02,
+   "vol": 0.6
+  },
+  {
+   "quand": "q2:Lequel",
+   "son": "choc",
+   "plus": 0,
+   "vol": 0.7
+  },
+  {
+   "quand": "q3:Wilander",
+   "son": "pop",
+   "plus": 0,
+   "vol": 0.9
+  },
+  {
+   "quand": "q3:Lendl",
+   "son": "pop",
+   "plus": 0,
+   "vol": 0.9
+  },
+  {
+   "quand": "q3:Vilas",
+   "son": "pop",
+   "plus": 0,
+   "vol": 0.9
+  },
+  {
+   "quand": "l2:Wilander",
+   "son": "juste",
+   "plus": 0,
+   "vol": 1.2
+  },
+  {
+   "quand": "l2:Wilander",
+   "son": "confettis",
+   "plus": 0.1,
+   "vol": 0.7
+  },
+  {
+   "quand": "m4:Moi",
+   "son": "couine",
+   "plus": 0,
+   "vol": 0.5
+  },
+  {
+   "quand": "m5:joueurs",
+   "son": "rate",
+   "plus": 0,
+   "vol": 0.7
+  },
+  {
+   "quand": "l4:pile",
+   "son": "cliquetis",
+   "plus": 0,
+   "vol": 0.9
+  },
+  {
+   "quand": "m9:côté",
+   "son": "cliquetis",
+   "plus": 0,
+   "vol": 0.8
+  },
+  {
+   "quand": "l5:compter",
+   "son": "clavier",
+   "plus": 0,
+   "vol": 0.8
+  },
+  {
+   "quand": "r1",
+   "son": "reveil",
+   "plus": -0.5,
+   "vol": 0.6
+  },
+  {
+   "quand": "r2:mauvais",
+   "son": "rate",
+   "plus": 0,
+   "vol": 0.7
+  },
+  {
+   "quand": "r3:court",
+   "son": "roule",
+   "plus": 0,
+   "vol": 0.9
+  },
+  {
+   "quand": "t",
+   "son": "tictour",
+   "plus": 0,
+   "vol": 1.1,
+   "fois": 5,
+   "ecart": 1.0
+  },
+  {
+   "quand": "t",
+   "son": "coeur",
+   "plus": 0.5,
+   "vol": 0.7,
+   "fois": 4,
+   "ecart": 1.0
+  },
+  {
+   "quand": "t",
+   "son": "montee",
+   "plus": 3.3,
+   "vol": 0.9,
+   "reglage": {
+    "d": 1.6
+   }
+  },
+  {
+   "quand": "r3.fin",
+   "son": "boom",
+   "plus": 0,
+   "vol": 0.9
+  },
+  {
+   "quand": "r3.fin",
+   "son": "braam",
+   "plus": 0.02,
+   "vol": 0.7
+  }
+ ]
+}
